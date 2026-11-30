@@ -2,6 +2,21 @@
   "LEIA": "Histórico de versões do AppClinic e do Inno (o mesmo arquivo nos dois). A primeira é a atual. Para uma versão nova use: node tools/versao/nova.js",
   "versoes": [
     {
+      "versao": "2.5.3",
+      "data": "30/11/2026",
+      "titulo": "Horários do médico já preenchidos",
+      "itens": [
+        {
+          "tipo": "melhoria",
+          "texto": "No cadastro de médicos, a janela 'Cria Horários' abre preenchida com os horários atuais do médico (dias, turnos, duração da consulta, encaixes e balcão): é só alterar o que precisar."
+        },
+        {
+          "tipo": "novo",
+          "texto": "Opção 'Substituir os horários atuais': apaga os horários dos dias marcados e cria de novo com o que está na tela (sem marcar, continua só acrescentando o que falta)."
+        }
+      ]
+    },
+    {
       "versao": "2.5.2",
       "data": "30/11/2026",
       "titulo": "Central do Dia: cada clique leva à tela certa",

@@ -352,6 +352,19 @@ comparação). Arquivos: `server/rotas/central.js`, `templates/Central/central.h
 `base.html` (também no do AppClinic, para as telas continuarem iguais na comparação; lá o endereço
 não existe). Teste: `node tools/testes/central.js`.
 
+## Horários do médico já preenchidos (novo no Inno, 2.5.3)
+
+A janela "Cria Horários" do cadastro de médicos abre preenchida com os horários atuais do
+médico (antes vinha vazia), deduzidos de `tb_horarios` pela rota só de leitura
+`GET /cadastros/medicos/HorariosAtuais/?medico=ID` (`server/rotas/medico-horarios.js`): dias de
+cada turno, início e fim do turno, duração da consulta, intervalos de encaixe e de balcão (refaz a
+geração com cada intervalo possível, porque o "Gerar" pula as horas que já existem) e o dia da
+receita. Gerar de novo com o que veio preenchido não cria nada a mais; dias com horário diferente
+do mostrado são avisados. A caixa "Substituir os horários atuais" (desmarcada por padrão) apaga os
+horários dos dias marcados com o `limpa-horarios` que já existia e gera de novo; sem ela, o "Gerar
+Agenda" continua só acrescentando o que falta, como no AppClinic. O aviso e a caixa estão no
+`Modals/MedicoHorarios.html` dos dois repositórios. Teste: `node tools/testes/horarios-atuais.js`.
+
 ## Diferenças em relação ao AppClinic
 
 O Inno reproduz até os erros do AppClinic, porque as telas contam com eles. As exceções, todas a favor do usuário:

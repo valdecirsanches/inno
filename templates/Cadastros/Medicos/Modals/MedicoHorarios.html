@@ -17,7 +17,14 @@
                 <div class="col-lg-12">
                     <div class="ibox float-e-margins">
                         <div class="ibox-content">
+                            <div id="horariosAtuaisAviso" class="alert alert-info" style="display:none;margin-bottom:15px"></div>
                             {% include 'Cadastros/Medicos/Forms/MedicoHorarios.html' %}
+                            <div id="horariosSubstituirDiv" class="checkbox" style="display:none;margin-top:20px">
+                                <label><input type="checkbox" id="horariosSubstituir">
+                                    <b>Substituir os horários atuais</b> dos dias marcados acima: apaga todos os horários desses dias
+                                    (manhã e tarde) e cria de novo com o que está nesta tela. Sem marcar, o "Gerar Agenda" só acrescenta os horários que faltam.
+                                    Dias já abertos na agenda não mudam.</label>
+                            </div>
                         </div>
                     </div>
                 </div>
