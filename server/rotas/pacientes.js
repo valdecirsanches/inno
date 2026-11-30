@@ -242,6 +242,17 @@ module.exports = function (app) {
       return json(res, { erro: ['codigo'], mensagem: `A ficha na tela (prontuário ${codForm}) ia ser gravada por cima do prontuário ${pyStrValor(instancia.codigo)} - ${instancia.paciente || ''}. Nada foi gravado. Se é um paciente novo, clique em "Novo prontuário" e digite de novo; se é uma alteração, abra o paciente de novo pela pesquisa.` });
     }
     const p = Object.assign(instancia ? Object.assign({}, instancia) : {}, form.valores);
+    // Grava só o que o usuário mudou na ficha: as telas mandam também como a ficha estava ao
+    // abrir (form_inicial). Campo igual ao da abertura fica com o valor do banco, para a ficha
+    // não desfazer o que outra pessoa alterou no mesmo paciente nesse meio tempo.
+    const inicial = instancia ? req.POST.get('form_inicial') : null;
+    if (inicial) {
+      const ini = new QueryDict(inicial);
+      for (const c of db.modelo('TbPacientes').campos) {
+        if (!(c.atributo in form.valores) || !dadosForm.has(c.nome) || !ini.has(c.nome)) continue;
+        if (dadosForm.get(c.nome) === ini.get(c.nome)) p[c.atributo] = instancia[c.atributo];
+      }
+    }
     p.fk_clinica_id = usuario.fk_clinica_id;
     await modelo.salva(req, 'TbPacientes', p);
     // A consulta guarda o convênio do paciente no dia em que foi marcada. Mudou o convênio no

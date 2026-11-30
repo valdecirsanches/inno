@@ -62,6 +62,7 @@ O dono do projeto fala português: responda em português.
   `node tools/testes/whatsapp-logo.js` (WhatsApp com a logo no topo) e
   `node tools/testes/prontuario.js` (correções da revisão do prontuário) e
   `node tools/testes/paciente-sobrepoe.js` (ficha nova nunca grava por cima de outro paciente) e
+  `node tools/testes/pacientes-sobrescritos.js` (recuperação de pacientes gravados por cima) e
   `node tools/testes/evolution/roda.js ../appclinic ~/venv-dj/bin/python` (Evolution API e WAHA
   pelo `.env`, no AppClinic e no Inno) e `node tools/testes/evolution-reconecta.js`
   (reconexão da Evolution no "Connection Closed"),

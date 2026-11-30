@@ -40,8 +40,14 @@ async function usuario(req, res, next) {
     if (s && s.uid) {
       const u = await carregaUsuario(s.uid);
       // senha trocada (ou usuário desativado): a sessão deixa de valer
-      if (u && u.is_active && s.hash === hashDaSessao(u.password, config.segredo)) req.user = u;
-      else req.session = null;
+      if (u && u.is_active && s.hash === hashDaSessao(u.password, config.segredo)) {
+        req.user = u;
+        // Os 14 dias contam do último uso, não do login (no Django contavam do login, e a
+        // sessão caía no meio do trabalho: o que estava digitado se perdia). Renova o
+        // cookie no máximo uma vez por hora.
+        const hora = Math.floor(Date.now() / 3600000);
+        if (s.h !== hora) s.h = hora;
+      } else req.session = null;
     }
     res.locals.user = req.user;
     next();

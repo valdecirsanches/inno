@@ -1,8 +1,33 @@
+// Ficha do paciente: avisa antes de trocar com alterações não salvas e guarda um
+// rascunho do que foi digitado até salvar (veja Fichas em baseService.js).
+Fichas.registra('paciente', '#formDadosPaciente, #formComplementosPaciente', {
+    rascunho: true,
+    id: function () { return $('.classPaciente #id_id').val(); },
+    titulo: function () { return $('.classPaciente #id_paciente').val(); }
+});
+// Como a ficha estava quando foi aberta: o servidor grava só o que o usuário mudou
+// (assim a ficha não desfaz o que outra pessoa alterou no mesmo paciente nesse meio tempo).
+var inicialPaciente = '';
+function serializaPaciente() {
+    return $('#formDadosPaciente').serialize() + '&' + $('#formComplementosPaciente').serialize();
+}
+
 $(window).load(function() {
     ChangeIdPaciente();
-    CarregaPaciente('');
     ChangeIdRecibo();
+    Fichas.ofereceRascunho('paciente', RecuperaRascunhoPaciente, function () { CarregaPaciente(''); });
 });
+
+// Abre a ficha do rascunho (o paciente gravado ou uma ficha nova) e põe o que foi digitado.
+function RecuperaRascunhoPaciente(r) {
+    var poe = function () {
+        Fichas.preenche('paciente', r, ['id', 'codigo', 'data_cad', 'idade']);
+        calculaIdade($('.classPaciente #id_data_nasc').val(), $('.classPaciente #id_idade'));
+        toastr.info('Confira os dados e clique em Salvar.', 'Cadastro recuperado');
+    };
+    if (r.id && r.id !== '0') { CarregaPaciente(r.id, poe, true); }
+    else { NovoProntuario(poe, true); }
+}
 
 
 /* Paciente */
@@ -53,7 +78,8 @@ var $selecionaPesquisa = $('#pesquisa_str_iniciar').selectize({
         }, 500);
     },
     onChange: function (value){
-        CarregaPaciente(value);
+        if (!value) { return; }
+        CarregaPaciente(value, null, false, function () { $selecionaPesquisa[0].selectize.clear(true); });
     }
 });
 
@@ -205,8 +231,14 @@ function CadastroProntuario(value){
 // voltava para a tela por cima da ficha nova, e o "Salvar" gravava nele.
 var aberturaPaciente = 0;
 
-function NovoProntuario(){
+function NovoProntuario(depois, semConfirmar){
+    if (!semConfirmar) {
+        Fichas.confirma('paciente', function () { NovoProntuario(depois, true); });
+        return;
+    }
     aberturaPaciente++;
+    inicialPaciente = '';
+    Fichas.limpa('paciente');
     if ($selecionaPesquisa && $selecionaPesquisa[0]) $selecionaPesquisa[0].selectize.clear(true);
     ChangeIdPaciente(0);
     $.ajax({
@@ -216,11 +248,16 @@ function NovoProntuario(){
     }).success(function Ret(data){
         $('.classPaciente #id_codigo').val(data.success.codigo);
         $('.classPaciente #id_paciente').focus();
+        if (typeof depois === 'function') { depois(); }
     });
 }
 
 
-function CarregaPaciente(value){
+function CarregaPaciente(value, depois, semConfirmar, cancelou){
+    if (!semConfirmar && value !== '') {
+        Fichas.confirma('paciente', function () { CarregaPaciente(value, depois, true); }, cancelou);
+        return;
+    }
     var minhaAbertura = ++aberturaPaciente;
     $.ajax({
         url: 'CarregaPaciente',
@@ -240,14 +277,15 @@ function CarregaPaciente(value){
                     else { $('.classPaciente #'+key).val(data.success.fields[key]);}
                 }
             }
-            selecionaConvenio.addOption({'id': data.success.fields['id_fk_convenio'], 'descricao': data.success.convenio});
-            selecionaConvenio.setValue(data.success.fields['id_fk_convenio']);
-            selecionaPlano.addOption({'id': data.success.fields['id_fk_plano'], 'descricao': data.success.plano});
-            selecionaPlano.setValue(data.success.fields['id_fk_plano']);
-            selecionaMedico.setValue(data.success.fields['id_fk_medico']);
+            poeSelectize(selecionaConvenio, data.success.fields['id_fk_convenio'], data.success.convenio);
+            poeSelectize(selecionaPlano, data.success.fields['id_fk_plano'], data.success.plano);
+            poeSelectize(selecionaMedico, data.success.fields['id_fk_medico']);
             calculaIdade($('.classPaciente #id_data_nasc').val(), $('.classPaciente #id_idade'));
             $('.classPaciente #id_data_cad').val(data.success.data_cad);
             $('#PesquisaPaciente').modal('hide');
+            Fichas.limpa('paciente');
+            inicialPaciente = serializaPaciente();
+            if (typeof depois === 'function') { depois(); }
         }
     });
 }
@@ -265,7 +303,8 @@ function AbreHomonimo(id){
         cancelButtonText: 'Continuar a ficha nova'
     }).then(function () {
         if (typeof box !== 'undefined' && box) { box.modal('hide'); }
-        CarregaPaciente(id);
+        Fichas.descarta('paciente');
+        CarregaPaciente(id, null, true);
     }, function () {});
 }
 
@@ -352,7 +391,8 @@ function SalvaProntuario() {
         url: '/cadastros/paciente/SalvaPaciente/',
 
         data: {
-            form: $('#formDadosPaciente').serialize() + '&' + $('#formComplementosPaciente').serialize(),
+            form: serializaPaciente(),
+            form_inicial: inicialPaciente,
             paciente: $('.classPaciente #id_id').val()
         },
         method: 'POST',
@@ -390,6 +430,8 @@ function SalvaProntuario() {
             $('.classPaciente #id_disable').val(pac.id);
 
             ChangeIdPaciente(pac.id);
+            Fichas.descarta('paciente');
+            inicialPaciente = serializaPaciente();
 
             toastr.success(
                 'Dados salvos com sucesso!',
@@ -397,11 +439,12 @@ function SalvaProntuario() {
             );
         }
     })
-    .fail(function () {
-        toastr.error(
-            'Erro ao comunicar com o servidor.',
-            'Falha inesperada!'
-        );
+    .fail(function (xhr) {
+        if (xhr && xhr.status === 401) { return; }   // sessão expirada: o aviso é do baseService
+        swal('Dados NÃO salvos',
+             'Houve uma falha ao gravar (' + ((xhr && xhr.status) || 'sem conexão') + '). ' +
+             'Os dados continuam na tela: clique em Salvar de novo. Se a falha continuar, avise o suporte.',
+             'error');
     })
     .always(function () {
         // 🔓 Reativa botão e remove spinner

@@ -2,6 +2,37 @@
   "LEIA": "Histórico de versões do AppClinic e do Inno (o mesmo arquivo nos dois). A primeira é a atual. Para uma versão nova use: node tools/versao/nova.js",
   "versoes": [
     {
+      "versao": "2.4.24",
+      "data": "30/11/2026",
+      "titulo": "Cadastro de paciente protegido contra perdas",
+      "itens": [
+        {
+          "tipo": "correcao",
+          "texto": "O login não expira mais no meio do trabalho: os 14 dias contam do último uso. Se a sessão cair, o que foi digitado continua na tela; basta entrar de novo na aba que se abre e clicar em Salvar."
+        },
+        {
+          "tipo": "novo",
+          "texto": "Rascunho automático: o cadastro de paciente digitado e não salvo é oferecido de volta ao reabrir a tela (pacientes e agenda)."
+        },
+        {
+          "tipo": "melhoria",
+          "texto": "Aviso de alterações não salvas antes de trocar de paciente, clicar em Novo, fechar a ficha ou sair da página."
+        },
+        {
+          "tipo": "melhoria",
+          "texto": "Duas pessoas no mesmo paciente: cada ficha grava só o que foi mudado nela, sem desfazer a alteração da outra."
+        },
+        {
+          "tipo": "correcao",
+          "texto": "Falha ao gravar na agenda e no atendimento agora avisa 'Dados NÃO salvos' e mantém a ficha aberta."
+        },
+        {
+          "tipo": "correcao",
+          "texto": "Paciente sem plano, convênio ou médico: a ficha não dá mais erro no plano ao salvar nem herda o convênio/médico do paciente aberto antes."
+        }
+      ]
+    },
+    {
       "versao": "2.4.23",
       "data": "26/11/2026",
       "titulo": "Cadastro de paciente: ficha nova não grava mais por cima de outro",

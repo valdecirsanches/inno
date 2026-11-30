@@ -736,9 +736,39 @@ function ExcluirReceita(){
 // paciente anterior voltava para a ficha nova e o "Salvar" gravava por cima dele).
 var aberturaCadastro = 0;
 
-function CadastroProntuario(idProntuario){
+// Ficha do paciente na agenda: avisa ao fechar com alterações não salvas e guarda um
+// rascunho do que foi digitado até salvar (veja Fichas em baseService.js).
+Fichas.registra('pacienteAgenda', '#formCadastrar', {
+    rascunho: true,
+    id: function () { return $('#formCadastrar #id_id').val(); },
+    titulo: function () { return $('#formCadastrar #id_paciente').val(); }
+});
+var inicialCadastro = '';
+var fechandoCadastro = false;
+$('#modalCadastrar').on('hide.bs.modal', function (e) {
+    if (fechandoCadastro || !Fichas.suja('pacienteAgenda')) { return; }
+    e.preventDefault();
+    Fichas.confirma('pacienteAgenda', function () {
+        fechandoCadastro = true;
+        $('#modalCadastrar').modal('hide');
+        fechandoCadastro = false;
+    });
+});
+$(window).load(function () {
+    Fichas.ofereceRascunho('pacienteAgenda', function (r) {
+        CadastroProntuario(r.id && r.id !== '0' ? parseInt(r.id, 10) : 0, function () {
+            Fichas.preenche('pacienteAgenda', r, ['id', 'codigo', 'data_cad', 'idade']);
+            calculaIdade($('#id_data_nasc').val(), $('#id_idade'));
+            toastr.info('Confira os dados e clique em Salvar.', 'Cadastro recuperado');
+        });
+    });
+});
+
+function CadastroProntuario(idProntuario, depois){
     var id = idProntuario || 0;
     var minhaAbertura = ++aberturaCadastro;
+    inicialCadastro = '';
+    Fichas.limpa('pacienteAgenda');
     if(idProntuario > 0){
         $.ajax({
             url: '/cadastros/paciente/CarregaPaciente',
@@ -763,14 +793,16 @@ function CadastroProntuario(idProntuario){
                         else { $('#'+key).val(data.fields[key]);}
                     }
                 }
-                selecionaConvenio.setValue(data.fields['id_fk_convenio']);
-                selecionaPlano.addOption({'id': data.fields['id_fk_plano'], 'descricao': data.plano});
-                selecionaPlano.setValue(data.fields['id_fk_plano']);
-                selecionaMedico.setValue(data.fields['id_fk_medico']);
+                poeSelectize(selecionaConvenio, data.fields['id_fk_convenio'], data.convenio);
+                poeSelectize(selecionaPlano, data.fields['id_fk_plano'], data.plano);
+                poeSelectize(selecionaMedico, data.fields['id_fk_medico']);
                 calculaIdade($('#id_data_nasc').val(), $('#id_idade'));
                 $('#id_data_cad').val(data.data_cad);
 
                 $('#modalCadastrar').modal('show');
+                Fichas.limpa('pacienteAgenda');
+                inicialCadastro = $('#formCadastrar').serialize();
+                if (typeof depois === 'function') { depois(); }
             }
         }
     } else {
@@ -788,6 +820,8 @@ function CadastroProntuario(idProntuario){
                 LimpaCamposPaciente();
                 $('#id_codigo').val(data.codigo).focus();
                 $('#modalCadastrar').modal('show');
+                Fichas.limpa('pacienteAgenda');
+                if (typeof depois === 'function') { depois(); }
             }
         }
     }
@@ -801,10 +835,16 @@ function SalvaProntuario(){
         
         data: {
             form: $('#formCadastrar').serialize(true),
+            form_inicial: inicialCadastro,
             paciente: $('#id_id').val()
         },
         method: 'POST',
         success: Ret,
+        error: function (xhr) {
+            if (xhr && xhr.status === 401) { return; }   // sessão expirada: o aviso é do baseService
+            swal('Dados NÃO salvos', 'Houve uma falha ao gravar (' + ((xhr && xhr.status) || 'sem conexão') +
+                 '). Os dados continuam na tela: clique em Salvar de novo. Se a falha continuar, avise o suporte.', 'error');
+        }
     });
     function Ret(data){
         if (data.erro && data.mensagem){
@@ -822,6 +862,8 @@ function SalvaProntuario(){
             if (data.codigo !== undefined && data.codigo !== null) $('#formCadastrar #id_codigo').val(data.codigo);
             selecionaPaciente.addOption(data);
             selecionaPaciente.setValue(data.id);
+            Fichas.descarta('pacienteAgenda');
+            inicialCadastro = $('#formCadastrar').serialize();
             $('#modalCadastrar').modal('hide');
             toastr.success('Dados salvos com sucesso!','Gravando dados do prontuário.');
         }

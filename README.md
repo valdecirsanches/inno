@@ -330,6 +330,27 @@ O Inno reproduz até os erros do AppClinic, porque as telas contam com eles. As 
   o recibo novo usa o paciente da ficha (antes lia o campo ID do próprio recibo); erro de
   validação na tela de pacientes volta a marcar os campos (a tela esperava `erro === true`).
   Teste: `node tools/testes/paciente-sobrepoe.js`.
+- Proteção do cadastro de paciente (2.4.24), depois de uma varredura pelas perdas de cadastro:
+  - a sessão de 14 dias conta do último uso, não do login (no Django contava do login e caía no
+    meio do trabalho); no AppClinic, `SESSION_SAVE_EVERY_REQUEST = True` faz o mesmo;
+  - sessão expirada (401) com uma ficha alterada não sai mais da tela: avisa, abre o login em
+    outra aba e o usuário volta e clica em Salvar (sem ficha alterada, vai para o login como antes);
+    o token CSRF é lido a cada envio (muda ao entrar de novo);
+  - as fichas de paciente (tela de pacientes, agenda e atendimento) avisam antes de serem
+    trocadas, fechadas ou de a página sair com alterações não salvas (`Fichas` em
+    `static/javascripts/Base/baseService.js`); na tela de pacientes e na agenda, o que foi
+    digitado fica num rascunho do navegador até salvar e é oferecido de volta ao reabrir;
+  - falha ao gravar (erro do servidor, sem conexão) na agenda e no atendimento mostra
+    "Dados NÃO salvos" e mantém a ficha aberta (antes não mostrava nada);
+  - as telas mandam também `form_inicial` (a ficha como estava ao abrir): o `SalvaPaciente`
+    grava só os campos que o usuário mudou e mantém o valor do banco nos outros, para uma
+    ficha aberta há tempo não desfazer o que outra pessoa alterou (sem `form_inicial`, grava
+    tudo como antes);
+  - convênio, plano e médico vazios no cadastro (o servidor manda `'None'`) limpam o campo na
+    tela: antes o plano virava uma opção inválida e o Salvar dava erro (sem aviso até a 2.4.23),
+    e o convênio/médico continuavam os do paciente aberto antes, sendo gravados no novo.
+  Testes: `node tools/testes/paciente-sobrepoe.js` e, para a ferramenta de recuperação
+  (`tools/manutencao/pacientes-sobrescritos.js`), `node tools/testes/pacientes-sobrescritos.js`.
 - Endereços chamados sem a barra final respondem direto, sem o redirecionamento extra.
 - A primeira vez que um usuário sem preferências salvas abre um paciente (ou a agenda), o Django dava erro. O Inno cria as preferências com os valores padrão.
 - Impressos: o nome do arquivo com acento (resumo de atendimentos) vai no formato MIME (`=?utf-8?b?...?=`), porque o Node não envia latin-1 cru no cabeçalho.

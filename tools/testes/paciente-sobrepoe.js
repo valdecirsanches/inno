@@ -29,6 +29,23 @@ const base = require('./base');
       const r = await salva(A.id, Object.assign({ id: A.id, codigo: String(A.codigo), paciente: 'A EDITADO' }, base));
       if (!r.success || r.success.id !== A.id || nome(A.id) !== 'A EDITADO') throw new Error(JSON.stringify(r));
     });
+    await t.confere('duas pessoas no mesmo paciente: a ficha grava só o que mudou nela', async () => {
+      const aberta = Object.assign({ id: A.id, codigo: String(A.codigo), paciente: 'A EDITADO', celular: '11911110000', email: '' }, base);
+      // a recepção abriu a ficha; enquanto isso, outra tela troca o celular
+      const r1 = await salva(A.id, Object.assign({}, aberta, { celular: '11922220000' }));
+      if (!r1.success) throw new Error(JSON.stringify(r1));
+      // a recepção salva a ficha antiga, mudando só o e-mail
+      const r2 = await t.vai('/cadastros/paciente/SalvaPaciente/', { method: 'POST', body: t.corpo({
+        form: t.corpo(Object.assign({}, aberta, { email: 'a@b.com' })), form_inicial: t.corpo(aberta), paciente: String(A.id) }) });
+      const j = await r2.json();
+      if (!j.success) throw new Error(JSON.stringify(j));
+      const l = t.sq.prepare('select celular, email from paciente where id=?').get(A.id);
+      if (l.celular !== '11922220000' || l.email !== 'a@b.com') throw new Error(JSON.stringify(l));
+    });
+    await t.confere('sem form_inicial (telas antigas) grava a ficha inteira, como antes', async () => {
+      const r = await salva(A.id, Object.assign({ id: A.id, codigo: String(A.codigo), paciente: 'A EDITADO', celular: '11933330000', email: 'a@b.com' }, base));
+      if (!r.success || t.sq.prepare('select celular from paciente where id=?').get(A.id).celular !== '11933330000') throw new Error(JSON.stringify(r));
+    });
     await t.fim();
   } catch (e) { await t.fim(e); }
 })();
