@@ -24,4 +24,16 @@ function aviso(padrao = '2.0.17') {
   return v ? v.versao : padrao;
 }
 
-module.exports = { ARQUIVO, carrega, atual, aviso };
+// A versão das telas (e o "?release" que renova os arquivos .js/.css no navegador) segue o
+// versoes.json do disco: depois de um "git pull" as telas já pedem os arquivos novos, mesmo
+// antes de reiniciar o Inno. Antes a versão só mudava ao reiniciar, e o navegador podia
+// misturar um .js novo com outro antigo guardado no cache (a tela quebrava sem aviso).
+let cache = { mtime: -1, atual: null, aviso: null };
+function vigente() {
+  let mt = 0;
+  try { mt = fs.statSync(ARQUIVO).mtimeMs; } catch (e) { mt = 0; }
+  if (mt !== cache.mtime) cache = { mtime: mt, atual: atual(), aviso: aviso() };
+  return cache;
+}
+
+module.exports = { ARQUIVO, carrega, atual, aviso, vigente };

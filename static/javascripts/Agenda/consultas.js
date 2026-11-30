@@ -850,11 +850,7 @@ function SalvaProntuario(){
         if (data.erro && data.mensagem){
             swal('Dados não salvos', data.mensagem, 'error');
         } else if (data.erro){
-            $('.form-group').removeClass('has-error');
-            for (var i=0; i<data.erro.length; i++){
-                $('#id_'+data.erro[i]+'_div').addClass('has-error');
-            }
-            swal('Erro na validação dos dados, verifique os campos assinalados em vermelho!  ('+data.erro+')','Dados nao salvos!', 'error');
+            mostraErrosFicha(data.erro, $('#modalCadastrar'));
         } else if(data.success){
             data=data.success;
             $('.form-group').removeClass('has-error').addClass('has-success');

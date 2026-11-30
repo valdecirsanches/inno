@@ -2,6 +2,21 @@
   "LEIA": "Histórico de versões do AppClinic e do Inno (o mesmo arquivo nos dois). A primeira é a atual. Para uma versão nova use: node tools/versao/nova.js",
   "versoes": [
     {
+      "versao": "2.4.25",
+      "data": "30/11/2026",
+      "titulo": "Cadastro de paciente: Salvar sempre informa o resultado",
+      "itens": [
+        {
+          "tipo": "correcao",
+          "texto": "Depois de uma atualização, a tela de pacientes podia abrir com arquivos misturados (novos e antigos do navegador) e o botão Salvar não fazia nada. Agora os arquivos são renovados assim que o sistema é atualizado, e se uma tela não carregar por completo aparece uma faixa vermelha pedindo Ctrl+F5."
+        },
+        {
+          "tipo": "melhoria",
+          "texto": "Quando algum campo impede de salvar, a mensagem diz qual é, abre a aba onde ele está e marca em vermelho."
+        }
+      ]
+    },
+    {
       "versao": "2.4.24",
       "data": "30/11/2026",
       "titulo": "Cadastro de paciente protegido contra perdas",

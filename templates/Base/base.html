@@ -7,6 +7,29 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Inno | EDSSolution </title>
+    <script>
+    // Se um arquivo .js do sistema falhar ao abrir a tela (ex.: arquivo antigo guardado no cache
+    // do navegador depois de uma atualização), os botões da tela podem não fazer nada, sem aviso.
+    // Mostra uma faixa pedindo para recarregar.
+    (function () {
+        var mostrou = false, carregou = 0;
+        window.addEventListener('load', function () { carregou = Date.now(); });
+        window.addEventListener('error', function (e) {
+            if (mostrou || !e || !e.filename || e.filename.indexOf('/static/javascripts/') < 0) { return; }
+            if (carregou && Date.now() - carregou > 3000) { return; }
+            mostrou = true;
+            var poe = function () {
+                var d = document.createElement('div');
+                d.id = 'inno-falha-tela';
+                d.style.cssText = 'position:fixed;top:0;left:0;right:0;z-index:100000;background:#ed5565;color:#fff;padding:10px 16px;font:14px sans-serif;text-align:center;box-shadow:0 2px 6px rgba(0,0,0,.3)';
+                d.innerHTML = 'Esta tela não carregou por completo e pode não salvar. Aperte <b>Ctrl+F5</b> para recarregar. ' +
+                    'Se continuar, avise o suporte. <small style="opacity:.8">(' + String(e.message || '').replace(/</g, '&lt;') + ')</small>';
+                document.body.appendChild(d);
+            };
+            if (document.body) { poe(); } else { document.addEventListener('DOMContentLoaded', poe); }
+        });
+    })();
+    </script>
     <link href="/static/css/bootstrap.css" rel="stylesheet">
     <link href="/static/js/plugins/bootstrap-table-master/src/bootstrap-table.css" rel="stylesheet">
     <link href="/static/font-awesome/css/font-awesome.css" rel="stylesheet">

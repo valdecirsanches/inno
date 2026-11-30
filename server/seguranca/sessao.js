@@ -8,6 +8,7 @@ const cookieSession = require('cookie-session');
 const config = require('../config');
 const db = require('../db');
 const { hashDaSessao } = require('./senhas');
+const versoes = require('../util/versoes');
 
 const sessao = cookieSession({
   name: 'inno_sessao',
@@ -22,8 +23,8 @@ async function carregaUsuario(id) {
   if (!u) return null;
   u.fk_clinica = u.fk_clinica_id ? await db.busca('TbClinica', { id: u.fk_clinica_id }) : null;
   u.fk_medico = u.fk_medico_id ? await db.busca('TbMedicos', { id: u.fk_medico_id }) : null;
-  u.release = config.release;
-  u.release_aviso = config.releaseAviso;
+  u.release = versoes.vigente().atual;
+  u.release_aviso = versoes.vigente().aviso;
   u.hostdb = config.bancoExibido.host;
   u.database = config.bancoExibido.nome;
   u.is_authenticated = true;
@@ -31,7 +32,10 @@ async function carregaUsuario(id) {
   return u;
 }
 
-const ANONIMO = Object.freeze({ is_authenticated: false, release: config.release, release_aviso: config.releaseAviso });
+const ANONIMO = Object.freeze(Object.defineProperties({ is_authenticated: false }, {
+  release: { enumerable: true, get: () => versoes.vigente().atual },
+  release_aviso: { enumerable: true, get: () => versoes.vigente().aviso },
+}));
 
 async function usuario(req, res, next) {
   try {

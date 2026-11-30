@@ -404,17 +404,10 @@ function SalvaProntuario() {
             swal('Dados não salvos', data.mensagem, 'error');
 
         } else if (Array.isArray(data.erro)) {
-            $('.form-group').removeClass('has-error');
+            mostraErrosFicha(data.erro, $('#formDadosPaciente, #formComplementosPaciente'));
 
-            for (var i = 0; i < data.erro.length; i++) {
-                $('#id_' + data.erro[i] + '_div').addClass('has-error');
-            }
-
-            toastr.error(
-                'Erro na validação dos dados, verifique os campos em vermelho!',
-                'Dados não salvos!'
-            );
-
+        } else if (!data.success) {
+            swal('Dados NÃO salvos', 'O servidor não confirmou a gravação. Clique em Salvar de novo; se continuar, avise o suporte.', 'error');
         } else if (data.success) {
 
             let pac = data.success;

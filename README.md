@@ -351,6 +351,13 @@ O Inno reproduz até os erros do AppClinic, porque as telas contam com eles. As 
     e o convênio/médico continuavam os do paciente aberto antes, sendo gravados no novo.
   Testes: `node tools/testes/paciente-sobrepoe.js` e, para a ferramenta de recuperação
   (`tools/manutencao/pacientes-sobrescritos.js`), `node tools/testes/pacientes-sobrescritos.js`.
+- Telas que não carregavam por completo (2.4.25): o `?release` dos arquivos .js/.css segue o
+  `versoes.json` do disco (antes só mudava ao reiniciar o Inno; depois de um `git pull` sem
+  reiniciar, o navegador podia juntar um .js novo com outro antigo do cache, e a tela de
+  pacientes ficava sem o botão Salvar funcionando, sem aviso). Se um .js do sistema falhar ao
+  abrir a tela, aparece uma faixa vermelha pedindo Ctrl+F5 (`base.html`, também no AppClinic).
+  Erro de validação nas fichas de paciente diz quais campos estão errados e abre a aba deles
+  (`mostraErrosFicha` em `baseService.js`).
 - Endereços chamados sem a barra final respondem direto, sem o redirecionamento extra.
 - A primeira vez que um usuário sem preferências salvas abre um paciente (ou a agenda), o Django dava erro. O Inno cria as preferências com os valores padrão.
 - Impressos: o nome do arquivo com acento (resumo de atendimentos) vai no formato MIME (`=?utf-8?b?...?=`), porque o Node não envia latin-1 cru no cabeçalho.

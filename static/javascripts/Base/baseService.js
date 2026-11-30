@@ -286,3 +286,33 @@ function poeSelectize(sz, valor, rotulo) {
     if (rotulo !== undefined && rotulo !== null && rotulo !== '') { sz.addOption({ id: valor, descricao: rotulo }); }
     sz.setValue(valor);
 }
+
+
+// Erro de validação ao salvar uma ficha: marca os campos em vermelho, abre a aba onde está
+// o primeiro deles e diz QUAIS são (antes só dizia "verifique os campos em vermelho", e o
+// campo podia estar numa aba escondida: o usuário não via o problema).
+function mostraErrosFicha(erros, $onde) {
+    var $ctx = $onde && $onde.length ? $onde : $(document);
+    $ctx.find('.form-group').removeClass('has-error');
+    var nomes = [], primeiro = null;
+    (erros || []).forEach(function (campo) {
+        var $div = $ctx.find('#id_' + campo + '_div');
+        $div.addClass('has-error');
+        var rot = $.trim($ctx.find('label[for="id_' + campo + '"]').first().text()) || campo;
+        nomes.push(rot);
+        if (!primeiro && $div.length) { primeiro = $div; }
+    });
+    if (primeiro) {
+        var $aba = primeiro.closest('.tab-pane');
+        if ($aba.length && !$aba.hasClass('active')) { $('a[data-toggle="tab"][href="#' + $aba.attr('id') + '"]').tab('show'); }
+        var $campo = primeiro.find(':input:visible').first();
+        if ($campo.length) { setTimeout(function () { $campo.focus(); }, 300); }
+    }
+    swal({
+        title: 'Dados NÃO salvos',
+        html: 'Corrija ' + (nomes.length > 1 ? 'os campos' : 'o campo') + ' assinalado' + (nomes.length > 1 ? 's' : '') +
+              ' em vermelho e clique em Salvar de novo:<br><br><b>' +
+              nomes.map(function (n) { return $('<div>').text(n).html(); }).join('<br>') + '</b>',
+        type: 'error'
+    });
+}
