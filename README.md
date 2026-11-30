@@ -334,7 +334,11 @@ Painel ao vivo (atualiza a cada 30 s; cronômetros a cada segundo) para recepç�
 - modo painel (tela cheia), para deixar aberto na recepção ou no consultório.
 
 Escopo igual ao da agenda: usuário médico vê só a própria agenda; os outros veem a clínica e
-podem filtrar por médico. Arquivos: `server/rotas/central.js`, `templates/Central/central.html`,
+podem filtrar por médico. Desde a 2.5.1 a Central é também a página inicial (`/`, "Principal"),
+por onde todos entram; a tela e a página inicial usam as mesmas partes
+(`templates/Central/cabecalho.html`, `painel.html` e `estilos.html`, escritas com sintaxe que vale
+igual no Nunjucks e no Django, e copiadas no AppClinic para a página inicial continuar igual na
+comparação). Arquivos: `server/rotas/central.js`, `templates/Central/central.html`,
 `static/javascripts/Central/central.js`, `static/css/Central/central.css`; o item do menu está no
 `base.html` (também no do AppClinic, para as telas continuarem iguais na comparação; lá o endereço
 não existe). Teste: `node tools/testes/central.js`.

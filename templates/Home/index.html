@@ -1,7 +1,13 @@
 {% extends "Base/base.html" %}
 
 
+{% block head %}
+    {{ super() }}
+    {% include "Central/estilos.html" %}
+{% endblock %}
+
 {% block container_cabecalho %}
+{% include "Central/cabecalho.html" %}
 {% endblock %}
 
 {% block modal %}
@@ -37,20 +43,12 @@
 {% endblock %}
 
 {% block container_corpo %}
-    <div class="row">
-        <div class="col-lg-12">
-            <div class="ibox float-e-margins">
-                <div class="ibox-content text-center m-t-lg">
-                    <a href=""><img src="/static/cerebro.jpg"></a>
-                    <h2>Seja Bem vindo(a), {{ user.nome }}!</h2>
-                    <h3>Selecione no Menu ao lado "Iniciar" e será guiado a tela de início de pesquisa de prontuários<br><br> Bom Trabalho!</h3>
-                </div>
-            </div>
-        </div>
-    </div>
+    {# a página inicial é a Central do Dia (todos entram por aqui) #}
+{% include "Central/painel.html" %}
 {% endblock %}
 
 {% block js %}
+<script src="/static/javascripts/Central/central.js?{{ user.release }}" type="application/javascript"></script>
 <script type="application/javascript">
     if ($('#login_atualizacao').val() == 'False'){
         $('#atualizacoes').modal('toggle');

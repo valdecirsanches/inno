@@ -1,0 +1,26 @@
+{# Central do Dia: parte reaproveitada em /central/ e na página inicial (sintaxe igual no Nunjucks e no Django) #}
+    <div class="row wrapper border-bottom white-bg page-heading cad-heroi cen-heroi">
+        <div class="cad-heroi-icone"><i class="fa fa-heartbeat" aria-hidden="true"></i></div>
+        <div class="cad-heroi-texto">
+            <h2><span id="cenSaudacao">Olá</span>, {% if user.first_name %}{{ user.first_name }}{% else %}{{ user.login }}{% endif %}</h2>
+            <p class="cad-heroi-sub">
+                <span id="cenDataExtenso"></span> · {{ user.fk_clinica.nome }}
+                · <span class="cen-ao-vivo"><i></i> ao vivo</span> <span id="cenAtualizado" class="cen-atualizado"></span>
+            </p>
+            <ol class="breadcrumb">
+                <li><a href="/">Home</a></li>
+                <li class="active"><strong>Central do Dia</strong></li>
+            </ol>
+        </div>
+        <div class="cen-heroi-direita">
+            <div class="cen-relogio" id="cenRelogio">--:--</div>
+            {% if not user.fk_medico_id %}
+            <select id="cenMedico" class="form-control input-sm cen-filtro" title="Filtrar por médico">
+                <option value="0">Todos os médicos</option>
+            </select>
+            {% endif %}
+            <button type="button" class="btn btn-sm btn-white" id="cenModoPainel" title="Tela cheia, para deixar aberta na recepção ou no consultório">
+                <i class="fa fa-desktop"></i> Modo painel
+            </button>
+        </div>
+    </div>
