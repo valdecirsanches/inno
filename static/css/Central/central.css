@@ -191,3 +191,14 @@ body.cen-painel #wrapper .navbar-static-side, body.cen-painel .navbar-static-top
 body.cen-painel .cen-heroi .breadcrumb { display: none !important; }
 body.cen-painel #page-wrapper { margin-left: 0 !important; }
 body.cen-painel .cen-relogio { font-size: 40px; }
+
+/* ações (2.5.2) */
+.cen-pessoa-resumo { position: absolute; right: 12px; bottom: 9px; color: #b3bdc8; font-size: 15px; cursor: pointer; padding: 2px 4px; }
+.cen-pessoa-resumo:hover { color: #1c84c6; }
+.cen-pend-nome { cursor: pointer; }
+.cen-pend-nome:hover { color: #1c84c6; }
+.cen-pend a.cen-zap { cursor: pointer; }
+.cen-r-li-acoes { margin-left: auto; display: flex; gap: 12px; }
+.cen-r-li-acoes a { color: #8693a3; cursor: pointer; font-size: 15px; }
+.cen-r-li-acoes a:hover { color: #1c84c6; }
+.cen-r-li-acoes .cen-r-whats:hover { color: #25d366; }

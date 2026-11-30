@@ -163,7 +163,7 @@ async function EnviaWhatsApp(row) {
 }
 
 function executarAcaoFinal(acao, row) {
-    const urlAcao = acao === 'whatsapp' ? '/api/whatsapp/EnviaWhatsApp/' : 'RestauraAgendamento/';
+    const urlAcao = acao === 'whatsapp' ? '/api/whatsapp/EnviaWhatsApp/' : '/agenda/consultas/RestauraAgendamento/';
     const dados = acao === 'whatsapp' ? 
         { id_consulta: row.id, celular: $('#id_celular_agenda').val() } : 
         { id_consulta: row.id, acao: acao };
@@ -471,7 +471,7 @@ async function Restaura(row) {
             const executar = async (acao) => {
                 clearInterval(checkStatus);
                 swal.showLoading();
-                const res = await $.post('RestauraAgendamento/', { id_consulta: row.id, acao: acao });
+                const res = await $.post('/agenda/consultas/RestauraAgendamento/', { id_consulta: row.id, acao: acao });
                 if (res.success) {
                     swal.close();
                     toastr.success('Agendamento atualizado!');

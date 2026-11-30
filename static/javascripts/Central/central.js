@@ -11,6 +11,7 @@
     var DIAS_LONGOS = ['domingo', 'segunda-feira', 'terça-feira', 'quarta-feira', 'quinta-feira', 'sexta-feira', 'sábado'];
 
     function esc(s) { return $('<div>').text(s === null || s === undefined ? '' : String(s)).html(); }
+    function ehDoMedico(c) { return !!(dados && dados.medico && String(c.medico.id) === String(dados.medico)); }
     function iniciais(nome) {
         var p = String(nome || '?').trim().split(/\s+/).filter(function (x) { return x.length > 2 || /^[A-ZÁÉÍÓÚ]/i.test(x); });
         return ((p[0] || '?').charAt(0) + (p.length > 1 ? p[p.length - 1].charAt(0) : '')).toUpperCase();
@@ -86,8 +87,10 @@
             var info = atend ? 'em atendimento · ' + esc(primeiroNome(c.medico.nome))
                              : 'chegou ' + esc((c.chegada || '').slice(0, 5)) + ' · marcado ' + esc(c.hora) + ' · ' + esc(primeiroNome(c.medico.nome));
             return '<div class="cen-pessoa' + (atend ? ' cen-p-atend' : '') + '" data-consulta="' + c.id + '" data-paciente="' + c.paciente.id + '"' +
-                   ' data-desde="' + esc(atend ? c.inicio : c.chegada) + '">' +
+                   ' data-medico="' + (c.medico.id || 0) + '" data-data="' + esc(dados.hoje) + '"' +
+                   ' data-desde="' + esc(atend ? c.inicio : c.chegada) + '" title="' + (ehDoMedico(c) ? 'Abrir o prontuário (atendimento)' : 'Abrir na agenda') + '">' +
                    '<div class="cen-cronometro">--:--</div>' +
+                   '<a class="cen-pessoa-resumo" title="Resumo do paciente"><i class="fa fa-id-card-o"></i></a>' +
                    '<div class="cen-pessoa-nome">' + esc(c.paciente.nome) + (c.paciente.aniversario ? ' 🎂' : '') + '</div>' +
                    '<div class="cen-pessoa-info">' + info + '</div>' +
                    '<div class="cen-pessoa-info">' + esc(c.convenio) + (c.paciente.idade !== null ? ' · ' + c.paciente.idade + ' anos' : '') +
@@ -239,11 +242,10 @@
             return;
         }
         $('#cenPendentes').html(dados.pendentes.map(function (p) {
-            var fone = String(p.celular || '').replace(/\D/g, '');
-            if (fone && fone.length <= 11) { fone = '55' + fone; }
-            return '<div class="cen-pend"><div class="cen-pend-hora">' + esc(p.hora) + '</div>' +
-                '<div class="cen-pend-nome">' + esc(p.paciente) + '<small>' + esc(p.medico) + (p.celular ? ' · ' + esc(p.celular) : '') + '</small></div>' +
-                (fone.length >= 12 ? '<a class="cen-zap" target="_blank" rel="noopener" title="Abrir conversa no WhatsApp" href="https://wa.me/' + fone + '"><i class="fa fa-whatsapp"></i></a>' : '') +
+            return '<div class="cen-pend" data-consulta="' + p.id + '" data-medico="' + (p.medicoId || 0) + '" data-data="' + esc(dados.amanha) + '">' +
+                '<div class="cen-pend-hora">' + esc(p.hora) + '</div>' +
+                '<div class="cen-pend-nome" title="Abrir na agenda de amanhã">' + esc(p.paciente) + '<small>' + esc(p.medico) + (p.celular ? ' · ' + esc(p.celular) : '') + '</small></div>' +
+                '<a class="cen-zap" title="Enviar pedido de confirmação pelo WhatsApp"><i class="fa fa-whatsapp"></i></a>' +
                 '</div>';
         }).join(''));
     }
@@ -288,7 +290,15 @@
         $('#cenModalPaciente').modal('show');
         $.ajax({ url: '/central/paciente/', data: { id: idPaciente }, method: 'GET' }).done(function (r) {
             var p = r.paciente, h = r.historico, c = r.clinico;
-            var linhaC = function (x) { return '<li><b>' + esc(x.data.split('-').reverse().join('/')) + '</b><span>' + esc(x.hora) + ' · ' + esc(x.medico) + ' · ' + esc((x.status || '').toLowerCase()) + '</span></li>'; };
+            var linhaC = function (x) {
+                var acoes = '';
+                if (x.data >= dados.hoje) {
+                    acoes = '<span class="cen-r-li-acoes"><a href="' + urlAgenda(x.data, x.medicoId, x.id) + '" title="Ver na agenda"><i class="fa fa-calendar"></i></a>' +
+                        (x.status === 'AGENDADO' || !x.status ? '<a class="cen-r-whats" data-consulta="' + x.id + '" title="Pedir confirmação pelo WhatsApp"><i class="fa fa-whatsapp"></i></a>' : '') + '</span>';
+                }
+                return '<li><b>' + esc(x.data.split('-').reverse().join('/')) + '</b><span>' + esc(x.hora) + ' · ' + esc(x.medico) + ' · ' + esc((x.status || '').toLowerCase()) +
+                    (x.confirmacao === 1 ? ' · <i class="fa fa-check-circle cen-conf-1"></i> confirmou' : '') + '</span>' + acoes + '</li>';
+            };
             var html = '<div class="cen-r-topo">' +
                 '<div class="cen-avatar" style="background:' + cor(p.id) + '">' + esc(iniciais(p.nome)) + '</div>' +
                 '<div><div class="cen-r-nome">' + esc(p.nome) + (p.aniversario ? ' 🎂' : '') + '</div>' +
@@ -330,6 +340,13 @@
             if (h.recentes.length) { html += '<div class="cen-r-secao"><h4>Consultas anteriores</h4><ul class="cen-r-lista">' + h.recentes.map(linhaC).join('') + '</ul></div>'; }
             if (h.proximas.length) { html += '<div class="cen-r-secao"><h4>Próximas consultas</h4><ul class="cen-r-lista">' + h.proximas.map(linhaC).join('') + '</ul></div>'; }
             html += '<div class="cen-r-acoes">';
+            var cons = idConsulta && dados ? dados.consultas.filter(function (x) { return String(x.id) === String(idConsulta); })[0] : null;
+            if (cons) {
+                html += '<a class="btn btn-white" href="' + urlAgenda(dados.hoje, cons.medico.id, cons.id) + '"><i class="fa fa-calendar"></i> Ver na agenda</a>';
+                if (cons.status === 'AGENDADO') {
+                    html += '<a class="btn btn-white cen-r-whats" data-consulta="' + cons.id + '"><i class="fa fa-whatsapp" style="color:#25d366"></i> Pedir confirmação</a>';
+                }
+            }
             if (ehMedico && idConsulta) { html += '<a class="btn btn-primary" href="/atendimento/?consulta=' + encodeURIComponent(idConsulta) + '"><i class="fa fa-user-md"></i> Abrir atendimento</a>'; }
             html += '<button type="button" class="btn btn-white" data-dismiss="modal">Fechar</button></div>';
             if (!c) { html += '<div class="cen-r-privado"><i class="fa fa-lock"></i> Os dados clínicos aparecem só para médicos.</div>'; }
@@ -341,9 +358,49 @@
     }
 
     /* ------------------------------------------------------------ eventos */
-    $(document).on('click', '#cenEspera .cen-pessoa, #cenLinha .cen-item', function () {
+    // Endereço da agenda já no dia, no médico e na consulta (a agenda rola até ela e destaca)
+    function urlAgenda(data, medico, consulta, acao) {
+        return '/agenda/consultas/?data=' + encodeURIComponent(data) + '&id_medico=' + encodeURIComponent(medico || 0) +
+            '&consulta=' + encodeURIComponent(consulta) + (acao ? '&acao=' + acao : '');
+    }
+    // Pedido de confirmação: a mesma janela de WhatsApp da agenda, aberta aqui mesmo
+    function pedeConfirmacao(idConsulta) {
+        if (typeof EnviaWhatsApp !== 'function') { return; }
+        $('#cenModalPaciente').modal('hide');
+        setTimeout(function () { EnviaWhatsApp({ id: idConsulta }); }, 250);
+    }
+    // a janela do WhatsApp chama AtualizaTabela() depois de enviar/confirmar/cancelar
+    window.AtualizaTabela = function () { setTimeout(carrega, 800); };
+
+    // paciente da sala de espera: o médico que vai atender (o usuário logado) cai direto no
+    // prontuário (atendimento, como o clique no paciente na agenda); os outros vão para a agenda
+    // de hoje, no médico dele, já na linha da consulta
+    $(document).on('click', '#cenEspera .cen-pessoa', function (e) {
+        if ($(e.target).closest('.cen-pessoa-resumo').length) { return; }
+        var $p = $(this);
+        if (dados && dados.medico && String($p.data('medico')) === String(dados.medico)) {
+            window.location.href = '/atendimento/?consulta=' + encodeURIComponent($p.data('consulta'));
+            return;
+        }
+        window.location.href = urlAgenda($p.data('data'), $p.data('medico'), $p.data('consulta'));
+    });
+    $(document).on('click', '#cenEspera .cen-pessoa-resumo', function (e) {
+        e.stopPropagation();
+        var $p = $(this).closest('.cen-pessoa');
+        abreResumo($p.data('paciente'), $p.data('consulta'));
+    });
+    $(document).on('click', '#cenLinha .cen-item', function () {
         abreResumo($(this).data('paciente'), $(this).data('consulta'));
     });
+    $(document).on('click', '#cenPendentes .cen-zap', function (e) {
+        e.stopPropagation();
+        pedeConfirmacao($(this).closest('.cen-pend').data('consulta'));
+    });
+    $(document).on('click', '#cenPendentes .cen-pend-nome', function () {
+        var $p = $(this).closest('.cen-pend');
+        window.location.href = urlAgenda($p.data('data'), $p.data('medico'), $p.data('consulta'));
+    });
+    $(document).on('click', '.cen-r-whats', function () { pedeConfirmacao($(this).data('consulta')); });
     $(document).on('click', '#cenAbas a', function () {
         $('#cenAbas a').removeClass('ativa'); $(this).addClass('ativa');
         filtroLinha = $(this).data('filtro');

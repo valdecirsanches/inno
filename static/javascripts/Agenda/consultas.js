@@ -343,7 +343,9 @@ Medico.load(function(callback){
     CarregaListaMedicos().done(function (res) { Ret($.extend(true, [], res)); });
     function Ret(res){
         callback(res);
-        if(getUrlParameter('id_medico')){
+        // médico do endereço que não está na lista (inativo, de outra clínica): mostra todos,
+        // em vez de deixar a agenda em branco
+        if(getUrlParameter('id_medico') && Medico.options[getUrlParameter('id_medico')]){
             Medico.setValue(getUrlParameter('id_medico'));
         } else {
             Medico.setValue(0);
@@ -1632,3 +1634,33 @@ function FormatoConvenio(value, row, index){
         `
     ].join('');
 }
+
+
+/* Vindo da Central do Dia: /agenda/consultas/?data=...&id_medico=...&consulta=ID[&acao=whatsapp]
+   Quando a agenda termina de montar, rola até a consulta, destaca a linha e, com acao=whatsapp,
+   abre a janela de confirmação pelo WhatsApp dessa consulta. Sem ?consulta= não faz nada. */
+(function () {
+    var alvo = getUrlParameter('consulta');
+    if (!alvo) { return; }
+    var acao = getUrlParameter('acao'), feito = false;
+    $('#tabelaConsultas').on('post-body.bs.table', function () {
+        if (feito) { return; }
+        var $tr = $('#tabelaConsultas tbody tr[data-uniqueid="' + alvo + '"]');
+        if (!$tr.length) { return; }
+        feito = true;
+        setTimeout(function () {
+            var topo = $tr.offset().top - Math.max(120, $(window).height() / 3);
+            $('html, body, #page-wrapper').animate({ scrollTop: topo }, 400);
+            $tr.addClass('consulta-destacada');
+            setTimeout(function () { $tr.removeClass('consulta-destacada'); }, 6000);
+            if (acao === 'whatsapp' && typeof EnviaWhatsApp === 'function') {
+                var row = $('#tabelaConsultas').bootstrapTable('getRowByUniqueId', alvo);
+                if (row) { EnviaWhatsApp(row); }
+            }
+        }, 300);
+    });
+    $('<style>').text(
+        '#tabelaConsultas tr.consulta-destacada > td { animation: consultaDestaque 1.5s ease-in-out 4; }' +
+        '@keyframes consultaDestaque { 0%,100% { box-shadow: none; } 50% { background: #fff3cd !important; box-shadow: inset 0 0 0 2px #f8ac59; } }'
+    ).appendTo('head');
+})();

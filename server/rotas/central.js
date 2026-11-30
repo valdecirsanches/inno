@@ -119,7 +119,7 @@ module.exports = function (app) {
     const pacsA = await porIds('TbPacientes', amanhaL.map((c) => c.fk_paciente_id));
     const medsA = await porIds('TbMedicos', amanhaL.map((c) => c.fk_medico_id));
     const pendentes = amanhaL.filter((c) => !Number(c.confirmacao)).map((c) => ({
-      id: c.id, hora: horaTxt(c.hora).slice(0, 5), paciente: (pacsA[c.fk_paciente_id] || {}).paciente || '',
+      id: c.id, hora: horaTxt(c.hora).slice(0, 5), paciente: (pacsA[c.fk_paciente_id] || {}).paciente || '', pacienteId: c.fk_paciente_id, medicoId: c.fk_medico_id || 0,
       celular: (pacsA[c.fk_paciente_id] || {}).celular || (pacsA[c.fk_paciente_id] || {}).telefone || '',
       medico: nomeMedico(medsA[c.fk_medico_id]),
     }));
@@ -164,7 +164,7 @@ module.exports = function (app) {
     const meds = await porIds('TbMedicos', todas.map((c) => c.fk_medico_id));
     const passadas = todas.filter((c) => dataTxt(c.data) < hoje);
     const atendidas = todas.filter((c) => c.status === 'ATENDIDO');
-    const linhaC = (c) => ({ id: c.id, data: dataTxt(c.data), hora: horaTxt(c.hora).slice(0, 5), status: c.status || '', medico: nomeMedico(meds[c.fk_medico_id]) });
+    const linhaC = (c) => ({ id: c.id, data: dataTxt(c.data), hora: horaTxt(c.hora).slice(0, 5), status: c.status || '', medico: nomeMedico(meds[c.fk_medico_id]), medicoId: c.fk_medico_id || 0, confirmacao: Number(c.confirmacao || 0) });
 
     const out = {
       paciente: {

@@ -332,6 +332,15 @@ Painel ao vivo (atualiza a cada 30 s; cronômetros a cada segundo) para recepç�
   médicos**, a última queixa principal, a última hipótese diagnóstica e as prescrições recentes,
   com o botão "Abrir atendimento";
 - modo painel (tela cheia), para deixar aberto na recepção ou no consultório.
+- ações que levam ao lugar certo (2.5.2): clicar num paciente da sala de espera abre o
+  **prontuário** (atendimento) quando o usuário é o médico dele; para os outros, abre a agenda de
+  hoje no médico dele, rolando até a linha da consulta e destacando-a
+  (`/agenda/consultas/?data=…&id_medico=…&consulta=…`, tratado no fim de `Agenda/consultas.js`;
+  com `&acao=whatsapp` abre também a janela do WhatsApp). O pedido de confirmação (amanhã sem
+  confirmação e o resumo do paciente) abre a mesma janela de WhatsApp da agenda, na própria
+  Central. Na agenda, um `id_medico` do endereço que não está na lista (médico inativo ou de outra
+  clínica) mostra todos os médicos, em vez de deixar a agenda em branco; e o endereço do
+  `RestauraAgendamento/` na janela do WhatsApp ficou absoluto (o mesmo, visto da agenda).
 
 Escopo igual ao da agenda: usuário médico vê só a própria agenda; os outros veem a clínica e
 podem filtrar por médico. Desde a 2.5.1 a Central é também a página inicial (`/`, "Principal"),

@@ -48,6 +48,8 @@
 {% endblock %}
 
 {% block js %}
+<script src="/static/javascripts/WhatsApp/whatsapp.js?{{ user.release }}" type="application/javascript"></script>
+<script src="/static/javascripts/Agenda/whatsapp.js?{{ user.release }}" type="application/javascript"></script>
 <script src="/static/javascripts/Central/central.js?{{ user.release }}" type="application/javascript"></script>
 <script type="application/javascript">
     if ($('#login_atualizacao').val() == 'False'){

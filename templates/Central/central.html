@@ -18,5 +18,7 @@
 
 {% block js %}
     {{ super() }}
+    <script src="/static/javascripts/WhatsApp/whatsapp.js?{{ user.release }}" type="application/javascript"></script>
+    <script src="/static/javascripts/Agenda/whatsapp.js?{{ user.release }}" type="application/javascript"></script>
     <script src="/static/javascripts/Central/central.js?{{ user.release }}" type="application/javascript"></script>
 {% endblock %}

@@ -2,6 +2,29 @@
   "LEIA": "Histórico de versões do AppClinic e do Inno (o mesmo arquivo nos dois). A primeira é a atual. Para uma versão nova use: node tools/versao/nova.js",
   "versoes": [
     {
+      "versao": "2.5.2",
+      "data": "30/11/2026",
+      "titulo": "Central do Dia: cada clique leva à tela certa",
+      "itens": [
+        {
+          "tipo": "melhoria",
+          "texto": "Sala de espera: o médico que vai atender abre direto o prontuário do paciente; a recepção abre a agenda de hoje já na linha da consulta, destacada."
+        },
+        {
+          "tipo": "melhoria",
+          "texto": "Pedido de confirmação pelo WhatsApp (pacientes de amanhã e resumo do paciente) abre a mesma janela de envio da agenda, sem sair da Central."
+        },
+        {
+          "tipo": "melhoria",
+          "texto": "Resumo do paciente com atalhos 'Ver na agenda' e 'Pedir confirmação' para as consultas de hoje e as próximas."
+        },
+        {
+          "tipo": "correcao",
+          "texto": "Agenda aberta com um médico inativo ou de outra clínica no endereço mostrava a lista em branco; agora mostra todos os médicos."
+        }
+      ]
+    },
+    {
       "versao": "2.5.1",
       "data": "30/11/2026",
       "titulo": "Central do Dia na página inicial",
