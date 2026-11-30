@@ -21,6 +21,7 @@ const MODULOS = [
   require('./api-memed'),
   require('./api-whatsapp'),
   require('./robo'),
+  require('./central'),
 ];
 
 // rotas que no Django tinham @csrf_exempt

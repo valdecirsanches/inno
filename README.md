@@ -315,6 +315,30 @@ Usuários tem também o botão **Redefinir senha** (`POST /seguranca/usuario/sen
 no AppClinic): aparece só para administradores e só com um usuário aberto; grava a senha nova e,
 se for a do próprio administrador, ele continua conectado.
 
+## Central do Dia (novo no Inno, 2.5.0)
+
+Opção nova no menu (`/central/`), só de leitura: não muda nenhuma outra tela nem grava nada.
+Painel ao vivo (atualiza a cada 30 s; cronômetros a cada segundo) para recepção e médicos:
+
+- números do dia (consultas, sala de espera, em atendimento, atendidos, faltas, espera média,
+  confirmados pelo WhatsApp); clicar num número filtra a linha do dia;
+- sala de espera com cronômetro por paciente (verde até 15 min, amarelo até 30, vermelho depois);
+- linha do dia com a marca de "agora", confirmação do WhatsApp, encaixe/balcão e aniversário;
+- "Atenção agora": quem espera há mais de 30 min, atendimento que passa de 1 h, quem não chegou,
+  quem cancelou pelo WhatsApp, médico atrasado, aniversariantes e pendências de amanhã;
+- médicos do dia: andamento, quem está atendendo, próximo paciente, consulta média e atraso;
+- últimos 7 dias (atendidos e faltas) e a lista de amanhã sem confirmação, com atalho do WhatsApp;
+- resumo do paciente ao clicar: histórico, faltas, contato, próximas consultas e, **só para
+  médicos**, a última queixa principal, a última hipótese diagnóstica e as prescrições recentes,
+  com o botão "Abrir atendimento";
+- modo painel (tela cheia), para deixar aberto na recepção ou no consultório.
+
+Escopo igual ao da agenda: usuário médico vê só a própria agenda; os outros veem a clínica e
+podem filtrar por médico. Arquivos: `server/rotas/central.js`, `templates/Central/central.html`,
+`static/javascripts/Central/central.js`, `static/css/Central/central.css`; o item do menu está no
+`base.html` (também no do AppClinic, para as telas continuarem iguais na comparação; lá o endereço
+não existe). Teste: `node tools/testes/central.js`.
+
 ## Diferenças em relação ao AppClinic
 
 O Inno reproduz até os erros do AppClinic, porque as telas contam com eles. As exceções, todas a favor do usuário:

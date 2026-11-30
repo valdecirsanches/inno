@@ -2,6 +2,25 @@
   "LEIA": "Histórico de versões do AppClinic e do Inno (o mesmo arquivo nos dois). A primeira é a atual. Para uma versão nova use: node tools/versao/nova.js",
   "versoes": [
     {
+      "versao": "2.5.0",
+      "data": "30/11/2026",
+      "titulo": "Central do Dia",
+      "itens": [
+        {
+          "tipo": "novo",
+          "texto": "Central do Dia (novo item no menu): painel ao vivo com a sala de espera e o tempo de cada paciente, a linha do dia, os médicos (quem está atendendo, próximo paciente, atraso), alertas do que precisa de atenção agora, aniversariantes e os pacientes de amanhã sem confirmação."
+        },
+        {
+          "tipo": "novo",
+          "texto": "Resumo do paciente com um clique: histórico, faltas e contato; para os médicos, também a última queixa, a última hipótese diagnóstica e as prescrições recentes, antes de chamar o paciente."
+        },
+        {
+          "tipo": "novo",
+          "texto": "Modo painel (tela cheia) para deixar a Central aberta na recepção ou no consultório."
+        }
+      ]
+    },
+    {
       "versao": "2.4.25",
       "data": "30/11/2026",
       "titulo": "Cadastro de paciente: Salvar sempre informa o resultado",

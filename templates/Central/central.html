@@ -1,0 +1,122 @@
+{% extends "Base/base.html" %}
+
+{% block head %}
+    {{ super() }}
+    <link href="/static/css/Cadastros/cadastros.css?{{ user.release }}" rel="stylesheet">
+    <link href="/static/css/Central/central.css?{{ user.release }}" rel="stylesheet">
+{% endblock %}
+
+{% block container_cabecalho %}
+    <div class="row wrapper border-bottom white-bg page-heading cad-heroi cen-heroi">
+        <div class="cad-heroi-icone"><i class="fa fa-heartbeat" aria-hidden="true"></i></div>
+        <div class="cad-heroi-texto">
+            <h2><span id="cenSaudacao">Olá</span>, {{ user.first_name or user.login }}</h2>
+            <p class="cad-heroi-sub">
+                <span id="cenDataExtenso"></span> · {{ user.fk_clinica.nome if user.fk_clinica else '' }}
+                · <span class="cen-ao-vivo"><i></i> ao vivo</span> <span id="cenAtualizado" class="cen-atualizado"></span>
+            </p>
+            <ol class="breadcrumb">
+                <li><a href="/">Home</a></li>
+                <li class="active"><strong>Central do Dia</strong></li>
+            </ol>
+        </div>
+        <div class="cen-heroi-direita">
+            <div class="cen-relogio" id="cenRelogio">--:--</div>
+            {% if not ehMedico %}
+            <select id="cenMedico" class="form-control input-sm cen-filtro" title="Filtrar por médico">
+                <option value="0">Todos os médicos</option>
+            </select>
+            {% endif %}
+            <button type="button" class="btn btn-sm btn-white" id="cenModoPainel" title="Tela cheia, para deixar aberta na recepção ou no consultório">
+                <i class="fa fa-desktop"></i> Modo painel
+            </button>
+        </div>
+    </div>
+{% endblock %}
+
+{% block cabecalho_botoes %}
+{% endblock %}
+
+{% block container_corpo %}
+<div class="cen-page" id="cenPage" data-medico="{{ 'sim' if ehMedico else '' }}">
+
+    <!-- números do dia -->
+    <div class="cen-kpis">
+        <div class="cen-kpi" data-filtro="todos"><div class="cen-kpi-n" id="kTotal">–</div><div class="cen-kpi-r">Consultas hoje</div><div class="cen-kpi-barra"><span id="kProgresso"></span></div></div>
+        <div class="cen-kpi cen-amarelo" data-filtro="AGUARDANDO"><div class="cen-kpi-n" id="kAguardando">–</div><div class="cen-kpi-r">Na sala de espera</div></div>
+        <div class="cen-kpi cen-azul" data-filtro="ATENDIMENTO"><div class="cen-kpi-n" id="kAtendimento">–</div><div class="cen-kpi-r">Em atendimento</div></div>
+        <div class="cen-kpi cen-verde" data-filtro="ATENDIDO"><div class="cen-kpi-n" id="kAtendidos">–</div><div class="cen-kpi-r">Atendidos</div></div>
+        <div class="cen-kpi cen-vermelho" data-filtro="FALTOU"><div class="cen-kpi-n" id="kFaltas">–</div><div class="cen-kpi-r">Faltas</div></div>
+        <div class="cen-kpi"><div class="cen-kpi-n" id="kEspera">–</div><div class="cen-kpi-r">Espera média</div></div>
+        <div class="cen-kpi"><div class="cen-kpi-n" id="kConfirmados">–</div><div class="cen-kpi-r">Confirmados pelo WhatsApp</div></div>
+    </div>
+
+    <div class="row">
+        <!-- coluna principal -->
+        <div class="col-lg-8">
+            <div class="cen-card">
+                <div class="cen-card-cab">
+                    <h3><i class="fa fa-clock-o"></i> Sala de espera agora</h3>
+                    <span class="cen-legenda"><i class="cen-bola cen-b-verde"></i>até 15 min <i class="cen-bola cen-b-amarelo"></i>15 a 30 <i class="cen-bola cen-b-vermelho"></i>mais de 30</span>
+                </div>
+                <div id="cenEspera" class="cen-espera"></div>
+            </div>
+
+            <div class="cen-card">
+                <div class="cen-card-cab">
+                    <h3><i class="fa fa-list-ol"></i> Linha do dia</h3>
+                    <div class="cen-abas" id="cenAbas">
+                        <a data-filtro="todos" class="ativa">Todos</a>
+                        <a data-filtro="proximos">Próximos</a>
+                        <a data-filtro="AGUARDANDO">Aguardando</a>
+                        <a data-filtro="ATENDIMENTO">Em atendimento</a>
+                        <a data-filtro="ATENDIDO">Atendidos</a>
+                        <a data-filtro="FALTOU">Faltas</a>
+                    </div>
+                </div>
+                <div id="cenLinha" class="cen-linha"></div>
+            </div>
+        </div>
+
+        <!-- lateral -->
+        <div class="col-lg-4">
+            <div class="cen-card">
+                <div class="cen-card-cab"><h3><i class="fa fa-bell"></i> Atenção agora</h3></div>
+                <div id="cenAlertas" class="cen-alertas"></div>
+            </div>
+
+            <div class="cen-card">
+                <div class="cen-card-cab"><h3><i class="fa fa-user-md"></i> Médicos hoje</h3></div>
+                <div id="cenMedicos" class="cen-medicos"></div>
+            </div>
+
+            <div class="cen-card">
+                <div class="cen-card-cab"><h3><i class="fa fa-bar-chart"></i> Últimos 7 dias</h3></div>
+                <div id="cenSemana" class="cen-semana"></div>
+            </div>
+
+            <div class="cen-card">
+                <div class="cen-card-cab">
+                    <h3><i class="fa fa-calendar"></i> Amanhã sem confirmação</h3>
+                    <span class="cen-badge" id="cenPendN">0</span>
+                </div>
+                <div id="cenPendentes" class="cen-pendentes"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- resumo do paciente -->
+<div class="modal inmodal fade" id="cenModalPaciente" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content cen-resumo">
+            <div class="modal-body" id="cenResumo"></div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block js %}
+    {{ super() }}
+    <script src="/static/javascripts/Central/central.js?{{ user.release }}" type="application/javascript"></script>
+{% endblock %}

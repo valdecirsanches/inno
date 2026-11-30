@@ -95,6 +95,10 @@
                     </li>
                     {% endblock %}
 
+                    <li class="{% block central %}{% endblock %}">
+                        <a href="/central/" title="Painel ao vivo do dia: sala de espera, médicos, alertas e resumo do paciente"><i class="fa fa-heartbeat"></i> <span class="nav-label">Central do Dia</span> <span class="label label-primary pull-right">novo</span></a>
+                    </li>
+
                     <li class="{% block prontuario %} {% endblock %}">
                         <a href="#" data-toggle="tooltip" data-placement="right" title="Algumas opções para adminstração do sistema..."><i class="fa fa-stethoscope"></i>
                             <span class="nav-label">
