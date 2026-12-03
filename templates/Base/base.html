@@ -43,6 +43,9 @@
     {% endblock %}
     <link href="/static/css/animate.css" rel="stylesheet">
     <link href="/static/css/style.css" rel="stylesheet">
+    <!-- menu lateral: estilo escolhido pelo usuário (moderno ou clássico), aplicado antes de desenhar a página -->
+    <link href="/static/css/Base/menu-moderno.css?{{ user.release }}" rel="stylesheet">
+    <script>try { if (localStorage.getItem('inno_menu') === 'moderno') { document.documentElement.className += ' menu-moderno'; } } catch (e) { }</script>
 
 
 
@@ -403,6 +406,7 @@
     {% endblock %}
 
 
+        <script src="/static/javascripts/Base/menu-moderno.js?{{ user.release }}" type="application/javascript"></script>
     </body>
 
 </html>

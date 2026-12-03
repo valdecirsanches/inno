@@ -2,6 +2,21 @@
   "LEIA": "Histórico de versões do AppClinic e do Inno (o mesmo arquivo nos dois). A primeira é a atual. Para uma versão nova use: node tools/versao/nova.js",
   "versoes": [
     {
+      "versao": "2.6.0",
+      "data": "03/12/2026",
+      "titulo": "Menu lateral moderno",
+      "itens": [
+        {
+          "tipo": "novo",
+          "texto": "Novo estilo de menu lateral, à escolha de cada usuário: visual moderno com cartão do usuário, destaque da tela atual, submenus em árvore e busca no menu (Ctrl+K). Troque em 'Menu moderno' na barra de cima; 'Menu clássico' volta ao de sempre."
+        },
+        {
+          "tipo": "novo",
+          "texto": "No menu moderno, o botão ☰ deixa só os ícones e o menu abre ao passar o mouse, liberando espaço para a tela."
+        }
+      ]
+    },
+    {
       "versao": "2.5.3",
       "data": "30/11/2026",
       "titulo": "Horários do médico já preenchidos",

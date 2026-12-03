@@ -365,6 +365,18 @@ horários dos dias marcados com o `limpa-horarios` que já existia e gera de nov
 Agenda" continua só acrescentando o que falta, como no AppClinic. O aviso e a caixa estão no
 `Modals/MedicoHorarios.html` dos dois repositórios. Teste: `node tools/testes/horarios-atuais.js`.
 
+## Menu lateral moderno (novo no Inno, 2.6.0)
+
+O usuário escolhe o estilo do menu lateral: o **clássico** (padrão, igual ao de sempre) ou o
+**moderno**. A troca fica em "Menu moderno / Menu clássico" na barra de cima e no menu do usuário,
+e é lembrada neste navegador (`localStorage` `inno_menu`). O moderno não muda o HTML do menu: só
+acrescenta, por JavaScript, o cartão do usuário (iniciais, clínica, versão), a busca no menu
+(Ctrl+K, Enter abre o primeiro item, Esc limpa), o título de seção, o destaque da página atual e o
+rodapé com o relógio e a volta ao clássico; o visual vem de `static/css/Base/menu-moderno.css`
+(tudo debaixo de `html.menu-moderno`). Recolhido (botão ☰), vira um trilho de ícones que abre ao
+passar o mouse. Arquivos: `static/css/Base/menu-moderno.css`, `static/javascripts/Base/menu-moderno.js`
+e três linhas no `base.html` (também no do AppClinic, para as telas continuarem iguais na comparação).
+
 ## Diferenças em relação ao AppClinic
 
 O Inno reproduz até os erros do AppClinic, porque as telas contam com eles. As exceções, todas a favor do usuário:
