@@ -2,6 +2,17 @@
   "LEIA": "Histórico de versões do AppClinic e do Inno (o mesmo arquivo nos dois). A primeira é a atual. Para uma versão nova use: node tools/versao/nova.js",
   "versoes": [
     {
+      "versao": "2.7.14",
+      "data": "03/12/2026",
+      "titulo": "Ficha do paciente inteira na tela",
+      "itens": [
+        {
+          "tipo": "melhoria",
+          "texto": "Visual moderno: a janela do paciente na Agenda e no atendimento agora cabe inteira na tela, sem rolar, e os botões Salvar e Fechar ficam sempre embaixo, ao alcance da mão."
+        }
+      ]
+    },
+    {
       "versao": "2.7.13",
       "data": "03/12/2026",
       "titulo": "Ficha do paciente da Agenda no visual moderno",

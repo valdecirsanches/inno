@@ -336,9 +336,9 @@ html.menu-moderno .mv-dica.mv-dica-on { opacity: 1; }
 /* ---------- janela "Cadastra Novo Paciente" (Agenda e atendimento) no visual moderno ----------
    Os campos ficam nos mesmos lugares e os botões com as cores de sempre (só os cantos mudam). */
 html:not(.menu-moderno) .mf-extra { display: none !important; }
-html.menu-moderno #modalCadastrar .modal-content { border: 0; border-radius: 18px; overflow: hidden; box-shadow: 0 30px 80px rgba(15, 27, 51, .35); }
+html.menu-moderno #modalCadastrar .modal-content { border: 0; border-radius: 18px; box-shadow: 0 30px 80px rgba(15, 27, 51, .35); background: #f6f8fb; }
 html.menu-moderno #modalCadastrar .modal-header {
-    position: relative; text-align: left; padding: 18px 24px; border: 0;
+    position: relative; text-align: left; padding: 18px 24px; border: 0; border-radius: 18px 18px 0 0;
     background:
         radial-gradient(420px 160px at 100% 0%, rgba(168, 85, 247, .30), transparent 60%),
         radial-gradient(360px 180px at 0% 100%, rgba(34, 211, 182, .28), transparent 60%),
@@ -386,5 +386,36 @@ html.menu-moderno #modalCadastrar .input-group .form-control { border-radius: 10
 html.menu-moderno #modalCadastrar .input-group-btn .btn { border-radius: 0 10px 10px 0; height: 36px; }
 html.menu-moderno #modalCadastrar textarea.form-control { border-radius: 10px; }
 html.menu-moderno #modalCadastrar .has-error .form-control { border-color: #ed5565; box-shadow: 0 0 0 3px rgba(237, 85, 101, .12); }
-html.menu-moderno #modalCadastrar .modal-footer { background: #fff; border-top: 1px solid #eef2f6; padding: 12px 24px; }
-html.menu-moderno #modalCadastrar .modal-footer .btn { border-radius: 10px; padding: 7px 18px; font-weight: 600; }
+/* botões sempre embaixo, ao alcance da mão: a barra flutua presa ao pé da tela enquanto a janela
+   rola (como na tela Iniciar); as cores dos botões são as de sempre */
+html.menu-moderno #modalCadastrar .modal-body { border-radius: 0 0 18px 18px; padding-bottom: 76px; }
+html.menu-moderno #modalCadastrar .modal-footer {
+    position: sticky; bottom: 14px; z-index: 5; width: max-content; max-width: calc(100% - 32px);
+    margin: -66px 16px 0 auto; padding: 8px 10px; display: flex; gap: 8px; align-items: center;
+    border: 1px solid rgba(255, 255, 255, .6); border-radius: 16px;
+    background: rgba(255, 255, 255, .85); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    box-shadow: 0 16px 40px rgba(15, 27, 51, .22);
+}
+html.menu-moderno #modalCadastrar .modal-footer .btn { margin: 0; border-radius: 11px; padding: 8px 20px; font-weight: 600; }
+html.menu-moderno #modalCadastrar .modal-footer .btn:hover { transform: translateY(-1px); }
+
+/* janela do paciente sem rolagem: tudo compacto para caber inteira na tela (2.7.14) */
+html.menu-moderno #modalCadastrar .modal-dialog { margin: 14px auto; }
+html.menu-moderno #modalCadastrar .modal-header { padding: 10px 20px; }
+html.menu-moderno #modalCadastrar .modal-header .close { top: 8px; }
+html.menu-moderno #modalCadastrar .mf-avatar { width: 40px; height: 40px; border-radius: 12px; font-size: 15px; }
+html.menu-moderno #modalCadastrar .mf-nome { font-size: 17px; }
+html.menu-moderno #modalCadastrar .mf-chips { margin-top: 3px; }
+html.menu-moderno #modalCadastrar .mf-chip { padding: 1px 9px; font-size: 11px; }
+html.menu-moderno #modalCadastrar .modal-body { padding: 2px 20px 64px; }
+html.menu-moderno #modalCadastrar .mf-secao { margin: 5px 0 2px; font-size: 10.5px; }
+html.menu-moderno #modalCadastrar .mf-secao .fa { width: 20px; height: 20px; border-radius: 6px; font-size: 11px; }
+html.menu-moderno #modalCadastrar .form-group { margin-bottom: 5px; }
+html.menu-moderno #modalCadastrar label { font-size: 10px; margin-bottom: 2px; }
+html.menu-moderno #modalCadastrar .form-control,
+html.menu-moderno #modalCadastrar .selectize-input { height: 31px; min-height: 31px; padding-top: 4px; padding-bottom: 4px; font-size: 13px; }
+html.menu-moderno #modalCadastrar .selectize-input { height: auto; }
+html.menu-moderno #modalCadastrar .input-group-btn .btn { height: 31px; padding-top: 4px; padding-bottom: 4px; }
+html.menu-moderno #modalCadastrar textarea.form-control { height: 98px !important; min-height: 0; resize: vertical; }
+html.menu-moderno #modalCadastrar .modal-footer { bottom: 10px; margin-top: -56px; padding: 6px 8px; }
+html.menu-moderno #modalCadastrar .modal-footer .btn { padding: 6px 18px; }

@@ -498,6 +498,11 @@ idade, convênio), títulos dos grupos (Identificação, Nascimento e filiação
 Convênio e médico) e campos arredondados. Mesmos campos, mesma ordem e botões com as cores de
 sempre; os títulos são `div.mf-extra`, que no clássico ficam escondidos.
 
+Desde a 2.7.14 a janela é compacta para caber inteira na tela sem rolagem (765 px numa tela de
+930 px; a clássica tem 876 px e rola), e os botões Salvar e Fechar ficam numa barra flutuante
+embaixo, à direita (`position: sticky`): se a tela for baixa e a janela rolar, eles continuam à
+mão. Por isso o `.modal-content` não usa `overflow: hidden` (os cantos ficam no cabeçalho).
+
 ## Pesquisa de paciente por voz (2.7.11; Histórico e nova fala na 2.7.12)
 
 Na tela Iniciar e no Histórico, no visual moderno, um microfone dentro da caixa de pesquisa
