@@ -66,7 +66,7 @@ var InnoMenu = (function () {
         $header.after('<li class="mm-titulo-secao mm-extra">Navegação</li>');
 
         var $rodape = $('<div class="mm-rodape mm-extra"><div class="mm-rodape-caixa"><i class="fa fa-magic"></i>' +
-            '<span><b class="mm-relogio"></b></span><a title="Voltar ao menu clássico">clássico</a></div></div>');
+            '<span><b class="mm-relogio"></b></span><a title="Voltar ao visual clássico (menu e telas)">visual clássico</a></div></div>');
         $('.navbar-static-side').append($rodape);
         $rodape.find('a').on('click', function () { aplica('classico'); });
         relogio();
@@ -83,6 +83,8 @@ var InnoMenu = (function () {
         html.classList.add('mm-trocando');
         setTimeout(function () { html.classList.remove('mm-trocando'); }, 500);
         grava(estilo);
+        // uma escolha só: o visual moderno vale para o menu, a tela de pacientes e o prontuário
+        ['paciente-moderno', 'prontuario-moderno'].forEach(function (c) { html.classList.toggle(c, estilo === 'moderno'); });
         if (estilo === 'moderno') {
             html.classList.add('menu-moderno');
             monta();
@@ -90,17 +92,17 @@ var InnoMenu = (function () {
         } else {
             html.classList.remove('menu-moderno');
         }
-        $('.mm-troca-estilo span').text(estilo === 'moderno' ? 'Menu clássico' : 'Menu moderno');
+        $('.mm-troca-estilo span').text(estilo === 'moderno' ? 'Visual clássico' : 'Visual moderno');
     }
 
     function alterna() { aplica(moderno() ? 'classico' : 'moderno'); }
 
     $(function () {
         // menu clássico: a troca fica no pé do menu lateral (no moderno, o rodapé dele já tem a troca)
-        $('.navbar-static-side').append('<div class="mm-pe-classico"><a href="#" class="mm-troca-estilo" title="Trocar o estilo do menu lateral">' +
+        $('.navbar-static-side').append('<div class="mm-pe-classico"><a href="#" class="mm-troca-estilo" title="Trocar o visual do sistema (menu e telas)">' +
             '<i class="fa fa-magic"></i> <span></span></a></div>');
         $(document).on('click', '.mm-troca-estilo', function (e) { e.preventDefault(); alterna(); });
-        $('.mm-troca-estilo span').text(moderno() ? 'Menu clássico' : 'Menu moderno');
+        $('.mm-troca-estilo span').text(moderno() ? 'Visual clássico' : 'Visual moderno');
         if (moderno()) { monta(); marcaAtual(); }
         // escolha antiga só deste navegador: passa a ser do usuário
         if (window.__innoPref && window.__innoPref.menuDoNavegador) { grava(window.__innoPref.menuDoNavegador); }

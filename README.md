@@ -365,6 +365,16 @@ horários dos dias marcados com o `limpa-horarios` que já existia e gera de nov
 Agenda" continua só acrescentando o que falta, como no AppClinic. O aviso e a caixa estão no
 `Modals/MedicoHorarios.html` dos dois repositórios. Teste: `node tools/testes/horarios-atuais.js`.
 
+## Visual moderno: uma escolha só (2.7.3)
+
+Desde a 2.7.3 há uma troca só, no pé do menu lateral: "Visual moderno" (no clássico) e "visual
+clássico" (no rodapé do moderno). Ela liga ou desliga o visual moderno de tudo ao mesmo tempo: menu,
+tela de pacientes e prontuário (as classes `menu-moderno`, `paciente-moderno` e `prontuario-moderno`
+no `<html>`). A escolha fica no usuário, na chave `menu` de `inno_preferencias`; as chaves
+`tela_paciente` e `tela_prontuario` das versões 2.6.1 a 2.7.2 deixaram de ser usadas, e as trocas
+próprias da tela de pacientes e do prontuário saíram. No menu moderno, as abas do atendimento
+(terceiro nível) ficam recuadas e só a aba aberta acende.
+
 ## Menu lateral moderno (novo no Inno, 2.6.0)
 
 O usuário escolhe o estilo do menu lateral: o **clássico** (padrão, igual ao de sempre) ou o

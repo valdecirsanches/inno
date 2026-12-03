@@ -144,8 +144,8 @@ html.menu-moderno .nav-second-level li a::before {
 html.menu-moderno .nav-second-level li a i.fa { display: none; }
 html.menu-moderno .nav-second-level li a:hover { background: var(--mm-suave); color: #fff !important; }
 html.menu-moderno .nav-second-level li a:hover::before { border-color: var(--mm-acento-1); }
-html.menu-moderno .nav-second-level li.active a { color: #fff !important; background: rgba(34, 211, 182, .12); }
-html.menu-moderno .nav-second-level li.active a::before { background: var(--mm-acento-1); border-color: var(--mm-acento-1); box-shadow: 0 0 10px var(--mm-acento-1); }
+html.menu-moderno .nav-second-level li.active > a { color: #fff !important; background: rgba(34, 211, 182, .12); }
+html.menu-moderno .nav-second-level li.active > a::before { background: var(--mm-acento-1); border-color: var(--mm-acento-1); box-shadow: 0 0 10px var(--mm-acento-1); }
 
 /* resultado da busca */
 html.menu-moderno #side-menu li.mm-escondido { display: none !important; }
@@ -284,3 +284,12 @@ html.menu-moderno .mm-agenda .switchery { margin: 0 2px 0 3px; transform: scale(
 html:not(.menu-moderno) #side-menu { padding-bottom: 56px; }
 html.menu-moderno .mm-pe-classico,
 body.mini-navbar .mm-pe-classico { display: none; }
+
+/* terceiro nível (abas do atendimento): mais recuado e mais leve; só a aba aberta acende */
+html.menu-moderno .nav-third-level {
+    margin: 2px 0 6px 14px !important; padding: 0 !important; background: none !important;
+    border-left: 1px dashed rgba(198, 210, 227, .18);
+}
+html.menu-moderno .nav-third-level li a { padding: 5px 10px 5px 18px !important; font-size: 12.5px; font-weight: 500; }
+html.menu-moderno .nav-third-level li a::before { width: 6px; height: 6px; margin-top: -3px; left: -9px; }
+html.menu-moderno .nav-second-level li.active > a .fa.arrow { color: inherit; }

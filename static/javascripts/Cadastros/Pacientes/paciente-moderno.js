@@ -1,7 +1,7 @@
 /*
- * Tela de pacientes: o usuário escolhe entre a clássica (padrão) e a moderna. É a mesma tela,
- * com os mesmos campos, botões e funções (iniciar.js); aqui só se acrescenta o cabeçalho do
- * paciente e a troca de estilo. A escolha fica no usuário (servidor), em qualquer computador.
+ * Tela de pacientes no visual moderno (ligado junto com o menu, no pé do menu lateral). É a mesma
+ * tela, com os mesmos campos, botões e funções (iniciar.js); aqui só se acrescenta o cabeçalho do
+ * paciente e os títulos dos grupos de campos.
  */
 (function () {
     'use strict';
@@ -19,11 +19,8 @@
         '<div class="pm-heroi pm-extra">' +
             '<div class="pm-avatar"></div>' +
             '<div class="pm-quem"><div class="pm-nome"></div><div class="pm-chips"></div></div>' +
-            '<div class="pm-heroi-acoes"><a class="pm-troca-estilo" title="Voltar para a tela de pacientes de sempre"><i class="fa fa-columns"></i> Tela clássica</a></div>' +
         '</div>');
     $raiz.prepend($heroi);
-    $raiz.find('> label[for="pesquisa_str_iniciar"]').append(
-        '<a class="pm-troca pm-troca-classica pm-troca-estilo" title="Mesma tela, com visual novo"><i class="fa fa-magic"></i> Experimentar a tela moderna</a>');
 
     // títulos dos grupos de campos (só aparecem na tela moderna; não são campos do formulário)
     var $comp = $('#formComplementosPaciente');
@@ -63,15 +60,6 @@
     setInterval(atualiza, 400);
     $(document).on('input change', '#formDadosPaciente :input', atualiza);
 
-    $(document).on('click', '.pm-troca-estilo', function (e) {
-        e.preventDefault();
-        var nova = moderna() ? 'classica' : 'moderna';
-        document.documentElement.classList.toggle('paciente-moderno', nova === 'moderna');
-        ultimo = '';
-        atualiza();
-        $.ajax({ url: '/inno/preferencias/', method: 'POST', data: { chave: 'tela_paciente', valor: nova } });
-        if (window.__innoPref) { window.__innoPref.tela_paciente = nova; }
-    });
     atualiza();
 })();
 

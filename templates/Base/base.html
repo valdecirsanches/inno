@@ -46,14 +46,13 @@
     <!-- menu lateral: estilo escolhido pelo usuário (moderno ou clássico), aplicado antes de desenhar a página -->
     <link href="/static/css/Base/menu-moderno.css?{{ user.release }}" rel="stylesheet">
     <script>
-    // estilo do menu escolhido pelo usuário (guardado no servidor, vale em qualquer computador)
-    window.__innoPref = { menu: '{{ user.inno.menu }}', tela_paciente: '{{ user.inno.tela_paciente }}', tela_prontuario: '{{ user.inno.tela_prontuario }}' };
+    // visual escolhido pelo usuário no pé do menu lateral (moderno ou clássico), guardado no servidor:
+    // vale para tudo de uma vez (menu, tela de pacientes e prontuário)
+    window.__innoPref = { menu: '{{ user.inno.menu }}' };
     (function () {
         var m = window.__innoPref.menu;
         if (!m) { try { m = localStorage.getItem('inno_menu') || ''; } catch (e) { m = ''; } window.__innoPref.menuDoNavegador = m; }
-        if (m === 'moderno') { document.documentElement.className += ' menu-moderno'; }
-        if (window.__innoPref.tela_paciente === 'moderna') { document.documentElement.className += ' paciente-moderno'; }
-        if (window.__innoPref.tela_prontuario === 'moderna') { document.documentElement.className += ' prontuario-moderno'; }
+        if (m === 'moderno') { document.documentElement.className += ' menu-moderno paciente-moderno prontuario-moderno'; }
     })();
     </script>
 

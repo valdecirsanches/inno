@@ -2,6 +2,21 @@
   "LEIA": "Histórico de versões do AppClinic e do Inno (o mesmo arquivo nos dois). A primeira é a atual. Para uma versão nova use: node tools/versao/nova.js",
   "versoes": [
     {
+      "versao": "2.7.3",
+      "data": "03/12/2026",
+      "titulo": "Visual moderno ou clássico numa escolha só",
+      "itens": [
+        {
+          "tipo": "melhoria",
+          "texto": "Uma troca só, no pé do menu lateral ('Visual moderno' / 'visual clássico'), muda o sistema todo de uma vez: menu, tela de pacientes e prontuário. As trocas separadas de cada tela saíram."
+        },
+        {
+          "tipo": "correcao",
+          "texto": "No menu moderno, as abas do atendimento apareciam todas acesas; agora só a aba aberta fica em destaque."
+        }
+      ]
+    },
+    {
       "versao": "2.7.2",
       "data": "03/12/2026",
       "titulo": "Ditado por voz no prontuário",

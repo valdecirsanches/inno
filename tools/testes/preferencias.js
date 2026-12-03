@@ -9,18 +9,13 @@ const base = require('./base');
     const pagina = async () => (await t.vai('/cadastros/paciente/', { headers: { accept: 'text/html' } })).text();
     await t.confere('sem escolha: página sem preferências', async () => {
       const h = await pagina();
-      if (!h.includes("menu: '', tela_paciente: '', tela_prontuario: ''")) throw new Error(h.match(/__innoPref = [^;]*/));
+      if (!h.includes("window.__innoPref = { menu: '' }")) throw new Error(h.match(/__innoPref = [^;]*/));
     });
-    await t.confere('grava menu moderno e tela moderna', async () => {
-      const r1 = await grava('menu', 'moderno'), r2 = await grava('tela_paciente', 'moderna');
-      if (r1.status !== 200 || r2.status !== 200) throw new Error(`${r1.status} ${r2.status}`);
+    await t.confere('visual moderno: uma escolha só, vale para o menu e as telas', async () => {
+      const r1 = await grava('menu', 'moderno');
+      if (r1.status !== 200) throw new Error(String(r1.status));
       const h = await pagina();
-      if (!h.includes("menu: 'moderno', tela_paciente: 'moderna'")) throw new Error(h.match(/__innoPref = [^;]*/));
-    });
-    await t.confere('prontuário moderno também é guardado', async () => {
-      const r = await grava('tela_prontuario', 'moderna');
-      const h = await pagina();
-      if (r.status !== 200 || !h.includes("tela_prontuario: 'moderna'")) throw new Error(h.match(/__innoPref = [^;]*/));
+      if (!h.includes("window.__innoPref = { menu: 'moderno' }") || !h.includes("' menu-moderno paciente-moderno prontuario-moderno'")) throw new Error(h.match(/__innoPref = [^;]*/));
     });
     await t.confere('troca de volta (atualiza, não duplica)', async () => {
       await grava('menu', 'classico');
