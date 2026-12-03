@@ -489,6 +489,15 @@ selecionada e da área da prescrição ficam as originais, na Agenda, na lista d
 no prontuário. O moderno muda só tamanho, espaço e cantos (e o menu e o cabeçalho da página).
 Ao mexer no visual moderno, confira as cores das duas versões com `getComputedStyle`.
 
+## Janela do paciente da Agenda e do atendimento no visual moderno (2.7.13)
+
+A janela `#modalCadastrar` ("Cadastra Novo Paciente", na Agenda e no atendimento) ganha no
+moderno (`InnoFichaModal` em `Base/menu-moderno.js`, estilo `.mf-*` em `Base/menu-moderno.css`):
+cabeçalho escuro com as iniciais, o nome e os chips do paciente (cadastrado/novo, prontuário,
+idade, convênio), títulos dos grupos (Identificação, Nascimento e filiação, Endereço, Contato,
+Convênio e médico) e campos arredondados. Mesmos campos, mesma ordem e botões com as cores de
+sempre; os títulos são `div.mf-extra`, que no clássico ficam escondidos.
+
 ## Pesquisa de paciente por voz (2.7.11; Histórico e nova fala na 2.7.12)
 
 Na tela Iniciar e no Histórico, no visual moderno, um microfone dentro da caixa de pesquisa

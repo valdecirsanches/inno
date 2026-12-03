@@ -248,3 +248,62 @@ $(window).on('load', function () {
     var liga = function () { InnoPesquisaVoz(document.getElementById('pesquisa_str_iniciar')); };
     liga(); setTimeout(liga, 800);
 });
+
+/* Janela "Cadastra Novo Paciente" (Agenda e atendimento) no visual moderno: cabeçalho com as
+   iniciais, o nome e os dados principais do paciente, e títulos dos grupos de campos. Os campos,
+   a ordem, os botões e as cores continuam os mesmos; no clássico nada disso aparece (.mf-extra). */
+function InnoFichaModal() {
+    'use strict';
+    var $m = $('#modalCadastrar');
+    var $f = $m.find('#formCadastrar');
+    if (!$f.length || $m.data('innoFicha')) { return; }
+    $m.data('innoFicha', true).addClass('mf-ficha');
+
+    var $heroi = $('<div class="mf-heroi mf-extra"><div class="mf-avatar"></div>' +
+        '<div class="mf-quem"><div class="mf-nome"></div><div class="mf-chips"></div></div></div>');
+    $m.find('.modal-header').append($heroi);
+
+    var secoes = [
+        ['#id_id_div', 'fa-user', 'Identificação'],
+        ['#id_data_nasc_div', 'fa-birthday-cake', 'Nascimento e filiação'],
+        [$f.find('#id_cep_id').closest('.row').closest('.row')[0] || '#id_cep_id', 'fa-map-marker', 'Endereço'],
+        ['#id_telefone_div', 'fa-phone', 'Contato'],
+        [$f.find('#id_reg_conv_div').closest('.row').closest('.row')[0] || '#id_reg_conv_div', 'fa-credit-card', 'Convênio e médico'],
+    ];
+    secoes.forEach(function (s) {
+        var $alvo = $f.find(s[0]).first();
+        if (!$alvo.length && s[0].nodeType) { $alvo = $(s[0]); }
+        if ($alvo.length) { $alvo.before('<div class="mf-secao mf-extra col-xs-12"><i class="fa ' + s[1] + '"></i>' + s[2] + '</div>'); }
+    });
+
+    function iniciais(n) {
+        var p = String(n || '').trim().split(/\s+/).filter(function (x) { return x.length > 2; });
+        if (!p.length) { p = String(n || '').trim().split(/\s+/); }
+        return ((p[0] || '').charAt(0) + (p.length > 1 ? p[p.length - 1].charAt(0) : '')).toUpperCase();
+    }
+    function chip(icone, texto) { return '<span class="mf-chip"><i class="fa ' + icone + '"></i>' + $('<div>').text(texto).html() + '</span>'; }
+    var ultimo = '';
+    function atualiza() {
+        var nome = $.trim($f.find('#id_paciente').val() || ''), id = $.trim($f.find('#id_id').val() || '');
+        var cod = $.trim($f.find('#id_codigo').val() || ''), idade = $.trim($f.find('#id_idade').val() || '');
+        var conv = '';
+        try { var c = $f.find('#id_fk_convenio')[0]; var z = c && c.selectize; var v = z && z.getValue(); if (v && z.options[v]) { conv = z.$control.find('.item').first().text() || ''; } } catch (e) { }
+        var novo = !id || id === '0';
+        var chave = [nome, id, cod, idade, conv].join('|');
+        if (chave === ultimo) { return; }
+        ultimo = chave;
+        $heroi.find('.mf-nome').text(nome || (novo ? 'Novo paciente' : 'Paciente'));
+        $heroi.find('.mf-avatar').html(nome ? $('<div>').text(iniciais(nome)).html() : '<i class="fa fa-user-plus"></i>');
+        var chips = chip(novo ? 'fa-plus-circle' : 'fa-check-circle', novo ? 'Cadastro novo' : 'Cadastrado');
+        if (cod) { chips += chip('fa-hashtag', 'Prontuário ' + cod); }
+        if (idade) { chips += chip('fa-birthday-cake', idade + ' anos'); }
+        if (conv) { chips += chip('fa-credit-card', conv); }
+        $heroi.find('.mf-chips').html(chips);
+    }
+    var timer = null;
+    $m.on('shown.bs.modal', function () { ultimo = ''; atualiza(); clearInterval(timer); timer = setInterval(atualiza, 500); });
+    $m.on('hidden.bs.modal', function () { clearInterval(timer); });
+    $f.on('input change', ':input', atualiza);
+    atualiza();
+}
+$(window).on('load', function () { InnoFichaModal(); setTimeout(InnoFichaModal, 800); });
