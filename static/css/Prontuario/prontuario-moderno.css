@@ -42,11 +42,7 @@ html.prontuario-moderno .page-heading .breadcrumb > li span { color: #c6d2e3; }
 html.prontuario-moderno .page-heading .breadcrumb > li strong { color: #ffffff; }
 html.prontuario-moderno .page-heading .breadcrumb > li + li::before { color: rgba(198, 210, 227, .45); }
 html.prontuario-moderno #time-container { color: #7dd3fc; text-shadow: 0 0 18px rgba(125, 211, 252, .45); }
-html.prontuario-moderno #EncerraAtendimento {
-    background: linear-gradient(135deg, #f43f5e, #e11d48); border-color: transparent; border-radius: 10px;
-    box-shadow: 0 8px 20px rgba(225, 29, 72, .35);
-}
-html.prontuario-moderno #EncerraAtendimento:hover { filter: brightness(1.07); }
+html.prontuario-moderno #EncerraAtendimento { border-radius: 10px; }
 html.prontuario-moderno .page-heading .btn-default,
 html.prontuario-moderno .page-heading .btn-white {
     background: rgba(255,255,255,.12); color: #fff; border-color: rgba(255,255,255,.25); border-radius: 10px;
@@ -98,44 +94,21 @@ html.prontuario-moderno .wrapper-content .note-editor { border-color: #dbe3ee !i
 html.prontuario-moderno .wrapper-content .note-toolbar { background: #f1f5f9; border-color: #e2e8f0; }
 html.prontuario-moderno .wrapper-content .hr-line-dashed { border-top-color: #e2e8f0; }
 
-/* área verde da prescrição: mesmo lugar, tom do estilo */
-html.prontuario-moderno .wrapper-content .bg-success {
-    background: linear-gradient(160deg, #e6fbf6 0%, #eef6ff 100%); border-radius: 14px;
-    box-shadow: inset 0 0 0 1px rgba(34, 184, 160, .25);
-}
-html.prontuario-moderno .wrapper-content .bg-success label { color: #0f766e; }
+/* área verde da prescrição: mesma cor do clássico, só os cantos */
+html.prontuario-moderno .wrapper-content .bg-success { border-radius: 14px; }
 
-/* ---------- botões (mesmo tamanho; cores e cantos) ---------- */
+/* ---------- botões (mesmo tamanho e mesmas cores; só os cantos) ---------- */
 html.prontuario-moderno .wrapper-content .btn,
 html.prontuario-moderno .modal .btn { border-radius: 9px; transition: background .15s, color .15s, box-shadow .15s, border-color .15s; }
 html.prontuario-moderno .wrapper-content .btn-group > .btn:not(:first-child):not(:last-child) { border-radius: 0; }
 html.prontuario-moderno .wrapper-content .btn-group > .btn:first-child:not(:last-child) { border-top-right-radius: 0; border-bottom-right-radius: 0; }
 html.prontuario-moderno .wrapper-content .btn-group > .btn:last-child:not(:first-child) { border-top-left-radius: 0; border-bottom-left-radius: 0; }
-html.prontuario-moderno .wrapper-content .btn-primary,
-html.prontuario-moderno .modal .btn-primary { background: linear-gradient(135deg, #14b8a6, #0ea5e9); border-color: #0ea5e9; color: #fff; box-shadow: 0 4px 12px rgba(14, 165, 233, .25); }
-html.prontuario-moderno .wrapper-content .btn-primary:hover { filter: brightness(1.06); }
-html.prontuario-moderno .wrapper-content .btn-success:not(.btn-outline) { background: linear-gradient(135deg, #22c55e, #14b8a6); border-color: #14b8a6; color: #fff; }
-html.prontuario-moderno .wrapper-content .btn-outline.btn-success,
-html.prontuario-moderno .wrapper-content .btn-outline.btn-primary { color: #0f766e; border-color: #99e2d4; background: #fff; box-shadow: none; }
-html.prontuario-moderno .wrapper-content .btn-outline.btn-success:hover,
-html.prontuario-moderno .wrapper-content .btn-outline.btn-primary:hover { background: #e6fbf6; color: #0f766e; border-color: #22b8a0; }
-html.prontuario-moderno .wrapper-content .btn-outline.btn-danger { color: #e11d48; border-color: #fecdd3; background: #fff; }
-html.prontuario-moderno .wrapper-content .btn-outline.btn-danger:hover { background: #fff1f2; }
-html.prontuario-moderno .wrapper-content .btn-default,
-html.prontuario-moderno .wrapper-content .btn-white { background: #fff; border-color: #dbe3ee; color: #1f2d3d; }
-html.prontuario-moderno .wrapper-content .btn-default:hover,
-html.prontuario-moderno .wrapper-content .btn-white:hover { background: #f1f5f9; }
-html.prontuario-moderno .wrapper-content .label-primary,
-html.prontuario-moderno .wrapper-content .badge-primary { background: linear-gradient(90deg, #14b8a6, #0ea5e9); }
+/* as cores dos botões são as do clássico (decisão do dono): aqui só os cantos */
 
 /* ---------- tabelas (mesmas linhas) ---------- */
 html.prontuario-moderno .wrapper-content .table > thead > tr > th { color: #51637a; border-bottom-color: #e2e8f0; }
 html.prontuario-moderno .wrapper-content .table > tbody > tr > td { border-top-color: #eef2f7; color: #1f2d3d; }
-html.prontuario-moderno .wrapper-content .table-hover > tbody > tr:hover > td,
-html.prontuario-moderno .wrapper-content .table > tbody > tr:hover > td { background-color: #f3fbf9; }
-html.prontuario-moderno .wrapper-content .table > tbody > tr.selected > td { background-color: #e6fbf6; }
 html.prontuario-moderno .wrapper-content .fixed-table-container { border-color: #e2e8f0; border-radius: 10px; }
-html.prontuario-moderno .wrapper-content .pagination > .active > a { background: #14b8a6; border-color: #14b8a6; }
 
 /* ---------- janelas (modais) do prontuário ---------- */
 html.prontuario-moderno .modal-content { border-radius: 14px; overflow: hidden; border: 0; box-shadow: 0 24px 60px rgba(15, 27, 51, .25); }
@@ -202,66 +175,15 @@ html.prontuario-moderno #id_stt .prm-filtro::before {
     content: ''; width: 8px; height: 8px; border-radius: 50%; background: currentColor; opacity: .9;
 }
 html.prontuario-moderno #id_stt .prm-filtro:hover { color: #fff; }
-html.prontuario-moderno #id_stt .f-Age::before { background: #94a3b8; }
-html.prontuario-moderno #id_stt .f-Agu::before { background: #f59e0b; }
-html.prontuario-moderno #id_stt .f-Att::before { background: #10b981; }
-html.prontuario-moderno #id_stt .f-Atd::before { background: #38bdf8; }
-html.prontuario-moderno #id_stt .f-Flt::before { background: #f43f5e; }
+html.prontuario-moderno #id_stt .f-Age::before { background: #BFBFBF; }
+html.prontuario-moderno #id_stt .f-Agu::before { background: #FCEC98; }
+html.prontuario-moderno #id_stt .f-Att::before { background: #AEF291; }
+html.prontuario-moderno #id_stt .f-Atd::before { background: #90D5F8; }
+html.prontuario-moderno #id_stt .f-Flt::before { background: #F49797; }
 
-/* tabela */
+/* tabela: as cores (linhas por status, links e botões) são as do clássico; só cantos e espaço */
 html.prontuario-moderno .prm-lista-atd .ibox-content { border-radius: 16px; padding: 18px 20px; }
 html.prontuario-moderno .prm-lista-atd .fixed-table-container { border: 0; }
-html.prontuario-moderno #tabelaConsultas > thead > tr > th {
-    background: transparent; border-bottom: 2px solid #e6edf5 !important;
-    color: #64748b; font-size: 11px; font-weight: 800; letter-spacing: .6px; text-transform: uppercase;
-}
-html.prontuario-moderno #tabelaConsultas > tbody > tr > td {
-    background: #fff; border-top: 1px solid #f1f5f9; padding-top: 10px; padding-bottom: 10px; vertical-align: middle; color: #1f2d3d;
-}
-html.prontuario-moderno #tabelaConsultas > tbody > tr > td:first-child { box-shadow: inset 4px 0 0 #cbd5e1; }
-html.prontuario-moderno #tabelaConsultas > tbody > tr.AGUARDANDO > td { background: #fffbeb; }
-html.prontuario-moderno #tabelaConsultas > tbody > tr.AGUARDANDO > td:first-child { box-shadow: inset 4px 0 0 #f59e0b; }
-html.prontuario-moderno #tabelaConsultas > tbody > tr.ATENDIMENTO > td { background: #ecfdf5; }
-html.prontuario-moderno #tabelaConsultas > tbody > tr.ATENDIMENTO > td:first-child { box-shadow: inset 4px 0 0 #10b981; }
-html.prontuario-moderno #tabelaConsultas > tbody > tr.ATENDIDO > td { background: #f0f9ff; }
-html.prontuario-moderno #tabelaConsultas > tbody > tr.ATENDIDO > td:first-child { box-shadow: inset 4px 0 0 #38bdf8; }
-html.prontuario-moderno #tabelaConsultas > tbody > tr.FALTOU > td { background: #fff1f2; }
-html.prontuario-moderno #tabelaConsultas > tbody > tr.FALTOU > td:first-child { box-shadow: inset 4px 0 0 #f43f5e; }
-html.prontuario-moderno #tabelaConsultas > tbody > tr:hover > td { filter: brightness(.98); }
-html.prontuario-moderno #tabelaConsultas a.pac { color: #12305a; font-weight: 700; }
-html.prontuario-moderno #tabelaConsultas a.pac .fa {
-    width: 24px; height: 24px; line-height: 24px; text-align: center; border-radius: 50%;
-    background: linear-gradient(135deg, #22d3b6, #6366f1); color: #fff; font-size: 11px; margin-right: 4px;
-}
-html.prontuario-moderno #tabelaConsultas a.pac:hover { color: #0f766e; text-decoration: none; }
-html.prontuario-moderno #tabelaConsultas .no-records-found td {
-    padding: 30px 0 !important; color: #94a3b8; font-weight: 600; box-shadow: none !important;
-}
-html.prontuario-moderno #tabelaConsultas .no-records-found td::before {
-    content: '\f0f1'; font-family: FontAwesome; display: block; font-size: 26px; color: #cbd5e1; margin-bottom: 6px;
-}
-
-/* status em etiqueta */
-html.prontuario-moderno .prm-stt {
-    --s: 100, 116, 139;
-    display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 10.5px; font-weight: 800; letter-spacing: .4px;
-    color: rgb(var(--s)); background: rgba(var(--s), .12); border: 1px solid rgba(var(--s), .25);
-}
-html.prontuario-moderno .prm-stt.s-AGUARDANDO { --s: 217, 119, 6; }
-html.prontuario-moderno .prm-stt.s-ATENDIMENTO { --s: 5, 150, 105; }
-html.prontuario-moderno .prm-stt.s-ATENDIDO { --s: 2, 132, 199; }
-html.prontuario-moderno .prm-stt.s-FALTOU { --s: 225, 29, 72; }
-
-/* botões da linha */
-html.prontuario-moderno #tabelaConsultas .btn_atendimento,
-html.prontuario-moderno #tabelaConsultas .encerrar_atendimento {
-    border: 0; border-radius: 9px; font-weight: 700; color: #fff; padding: 5px 12px;
-}
-html.prontuario-moderno #tabelaConsultas .btn_atendimento.btn-warning { background: linear-gradient(135deg, #f59e0b, #ea580c); box-shadow: 0 6px 16px rgba(234, 88, 12, .28); }
-html.prontuario-moderno #tabelaConsultas .btn_atendimento.btn-success { background: linear-gradient(135deg, #10b981, #0d9488); box-shadow: 0 6px 16px rgba(13, 148, 136, .28); }
-html.prontuario-moderno #tabelaConsultas .encerrar_atendimento { background: linear-gradient(135deg, #f43f5e, #e11d48); box-shadow: 0 6px 16px rgba(225, 29, 72, .25); }
-html.prontuario-moderno #tabelaConsultas .btn_atendimento:hover,
-html.prontuario-moderno #tabelaConsultas .encerrar_atendimento:hover { filter: brightness(1.07); }
 
 /* cartões dos gráficos */
 html.prontuario-moderno .prm-ico-titulo {

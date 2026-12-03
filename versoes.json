@@ -2,6 +2,17 @@
   "LEIA": "Histórico de versões do AppClinic e do Inno (o mesmo arquivo nos dois). A primeira é a atual. Para uma versão nova use: node tools/versao/nova.js",
   "versoes": [
     {
+      "versao": "2.7.8",
+      "data": "03/12/2026",
+      "titulo": "Visual moderno com as cores de sempre",
+      "itens": [
+        {
+          "tipo": "correcao",
+          "texto": "No visual moderno, a Agenda, a lista de Atendimentos e o prontuário voltam a usar exatamente as cores do visual clássico (linhas, status, botões e áreas coloridas). Continua o ganho de espaço: a Agenda segue mostrando bem mais horários na tela."
+        }
+      ]
+    },
+    {
       "versao": "2.7.7",
       "data": "03/12/2026",
       "titulo": "Agenda moderna: mais horários na tela",

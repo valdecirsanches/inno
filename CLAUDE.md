@@ -21,6 +21,9 @@ O dono do projeto fala português: responda em português.
 
 - **Fidelidade:** cada rota devolve o mesmo HTML/JSON que o Django, inclusive os erros
   (as telas contam com eles). Traduza linha a linha a view/ajax/report original.
+- **Cores são inegociáveis (decisão do dono):** o visual moderno nunca troca as cores do clássico na
+  área de trabalho (linhas por período/status, links, botões, seleção, áreas coloridas); só tamanho,
+  espaço e cantos. Confira com `getComputedStyle` nos dois visuais.
 - **Exceções só a favor do usuário** (travamentos, páginas quebradas). Toda exceção vai para
   a seção "Diferenças em relação ao AppClinic" do README.
 - `str(None)` do Python vira `'None'` (use `pyStr`); `x or ''` continua `x || ''`.

@@ -459,8 +459,8 @@ menu, embaixo (2.7.1); saiu da barra de cima e de "Minha conta".
   antes, e depois confere a Memed de novo, que abre sozinha se não faltar mais nada.
 - **Lista de Atendimentos no visual moderno:** os números do cabeçalho em cartões
   (`.prm-kpis`, `prm-extra-moderno`; o texto antigo continua no clássico), nome ao lado de cada
-  filtro do menu (clicar no nome liga a chave), status em etiqueta, linha marcada pela cor do
-  status, botões em degradê e gráficos nas cores do tema. Nada muda de lugar; o clássico fica igual.
+  filtro do menu (clicar no nome liga a chave). Nada muda de lugar e, desde a 2.7.8, as cores da
+  tabela, dos botões e dos gráficos são as do clássico.
 
 ## Agenda no visual moderno (2.7.7)
 
@@ -469,10 +469,13 @@ chave do menu moderno (`html.menu-moderno`). Objetivo: mais horários na tela (n
 1880x930, de 11 para 18 linhas; linha de 54 px para cerca de 35 px). Cabeçalho mais baixo com os
 números do dia em cartões (`.agm-kpis`, preenchidos junto com os de sempre em `consultas.js`);
 convênio e procedimento numa linha só; ícone de necessidade especial menor e sem o texto miúdo;
-WhatsApp sem a vírgula e a quebra; status em etiqueta só na coluna Status; a cor do período
-(A, B, C) vira faixa à esquerda e fundo claro na linha (a cor escolhida pelo usuário na linha
-continua valendo); horários livres mais discretos. Colunas, botões e ordem são os mesmos; o
-clássico fica igual.
+WhatsApp sem a vírgula e a quebra. Colunas, botões e ordem são os mesmos; o clássico fica igual.
+
+**Cores (decisão do dono, 2.7.8):** o visual moderno não troca as cores do clássico na área de
+trabalho: fundo das linhas por período e por status, cor dos links, dos botões, da linha
+selecionada e da área da prescrição ficam as originais, na Agenda, na lista de Atendimentos e
+no prontuário. O moderno muda só tamanho, espaço e cantos (e o menu e o cabeçalho da página).
+Ao mexer no visual moderno, confira as cores das duas versões com `getComputedStyle`.
 
 ## Diferenças em relação ao AppClinic
 

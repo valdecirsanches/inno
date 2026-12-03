@@ -32,43 +32,6 @@ document.addEventListener('visibilitychange', function () {
     if (!document.hidden) { VerificaMudancasAtendimento(true); }
 });
 
-/* Visual moderno: gráficos nas cores do tema (o clássico fica com as cores que vêm do servidor) */
-function AtdModerno() { return document.documentElement.classList.contains('prontuario-moderno'); }
-var CORES_MODERNO = ['20,184,166', '99,102,241', '245,158,11', '236,72,153', '14,165,233', '139,92,246'];
-function PintaGrafico(dados, barras) {
-    if (!AtdModerno() || !dados || !dados.datasets) { return dados; }
-    try {
-        if (window.Chart && Chart.defaults && Chart.defaults.global) {
-            Chart.defaults.global.scaleFontColor = '#64748b';
-            Chart.defaults.global.scaleFontFamily = "'open sans', 'Helvetica Neue', Helvetica, Arial, sans-serif";
-            Chart.defaults.global.tooltipFillColor = 'rgba(15,27,51,.92)';
-            Chart.defaults.global.tooltipCornerRadius = 8;
-        }
-        dados.datasets.forEach(function (ds, i) {
-            var c = CORES_MODERNO[i % CORES_MODERNO.length];
-            ds.fillColor = barras ? 'rgba(' + c + ',.75)' : 'rgba(' + c + ',.16)';
-            ds.strokeColor = 'rgba(' + c + ',1)';
-            ds.highlightFill = 'rgba(' + c + ',.95)'; ds.highlightStroke = 'rgba(' + c + ',1)';
-            ds.pointColor = 'rgba(' + c + ',1)'; ds.pointStrokeColor = '#fff';
-            ds.pointHighlightFill = '#fff'; ds.pointHighlightStroke = 'rgba(' + c + ',1)';
-        });
-    } catch (e) { }
-    return dados;
-}
-function PintaBarras(grafico) {   // uma cor por coluna, no visual moderno
-    if (!AtdModerno() || !grafico || !grafico.datasets) { return; }
-    try {
-        grafico.datasets.forEach(function (ds) {
-            (ds.bars || []).forEach(function (b, i) {
-                var c = CORES_MODERNO[i % CORES_MODERNO.length];
-                b.fillColor = 'rgba(' + c + ',.78)'; b.strokeColor = 'rgba(' + c + ',1)';
-                b.highlightFill = 'rgba(' + c + ',.95)'; b.highlightStroke = 'rgba(' + c + ',1)';
-            });
-        });
-        grafico.update();
-    } catch (e) { }
-}
-
 var ctx = document.getElementById("lineChart").getContext("2d");
 var myNewChart;
 $.ajax({
@@ -77,7 +40,7 @@ $.ajax({
 }).success(function (data) {
     // usuário que não é médico recebe {erro: ...}: sem gráfico, sem erro na tela
     if (!data || !data.success) { return; }
-    myNewChart = new Chart(ctx).Line(PintaGrafico(data.success.dados), lineOptions);
+    myNewChart = new Chart(ctx).Line(data.success.dados, lineOptions);
     $('#total_agendamentos').html(data.success.total);
 });
 
@@ -88,8 +51,7 @@ $.ajax({
     type: 'GET'
 }).success(function (data) {
     if (!data || !data.success) { return; }
-    myNewChart = new Chart(ctxP).Bar(PintaGrafico(data.success.dados, true), lineOptions);
-    PintaBarras(myNewChart);
+    myNewChart = new Chart(ctxP).Bar(data.success.dados, lineOptions);
 });
 
 function AtualizaTabela(){
@@ -207,7 +169,7 @@ function TabelaMedico(tipo){
                             method: 'GET',
                             success: (function (data) {
                                 if (!data || !data.success) { return; }
-                                myNewChart = new Chart(ctx).Line(PintaGrafico(data.success.dados), lineOptions);
+                                myNewChart = new Chart(ctx).Line(data.success.dados, lineOptions);
                                 $('#total_agendamentos').html(data.success.total);
                                 if (data.success.atraso.length > 0) {
                                     $('#idAtrasoMedico').removeClass('hidden');
@@ -268,19 +230,6 @@ var switchery_Flt = new Switchery(elem_Flt, { color: '#F49797', size: 'small' })
 $('#id_stt').on('click', '.prm-filtro', function () {
     var sw = $(this).prev('.switchery')[0];
     if (sw) { sw.click(); }
-});
-
-/* status em etiqueta (no clássico a etiqueta não tem estilo: fica igual a antes) */
-$tableConsultas.on('post-body.bs.table', function () {
-    var col = $tableConsultas.find('thead th[data-field="stt"]').index();
-    if (col < 0) { return; }
-    $tableConsultas.find('tbody > tr').each(function () {
-        var td = this.cells[col];
-        if (td && !td.querySelector('.prm-stt') && td.textContent.trim()) {
-            var t = td.textContent.trim();
-            td.innerHTML = '<span class="prm-stt s-' + t.replace(/[^A-Z]/gi, '') + '">' + $('<i>').text(t).html() + '</span>';
-        }
-    });
 });
 
 $('input[type=checkbox]').change(function(){
