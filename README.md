@@ -489,6 +489,15 @@ selecionada e da área da prescrição ficam as originais, na Agenda, na lista d
 no prontuário. O moderno muda só tamanho, espaço e cantos (e o menu e o cabeçalho da página).
 Ao mexer no visual moderno, confira as cores das duas versões com `getComputedStyle`.
 
+## Pesquisa de paciente por voz (2.7.11)
+
+Na tela Iniciar, no visual moderno, um microfone dentro da caixa de pesquisa
+(`paciente-moderno.js` / `.css`): o reconhecimento de voz do navegador (pt-BR, uma frase) põe o
+que foi falado na pesquisa do selectize (`setTextboxValue` + `onSearchChange` + `open`) e a lista
+de pacientes abre; o resto é a pesquisa de sempre. Pontuação do fim é tirada e um número falado
+em partes ("10 01") vira "1001". Brave e navegadores sem o serviço recebem o aviso com o Chrome,
+o Edge ou o Windows + H, como no ditado do prontuário.
+
 ## Logo do WhatsApp com fundo branco (2.7.10)
 
 A `neuro100.png` tem fundo transparente (70% da imagem, com os pixels transparentes em preto) e o
