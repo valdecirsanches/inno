@@ -33,6 +33,8 @@
     <link href="/static/css/plugins/dropzone/basic.css" rel="stylesheet">
     <link href="/static/css/plugins/dropzone/dropzone.css" rel="stylesheet">
 
+    <!-- prontuário moderno (escolha do usuário) -->
+    <link href="/static/css/Prontuario/prontuario-moderno.css?{{ user.release }}" rel="stylesheet">
 {% endblock %}
 
 {% block modal %}
@@ -243,4 +245,6 @@
     <!-- Memed: acesso por médico (token do servidor) -->
     <script src="/static/javascripts/Prontuario/Memed/acesso.js?{{ user.release }}-1" type="application/javascript"></script>
 
+    <!-- prontuário moderno (escolha do usuário) -->
+    <script src="/static/javascripts/Prontuario/prontuario-moderno.js?{{ user.release }}" type="application/javascript"></script>
 {% endblock %}

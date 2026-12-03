@@ -20,6 +20,8 @@
     <link href="/static/css/plugins/summernote/summernote-bs3.css" rel="stylesheet">
 
 
+    <!-- prontuário moderno (escolha do usuário) -->
+    <link href="/static/css/Prontuario/prontuario-moderno.css?{{ user.release }}" rel="stylesheet">
 {% endblock %}
 {##}
 {#{% block iniciar %}#}
@@ -193,4 +195,6 @@
     <!-- Mascaras -->
     <script src="/static/javascripts/Base/mascaras.js?{{ user.release }}" type="application/javascript"></script>
 
+    <!-- prontuário moderno (escolha do usuário) -->
+    <script src="/static/javascripts/Prontuario/prontuario-moderno.js?{{ user.release }}" type="application/javascript"></script>
 {% endblock %}

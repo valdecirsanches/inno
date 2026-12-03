@@ -2,6 +2,21 @@
   "LEIA": "Histórico de versões do AppClinic e do Inno (o mesmo arquivo nos dois). A primeira é a atual. Para uma versão nova use: node tools/versao/nova.js",
   "versoes": [
     {
+      "versao": "2.7.0",
+      "data": "03/12/2026",
+      "titulo": "Prontuário com visual moderno",
+      "itens": [
+        {
+          "tipo": "novo",
+          "texto": "Prontuário com visual moderno, à escolha de cada usuário (botão 'Visual moderno' no canto do cabeçalho do paciente): atendimento, lista de atendimentos e histórico com as cores do menu moderno. Tudo continua exatamente no mesmo lugar e do mesmo tamanho; 'Visual clássico' volta ao de sempre."
+        },
+        {
+          "tipo": "melhoria",
+          "texto": "A troca entre o menu moderno e o clássico fica só no menu lateral (em 'Minha conta' e no rodapé do menu moderno)."
+        }
+      ]
+    },
+    {
       "versao": "2.6.4",
       "data": "03/12/2026",
       "titulo": "Menu moderno: Agenda organizada",

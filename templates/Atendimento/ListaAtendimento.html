@@ -20,6 +20,8 @@
     <!-- DatePicker -->
     <link href="/static/css/plugins/datapicker/datepicker3.css" rel="stylesheet">
 
+    <!-- prontuário moderno (escolha do usuário) -->
+    <link href="/static/css/Prontuario/prontuario-moderno.css?{{ user.release }}" rel="stylesheet">
 {% endblock %}
 
 {% block modal %}
@@ -165,4 +167,6 @@
     <!-- Agenda Consulta -->
     <script src="/static/javascripts/Atendimento/listaAtendimento.js?{{ user.release }}-2" type="application/javascript"></script>
 
+    <!-- prontuário moderno (escolha do usuário) -->
+    <script src="/static/javascripts/Prontuario/prontuario-moderno.js?{{ user.release }}" type="application/javascript"></script>
 {% endblock %}

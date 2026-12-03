@@ -368,7 +368,7 @@ Agenda" continua só acrescentando o que falta, como no AppClinic. O aviso e a c
 ## Menu lateral moderno (novo no Inno, 2.6.0)
 
 O usuário escolhe o estilo do menu lateral: o **clássico** (padrão, igual ao de sempre) ou o
-**moderno**. A troca fica em "Menu moderno / Menu clássico" na barra de cima e no menu do usuário,
+**moderno**. A troca fica em "Menu moderno / Menu clássico" no menu do usuário ("Minha conta") e no rodapé do moderno,
 e é lembrada **por usuário** (desde a 2.6.1, na tabela `inno_preferencias`, criada pelo Inno na
 primeira vez como a `inno_nuvem`; `server/util/preferencias.js`, rota `POST /inno/preferencias/`
 com `chave`/`valor` de uma lista fechada). O `base.html` recebe as escolhas em `user.inno` e aplica
@@ -403,6 +403,18 @@ a barra de cima; os avisos de "salvo" descem para não cobri-los. Sem rolagem pa
 Desde a 2.6.3, ao entrar na tela de pacientes (clássica ou moderna) o cursor já fica na pesquisa
 (`FocaPesquisa` em `paciente-moderno.js`, que também é o que o item "Iniciar" desta tela chama: a
 função não existia e o clique dava erro).
+
+## Prontuário com visual moderno (novo no Inno, 2.7.0)
+
+No atendimento (todas as abas), na lista de atendimentos e no histórico, o usuário escolhe o visual
+**clássico** (padrão) ou o **moderno** no botãozinho do canto do cabeçalho ("Visual moderno" /
+"Visual clássico"). O moderno muda **só cores, cantos e sombras**
+(`static/css/Prontuario/prontuario-moderno.css`, tudo debaixo de `html.prontuario-moderno`): nenhum
+tamanho, espaçamento ou posição muda (conferido medindo a posição e o tamanho de cada componente nas
+10 abas, nos dois visuais). O botão de troca fica em posição absoluta, sem empurrar nada
+(`static/javascripts/Prontuario/prontuario-moderno.js`). A escolha fica no usuário
+(`inno_preferencias`, chave `tela_prontuario`). A troca do estilo do menu lateral ficou só no próprio
+menu (em "Minha conta" e no rodapé do moderno); saiu da barra de cima.
 
 ## Diferenças em relação ao AppClinic
 

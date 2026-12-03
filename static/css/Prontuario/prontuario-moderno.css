@@ -1,0 +1,143 @@
+/*
+ * Prontuário "moderno" (atendimento, lista de atendimentos e histórico): escolha do usuário;
+ * o clássico continua o padrão. Só muda o VISUAL (cores, cantos, sombras, cor das letras):
+ * nenhum tamanho, espaçamento ou posição muda, para a tela continuar no mesmo lugar de sempre.
+ * Tudo aqui vale só com <html class="prontuario-moderno">.
+ */
+html:not(.prontuario-moderno) .prm-extra-moderno { display: none !important; }
+html.prontuario-moderno .prm-extra-classico { display: none !important; }
+
+/* troca de visual: um botãozinho no canto do cabeçalho (posição absoluta: não empurra nada) */
+.prm-troca-caixa { position: relative; }
+.prm-troca {
+    position: absolute; top: 5px; left: 15px; z-index: 5; padding: 1px 9px; border-radius: 12px;
+    font-size: 11px; font-weight: 600; cursor: pointer; text-decoration: none !important;
+    color: #1c84c6; background: rgba(28, 132, 198, .08); border: 1px solid rgba(28, 132, 198, .25);
+}
+.prm-troca:hover { background: rgba(28, 132, 198, .15); }
+html.prontuario-moderno .prm-troca { color: #cfe0f7; background: rgba(255,255,255,.10); border-color: rgba(255,255,255,.22); }
+html.prontuario-moderno .prm-troca:hover { color: #fff; background: rgba(255,255,255,.18); }
+
+/* ---------- fundo da página ---------- */
+html.prontuario-moderno #page-wrapper.gray-bg,
+html.prontuario-moderno .gray-bg { background-color: #f1f5f9; }
+
+/* ---------- cabeçalho do paciente (mesmo tamanho, outro visual) ---------- */
+html.prontuario-moderno .page-heading {
+    background:
+        radial-gradient(520px 200px at 100% 0%, rgba(168, 85, 247, .30), transparent 60%),
+        radial-gradient(420px 220px at 0% 100%, rgba(34, 211, 182, .28), transparent 60%),
+        linear-gradient(135deg, #0f1b33 0%, #12305a 55%, #0b4a4c 100%) !important;
+    border-bottom-color: transparent !important;
+    color: #dbe5f2;
+}
+html.prontuario-moderno .page-heading h2,
+html.prontuario-moderno .page-heading h2 a,
+html.prontuario-moderno .page-heading #nome_cab { color: #ffffff; }
+html.prontuario-moderno .page-heading #nome_cab:hover { color: #7dd3fc; text-decoration: none; }
+html.prontuario-moderno .page-heading .breadcrumb { background: transparent; }
+html.prontuario-moderno .page-heading .breadcrumb > li,
+html.prontuario-moderno .page-heading .breadcrumb > li a,
+html.prontuario-moderno .page-heading .breadcrumb > li span { color: #c6d2e3; }
+html.prontuario-moderno .page-heading .breadcrumb > li strong { color: #ffffff; }
+html.prontuario-moderno .page-heading .breadcrumb > li + li::before { color: rgba(198, 210, 227, .45); }
+html.prontuario-moderno #time-container { color: #7dd3fc; text-shadow: 0 0 18px rgba(125, 211, 252, .45); }
+html.prontuario-moderno #EncerraAtendimento {
+    background: linear-gradient(135deg, #f43f5e, #e11d48); border-color: transparent; border-radius: 10px;
+    box-shadow: 0 8px 20px rgba(225, 29, 72, .35);
+}
+html.prontuario-moderno #EncerraAtendimento:hover { filter: brightness(1.07); }
+html.prontuario-moderno .page-heading .btn-default,
+html.prontuario-moderno .page-heading .btn-white {
+    background: rgba(255,255,255,.12); color: #fff; border-color: rgba(255,255,255,.25); border-radius: 10px;
+}
+
+/* ---------- cartões ---------- */
+html.prontuario-moderno .wrapper-content .ibox-content,
+html.prontuario-moderno .wrapper-content > .tab-content > .tab-pane > .ibox-content,
+html.prontuario-moderno .wrapper-content .ibox-title {
+    background-color: #ffffff; border-color: #e6edf5;
+}
+html.prontuario-moderno .wrapper-content .ibox-content { box-shadow: 0 6px 22px rgba(15, 27, 51, .06); }
+html.prontuario-moderno .wrapper-content .ibox-title { border-top-color: #22b8a0; }
+html.prontuario-moderno .wrapper-content .ibox-title h5 { color: #12305a; }
+html.prontuario-moderno .wrapper-content .ibox-title small { color: #0f766e; }
+html.prontuario-moderno .wrapper-content .ibox-tools,
+html.prontuario-moderno .wrapper-content .ibox-tools a,
+html.prontuario-moderno .wrapper-content .ibox-tools span { color: #51637a; }
+html.prontuario-moderno .wrapper-content .ibox-tools a:hover { color: #0f766e; }
+html.prontuario-moderno .wrapper-content h1,
+html.prontuario-moderno .wrapper-content h2,
+html.prontuario-moderno .wrapper-content h3 { color: #12305a; }
+html.prontuario-moderno .wrapper-content h4 { color: #1f2d3d; }
+
+/* painéis do resumo e do histórico */
+html.prontuario-moderno .wrapper-content .panel-default { border-color: #e2e8f0; border-radius: 10px; box-shadow: 0 2px 10px rgba(15, 27, 51, .04); overflow: hidden; }
+html.prontuario-moderno .wrapper-content .panel-default > .panel-heading {
+    background: linear-gradient(90deg, #e9fbf7, #f1f6fd); border-color: #e2e8f0; color: #0f766e;
+}
+html.prontuario-moderno .wrapper-content .panel-default > .panel-heading a { color: #0f766e; }
+html.prontuario-moderno .wrapper-content .panel-body { color: #1f2d3d; }
+
+/* ---------- campos (mesma altura e mesma borda de 1 px) ---------- */
+html.prontuario-moderno .wrapper-content .form-control,
+html.prontuario-moderno .modal .form-control {
+    border-color: #dbe3ee; background-color: #f8fafc; border-radius: 9px; color: #1f2d3d;
+    transition: border-color .15s, background-color .15s, box-shadow .15s;
+}
+html.prontuario-moderno .wrapper-content .form-control:focus,
+html.prontuario-moderno .modal .form-control:focus { background-color: #fff; border-color: #22d3b6; box-shadow: 0 0 0 3px rgba(34, 211, 182, .15); }
+html.prontuario-moderno .wrapper-content .form-control[readonly],
+html.prontuario-moderno .wrapper-content .form-control[disabled] { background-color: #eef2f7; color: #51637a; }
+html.prontuario-moderno .wrapper-content label { color: #51637a; }
+html.prontuario-moderno .wrapper-content .input-group-addon { border-color: #dbe3ee; background: #eef2f7; color: #51637a; }
+html.prontuario-moderno .wrapper-content .selectize-input { border-color: #dbe3ee; background: #f8fafc; border-radius: 9px; box-shadow: none; }
+html.prontuario-moderno .wrapper-content .selectize-input.focus { border-color: #22d3b6; box-shadow: 0 0 0 3px rgba(34, 211, 182, .15); background: #fff; }
+html.prontuario-moderno .wrapper-content .select2-container--default .select2-selection { border-color: #dbe3ee; border-radius: 9px; background: #f8fafc; }
+html.prontuario-moderno .wrapper-content .note-editor { border-color: #dbe3ee !important; border-radius: 10px; overflow: hidden; }
+html.prontuario-moderno .wrapper-content .note-toolbar { background: #f1f5f9; border-color: #e2e8f0; }
+html.prontuario-moderno .wrapper-content .hr-line-dashed { border-top-color: #e2e8f0; }
+
+/* área verde da prescrição: mesmo lugar, tom do estilo */
+html.prontuario-moderno .wrapper-content .bg-success {
+    background: linear-gradient(160deg, #e6fbf6 0%, #eef6ff 100%); border-radius: 14px;
+    box-shadow: inset 0 0 0 1px rgba(34, 184, 160, .25);
+}
+html.prontuario-moderno .wrapper-content .bg-success label { color: #0f766e; }
+
+/* ---------- botões (mesmo tamanho; cores e cantos) ---------- */
+html.prontuario-moderno .wrapper-content .btn,
+html.prontuario-moderno .modal .btn { border-radius: 9px; transition: background .15s, color .15s, box-shadow .15s, border-color .15s; }
+html.prontuario-moderno .wrapper-content .btn-group > .btn:not(:first-child):not(:last-child) { border-radius: 0; }
+html.prontuario-moderno .wrapper-content .btn-group > .btn:first-child:not(:last-child) { border-top-right-radius: 0; border-bottom-right-radius: 0; }
+html.prontuario-moderno .wrapper-content .btn-group > .btn:last-child:not(:first-child) { border-top-left-radius: 0; border-bottom-left-radius: 0; }
+html.prontuario-moderno .wrapper-content .btn-primary,
+html.prontuario-moderno .modal .btn-primary { background: linear-gradient(135deg, #14b8a6, #0ea5e9); border-color: #0ea5e9; color: #fff; box-shadow: 0 4px 12px rgba(14, 165, 233, .25); }
+html.prontuario-moderno .wrapper-content .btn-primary:hover { filter: brightness(1.06); }
+html.prontuario-moderno .wrapper-content .btn-success:not(.btn-outline) { background: linear-gradient(135deg, #22c55e, #14b8a6); border-color: #14b8a6; color: #fff; }
+html.prontuario-moderno .wrapper-content .btn-outline.btn-success,
+html.prontuario-moderno .wrapper-content .btn-outline.btn-primary { color: #0f766e; border-color: #99e2d4; background: #fff; box-shadow: none; }
+html.prontuario-moderno .wrapper-content .btn-outline.btn-success:hover,
+html.prontuario-moderno .wrapper-content .btn-outline.btn-primary:hover { background: #e6fbf6; color: #0f766e; border-color: #22b8a0; }
+html.prontuario-moderno .wrapper-content .btn-outline.btn-danger { color: #e11d48; border-color: #fecdd3; background: #fff; }
+html.prontuario-moderno .wrapper-content .btn-outline.btn-danger:hover { background: #fff1f2; }
+html.prontuario-moderno .wrapper-content .btn-default,
+html.prontuario-moderno .wrapper-content .btn-white { background: #fff; border-color: #dbe3ee; color: #1f2d3d; }
+html.prontuario-moderno .wrapper-content .btn-default:hover,
+html.prontuario-moderno .wrapper-content .btn-white:hover { background: #f1f5f9; }
+html.prontuario-moderno .wrapper-content .label-primary,
+html.prontuario-moderno .wrapper-content .badge-primary { background: linear-gradient(90deg, #14b8a6, #0ea5e9); }
+
+/* ---------- tabelas (mesmas linhas) ---------- */
+html.prontuario-moderno .wrapper-content .table > thead > tr > th { color: #51637a; border-bottom-color: #e2e8f0; }
+html.prontuario-moderno .wrapper-content .table > tbody > tr > td { border-top-color: #eef2f7; color: #1f2d3d; }
+html.prontuario-moderno .wrapper-content .table-hover > tbody > tr:hover > td,
+html.prontuario-moderno .wrapper-content .table > tbody > tr:hover > td { background-color: #f3fbf9; }
+html.prontuario-moderno .wrapper-content .table > tbody > tr.selected > td { background-color: #e6fbf6; }
+html.prontuario-moderno .wrapper-content .fixed-table-container { border-color: #e2e8f0; border-radius: 10px; }
+html.prontuario-moderno .wrapper-content .pagination > .active > a { background: #14b8a6; border-color: #14b8a6; }
+
+/* ---------- janelas (modais) do prontuário ---------- */
+html.prontuario-moderno .modal-content { border-radius: 14px; overflow: hidden; border: 0; box-shadow: 0 24px 60px rgba(15, 27, 51, .25); }
+html.prontuario-moderno .inmodal .modal-header { background: linear-gradient(135deg, #f1f6fd, #e9fbf7); }
+html.prontuario-moderno .modal-title { color: #12305a; }

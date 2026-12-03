@@ -1,13 +1,13 @@
 'use strict';
 /**
- * Preferências de cada usuário (só do Inno): estilo do menu lateral e da tela de pacientes.
+ * Preferências de cada usuário (só do Inno): estilo do menu lateral, da tela de pacientes e do prontuário.
  * Ficam na tabela inno_preferencias (criada aqui na primeira vez, como a inno_nuvem), para valer
  * em qualquer computador em que o usuário entrar. Chaves e valores aceitos estão em PERMITIDAS.
  */
 const db = require('../db');
 
 const TABELA = 'inno_preferencias';
-const PERMITIDAS = { menu: ['classico', 'moderno'], tela_paciente: ['classica', 'moderna'] };
+const PERMITIDAS = { menu: ['classico', 'moderno'], tela_paciente: ['classica', 'moderna'], tela_prontuario: ['classica', 'moderna'] };
 
 let pronta = null;
 function garanteTabela() {
