@@ -50,6 +50,8 @@ app.use(sessao);
 app.use(usuario);
 app.use(csrf.middleware((req) => require('./rotas').isentoCsrf(req)));
 app.use(loginObrigatorio);
+// uso do visual moderno: anota o acesso de quem está logado (/inno/visual/)
+app.use(require('./util/uso-visual').middleware);
 
 // documentos dos pacientes (a mesma pasta media/ do AppClinic), só com login
 app.use('/media', require('./util/armazenamento').rotaMedia());

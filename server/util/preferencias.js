@@ -41,9 +41,14 @@ async function le(idUsuario) {
   return out;
 }
 
-async function grava(idUsuario, chave, valor) {
+async function grava(idUsuario, chave, valor, req) {
   if (!idUsuario || !PERMITIDAS[chave] || !PERMITIDAS[chave].includes(valor)) return false;
   await garanteTabela();
+  // troca do visual (menu): vai para o histórico de uso do visual moderno
+  if (chave === 'menu' && req) {
+    const antes = (await le(idUsuario)).menu || 'classico';
+    if (antes !== valor) await require('./uso-visual').registraTroca(req, antes, valor);
+  }
   const agora = db.agora().slice(0, 19);
   const n = await db.knex(TABELA).where({ id_usuario: idUsuario, chave }).update({ valor, alterado_em: agora });
   if (!n) await db.knex(TABELA).insert({ id_usuario: idUsuario, chave, valor, alterado_em: agora });

@@ -2,6 +2,17 @@
   "LEIA": "Histórico de versões do AppClinic e do Inno (o mesmo arquivo nos dois). A primeira é a atual. Para uma versão nova use: node tools/versao/nova.js",
   "versoes": [
     {
+      "versao": "2.7.15",
+      "data": "03/12/2026",
+      "titulo": "Uso do visual moderno: entradas e saídas",
+      "itens": [
+        {
+          "tipo": "novo",
+          "texto": "Para administradores: a página Uso do visual moderno mostra quem usa cada visual, quem está no sistema agora (e em qual tela) e o histórico de entradas e saídas de cada usuário, com o visual usado, o tempo e o computador."
+        }
+      ]
+    },
+    {
       "versao": "2.7.14",
       "data": "03/12/2026",
       "titulo": "Ficha do paciente inteira na tela",

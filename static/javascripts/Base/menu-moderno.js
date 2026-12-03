@@ -72,6 +72,11 @@ var InnoMenu = (function () {
         relogio();
         setInterval(relogio, 15000);
         whatsapp();
+        // superusuário (o único que vê "Gerenciar logs"): atalho para o uso do visual moderno
+        var $logs = $('.profile-element .dropdown-menu a[href="/logs/painel/"]').closest('li');
+        if ($logs.length && !$('.mm-uso-visual').length) {
+            $logs.after('<li class="mm-extra mm-uso-visual"><a href="/inno/visual/">Uso do visual moderno</a></li>');
+        }
     }
 
     /* WhatsApp no topo (só no moderno): verde conectado, vermelho desconectado; o clique leva

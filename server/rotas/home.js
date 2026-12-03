@@ -57,6 +57,7 @@ module.exports = function (app) {
       return telaLogin(res, { form: { errors: { __all__: erros([msg]) } } });
     }
     entra(req, u);
+    await require('../util/uso-visual').abreSessao(req, u);   // histórico de entradas e saídas (só do Inno)
     await db.tabela('TbUsuario').where(db.coluna('TbUsuario', 'id'), u.id)
       .update({ [db.coluna('TbUsuario', 'last_login')]: db.agora() });
     // usuário sem preferências (o recém-criado): cria as padrão, senão Pacientes e
@@ -72,7 +73,7 @@ module.exports = function (app) {
     redireciona(res, destino && destino !== 'None' && destino.startsWith('/') ? destino : '/');
   }));
 
-  app.get('/logout/', (req, res) => { sai(req); redireciona(res, '/'); });
+  app.get('/logout/', a(async (req, res) => { await require('../util/uso-visual').fechaSessao(req); sai(req); redireciona(res, '/'); }));
 
   app.get('/mudar_senha/', a(async (req, res) => {
     await render(res, 'Seguranca/Usuario/trocasenha.html', { form: formSenha({}) });
@@ -81,10 +82,11 @@ module.exports = function (app) {
   // PasswordChangeView: PUT faz o mesmo que POST (ProcessFormView.put)
   app.all('/mudar_senha/', (req, res, next) => (req.method === 'PUT' ? (req.method = 'POST', next()) : next()));
   // preferências do usuário no Inno (estilo do menu e da tela de pacientes)
-  require('../util/lentidao').rota(app);   // lista dos pedidos lentos (administradores)
+  require('../util/lentidao').rota(app);
+  require('../util/uso-visual').rotas(app);   // quem usa o visual moderno (administradores)   // lista dos pedidos lentos (administradores)
   app.post('/inno/preferencias/', a(async (req, res) => {
     const chave = String(req.POST.get('chave') || ''), valor = String(req.POST.get('valor') || '');
-    const ok = await require('../util/preferencias').grava(req.user.id, chave, valor);
+    const ok = await require('../util/preferencias').grava(req.user.id, chave, valor, req);
     res.status(ok ? 200 : 400).json(ok ? { success: true } : { erro: 'preferência inválida' });
   }));
 

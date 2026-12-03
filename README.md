@@ -489,6 +489,22 @@ selecionada e da área da prescrição ficam as originais, na Agenda, na lista d
 no prontuário. O moderno muda só tamanho, espaço e cantos (e o menu e o cabeçalho da página).
 Ao mexer no visual moderno, confira as cores das duas versões com `getComputedStyle`.
 
+## Uso do visual moderno e histórico de entradas e saídas (2.7.15, só do Inno)
+
+`server/util/uso-visual.js` + `templates/Inno/uso-visual.html`, página `/inno/visual/` (dados em
+`/inno/visual/dados/?dias=`), só para superusuário/administrador; no visual moderno o superusuário
+tem o atalho no menu "Minha conta". Mostra quem usa cada visual (e desde quando), quem está
+usando agora (acesso nos últimos 5 min) e em qual tela, o histórico de entradas e saídas e as
+trocas de visual.
+- `inno_sessoes`: cada login abre uma linha (identificador `sid` no cookie da sessão), com o
+  visual da entrada e o atual, entrada, último acesso (gravado no máximo 1 vez por minuto),
+  saída no Logout (`como_saiu = 'logout'`), pedidos, IP e navegador. Sem Logout e 30 min sem uso:
+  a saída é o último acesso ("fechou sem sair"). Sessões abertas antes desta versão entram no
+  primeiro acesso, marcadas como "aprox.".
+- `inno_visual_trocas`: cada troca clássico <-> moderno (gravada por `preferencias.grava`).
+- As tabelas são criadas sozinhas; falha no registro nunca atrapalha o usuário.
+- Teste: `node tools/testes/uso-visual.js`.
+
 ## Janela do paciente da Agenda e do atendimento no visual moderno (2.7.13)
 
 A janela `#modalCadastrar` ("Cadastra Novo Paciente", na Agenda e no atendimento) ganha no

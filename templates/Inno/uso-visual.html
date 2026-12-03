@@ -1,0 +1,115 @@
+{% extends "Base/base.html" %}
+{# Só do Inno: quem usa o visual moderno, quando entrou, quando saiu e quem está usando agora (administradores) #}
+
+{% block head %}
+    {{ super() }}
+    <style>
+        .uv { padding-bottom: 40px; clear: both; width: 100%; display: block; }
+        .uv-cards { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 16px; }
+        .uv-card { flex: 1 1 180px; background: #fff; border-radius: 14px; padding: 14px 18px; box-shadow: 0 6px 20px rgba(15, 27, 51, .07); }
+        .uv-card b { display: block; font-size: 30px; line-height: 1.1; color: #12305a; }
+        .uv-card span { font-size: 11px; font-weight: 700; letter-spacing: .5px; text-transform: uppercase; color: #6b7a8c; }
+        .uv-card.uv-mod b { color: #0f766e; } .uv-card.uv-on b { color: #16a34a; }
+        .uv-bloco { background: #fff; border-radius: 14px; padding: 14px 18px; margin-bottom: 16px; box-shadow: 0 6px 20px rgba(15, 27, 51, .07); }
+        .uv-bloco h3 { margin: 0 0 10px; font-size: 15px; font-weight: 700; color: #12305a; }
+        .uv-bloco h3 small { font-weight: 400; color: #8a97a8; margin-left: 6px; }
+        .uv table { width: 100%; font-size: 13px; }
+        .uv th { font-size: 10.5px; text-transform: uppercase; letter-spacing: .5px; color: #6b7a8c; padding: 6px 8px; border-bottom: 2px solid #eef2f6; }
+        .uv td { padding: 6px 8px; border-bottom: 1px solid #f1f4f8; vertical-align: middle; }
+        .uv-tag { display: inline-block; padding: 1px 9px; border-radius: 999px; font-size: 11px; font-weight: 700; }
+        .uv-tag.moderno { background: #e6fbf6; color: #0f766e; } .uv-tag.classico { background: #eef2f7; color: #51637a; }
+        .uv-on { display: inline-flex; align-items: center; gap: 6px; color: #16a34a; font-weight: 700; }
+        .uv-on::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: #22c55e; box-shadow: 0 0 0 3px rgba(34, 197, 94, .2); }
+        .uv-off { color: #94a3b8; }
+        .uv-filtro { float: right; font-size: 12px; }
+        .uv-vazio { color: #94a3b8; padding: 10px 0; }
+        .uv-login { color: #94a3b8; font-size: 11.5px; margin-left: 4px; }
+        .uv-saida { font-size: 11.5px; font-weight: 700; } .uv-saida.logout { color: #51637a; } .uv-saida.sem_uso { color: #b45309; } .uv-saida.conectado { color: #16a34a; }
+        .uv-aprox { color: #94a3b8; font-size: 11px; }
+        .uv-pc { color: #6b7a8c; font-size: 12px; }
+    </style>
+{% endblock %}
+
+{% block container_cabecalho %}
+    <div class="col-lg-10"><h2>Uso do visual moderno</h2>
+        <ol class="breadcrumb"><li>Quem usa, histórico de entradas e saídas e quem está usando agora</li></ol></div>
+{% endblock %}
+
+{% block cabecalho_botoes %}{% endblock %}
+
+{% block container_corpo %}
+<div class="uv">
+    <div class="uv-cards">
+        <div class="uv-card uv-mod"><b id="uvModerno">–</b><span>usam o visual moderno</span></div>
+        <div class="uv-card"><b id="uvClassico">–</b><span>usam o visual clássico</span></div>
+        <div class="uv-card uv-on"><b id="uvOnline">–</b><span>usando o sistema agora</span></div>
+        <div class="uv-card uv-on"><b id="uvOnlineMod">–</b><span>agora no visual moderno</span></div>
+    </div>
+
+    <div class="uv-bloco">
+        <h3>Situação de cada usuário <small id="uvAtualizado"></small></h3>
+        <table><thead><tr><th>Usuário</th><th>Visual escolhido</th><th>Desde</th><th>Agora</th><th>Tela atual</th><th>Último acesso</th></tr></thead>
+            <tbody id="uvSituacao"></tbody></table>
+    </div>
+
+    <div class="uv-bloco">
+        <h3>Histórico de entradas e saídas <small>cada login, com o visual usado</small>
+            <select id="uvDias" class="uv-filtro"><option value="1">hoje</option><option value="7" selected>7 dias</option><option value="30">30 dias</option><option value="90">90 dias</option></select>
+            <select id="uvVisual" class="uv-filtro" style="margin-right:8px"><option value="">todos os visuais</option><option value="moderno">só visual moderno</option><option value="classico">só visual clássico</option></select></h3>
+        <table><thead><tr><th>Usuário</th><th>Entrada</th><th>Saída</th><th>Como saiu</th><th>Tempo</th><th>Visual</th><th>Computador</th></tr></thead>
+            <tbody id="uvSessoes"></tbody></table>
+    </div>
+
+    <div class="uv-bloco">
+        <h3>Trocas de visual <small>quem ligou ou desligou o visual moderno (últimas 300)</small></h3>
+        <table><thead><tr><th>Quando</th><th>Usuário</th><th>De</th><th>Para</th><th>Computador (IP)</th></tr></thead>
+            <tbody id="uvTrocas"></tbody></table>
+    </div>
+</div>
+{% endblock %}
+
+{% block js %}
+    {{ super() }}
+    <script>
+    (function () {
+        var esc = function (t) { return $('<i>').text(t === null || t === undefined ? '' : t).html(); };
+        var br = function (t) { t = String(t || ''); return t.length >= 16 ? t.slice(8, 10) + '/' + t.slice(5, 7) + '/' + t.slice(0, 4) + ' ' + t.slice(11, 16) : (t.length >= 10 ? t.slice(8, 10) + '/' + t.slice(5, 7) + '/' + t.slice(0, 4) : t); };
+        var tag = function (v) { return v ? '<span class="uv-tag ' + v + '">' + (v === 'moderno' ? 'Moderno' : 'Clássico') + '</span>' : ''; };
+        var quem = function (n, l) { return esc(n) + (l && l !== n ? '<span class="uv-login">' + esc(l) + '</span>' : ''); };
+        var duracao = function (a, b) {
+            var m = Math.max(0, Math.round((Date.parse(String(b).replace(' ', 'T')) - Date.parse(String(a).replace(' ', 'T'))) / 60000));
+            return isNaN(m) ? '' : (m >= 60 ? Math.floor(m / 60) + ' h ' + ('0' + (m % 60)).slice(-2) + ' min' : m + ' min');
+        };
+        var vazio = function (n, t) { return '<tr><td colspan="' + n + '" class="uv-vazio">' + t + '</td></tr>'; };
+        function carrega() {
+            $.getJSON('/inno/visual/dados/', { dias: $('#uvDias').val() }).done(function (d) {
+                $('#uvModerno').text(d.resumo.moderno); $('#uvClassico').text(d.resumo.classico);
+                $('#uvOnline').text(d.resumo.online); $('#uvOnlineMod').text(d.resumo.online_moderno);
+                $('#uvAtualizado').text('atualizado em ' + br(d.agora) + ' (a cada 30 s)');
+                $('#uvSituacao').html(d.situacao.length ? d.situacao.map(function (s) {
+                    return '<tr><td>' + quem(s.nome, s.login) + '</td><td>' + tag(s.visual) + '</td><td>' + esc(br(s.desde)) + '</td>' +
+                        '<td>' + (s.online ? '<span class="uv-on">usando</span> ' + tag(s.agora_visual) : '<span class="uv-off">fora</span>') + '</td>' +
+                        '<td>' + esc(s.agora_tela) + '</td><td>' + esc(br(s.ultimo_acesso)) + '</td></tr>';
+                }).join('') : vazio(6, 'Nenhum usuário.'));
+                var filtro = $('#uvVisual').val();
+                var ss = d.sessoes.filter(function (x) { return !filtro || x.visual === filtro || x.visual_entrada === filtro; });
+                $('#uvSessoes').html(ss.length ? ss.map(function (x) {
+                    var como = { logout: 'Logout', sem_uso: 'fechou sem sair (30 min sem uso)', conectado: 'ainda conectado' }[x.situacao];
+                    var vis = tag(x.visual_entrada) + (x.visual && x.visual !== x.visual_entrada ? ' → ' + tag(x.visual) : '');
+                    return '<tr><td>' + quem(x.usuario, x.login) + '</td>' +
+                        '<td>' + esc(br(x.entrada)) + (x.entrada_aproximada ? ' <span class="uv-aprox" title="sessão aberta antes do registro começar: hora do primeiro acesso anotado">(aprox.)</span>' : '') + '</td>' +
+                        '<td>' + esc(x.saida ? br(x.saida) : '—') + '</td><td><span class="uv-saida ' + x.situacao + '">' + como + '</span></td>' +
+                        '<td>' + duracao(x.entrada, x.saida || d.agora) + '</td><td>' + vis + '</td>' +
+                        '<td class="uv-pc">' + esc(x.navegador || '') + (x.ip ? '<br>' + esc(x.ip) : '') + '</td></tr>';
+                }).join('') : vazio(7, 'Nenhuma entrada anotada neste período (o registro começou na versão 2.7.15).'));
+                $('#uvTrocas').html(d.trocas.length ? d.trocas.map(function (x) {
+                    return '<tr><td>' + esc(br(x.quando)) + '</td><td>' + quem(x.usuario, x.login) + '</td><td>' + tag(x.de) + '</td><td>' + tag(x.para) + '</td><td>' + esc(x.ip) + '</td></tr>';
+                }).join('') : vazio(5, 'Nenhuma troca anotada ainda (o registro começou nesta versão; o "Desde" acima mostra a última troca de cada um).'));
+            });
+        }
+        $('#uvDias, #uvVisual').on('change', carrega);
+        carrega();
+        setInterval(function () { if (!document.hidden) { carrega(); } }, 30000);
+    })();
+    </script>
+{% endblock %}
