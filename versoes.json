@@ -2,6 +2,21 @@
   "LEIA": "Histórico de versões do AppClinic e do Inno (o mesmo arquivo nos dois). A primeira é a atual. Para uma versão nova use: node tools/versao/nova.js",
   "versoes": [
     {
+      "versao": "2.6.3",
+      "data": "03/12/2026",
+      "titulo": "Pesquisa de paciente já selecionada",
+      "itens": [
+        {
+          "tipo": "melhoria",
+          "texto": "Ao entrar na tela de pacientes, o cursor já fica na pesquisa: é só começar a digitar o nome, código ou CPF."
+        },
+        {
+          "tipo": "correcao",
+          "texto": "O item 'Iniciar' do menu, dentro da tela de pacientes, não fazia nada; agora leva o cursor para a pesquisa."
+        }
+      ]
+    },
+    {
       "versao": "2.6.2",
       "data": "03/12/2026",
       "titulo": "Tela de pacientes moderna mais compacta",

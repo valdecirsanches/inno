@@ -399,6 +399,9 @@ Endereço e Convênio e observações (os títulos são `div.pm-secao` acrescent
 campos, então o Salvar manda o mesmo de sempre). Em telas a partir de 1200 px a pesquisa fica dentro
 do cabeçalho do paciente e os botões (Histórico, Novo prontuário, Recibo, Ficha, Salvar) sobem para
 a barra de cima; os avisos de "salvo" descem para não cobri-los. Sem rolagem para os lados.
+Desde a 2.6.3, ao entrar na tela de pacientes (clássica ou moderna) o cursor já fica na pesquisa
+(`FocaPesquisa` em `paciente-moderno.js`, que também é o que o item "Iniciar" desta tela chama: a
+função não existia e o clique dava erro).
 
 ## Diferenças em relação ao AppClinic
 

@@ -74,3 +74,21 @@
     });
     atualiza();
 })();
+
+/* Ao entrar na tela (clássica ou moderna), o cursor já fica na pesquisa de paciente.
+   Também é o que o item "Iniciar" do menu desta tela chama (FocaPesquisa não existia e o
+   clique dava erro). Espera a tela terminar de abrir e não tira o foco de uma janela aberta
+   (ex.: a oferta de recuperar um cadastro não salvo). */
+function FocaPesquisa() {
+    var el = document.getElementById('pesquisa_str_iniciar');
+    var sz = el && el.selectize;
+    if (!sz) { return; }
+    if ($('.swal2-container:visible, .modal.in, .bootbox:visible').length) { return; }
+    var ativo = document.activeElement;
+    if (ativo && ativo !== document.body && $(ativo).closest('#formDadosPaciente, #formComplementosPaciente').length) { return; }
+    sz.focus();
+}
+$(window).load(function () {
+    setTimeout(FocaPesquisa, 300);
+    setTimeout(FocaPesquisa, 1200);   // depois de carregar o último paciente aberto
+});
