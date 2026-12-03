@@ -18,6 +18,14 @@
     ];
     var Reconhecimento = window.SpeechRecognition || window.webkitSpeechRecognition;
     var rec = null, alvo = null, $botao = null, ativo = false, $balao = null;
+    var salvaTimer = null, ouviuAlgo = false, avisoTimer = null, reiniciar = false;
+
+    // grava pouco depois de cada trecho ditado (o mesmo salvamento de quando se sai do campo),
+    // sem depender de clicar no microfone para parar nem de o cursor estar no campo
+    function agendaSalvar(el) {
+        clearTimeout(salvaTimer);
+        salvaTimer = setTimeout(function () { $(el).triggerHandler('blur'); }, 1500);
+    }
 
     function moderno() { return document.documentElement.classList.contains('prontuario-moderno'); }
 
@@ -74,6 +82,7 @@
             el.value = antes0 + v0.slice(fim0);
             el.selectionStart = el.selectionEnd = antes0.length;
             $(el).trigger('input');
+            agendaSalvar(el);
             return;
         }
         var txt = trata(bruto);
@@ -91,6 +100,7 @@
         try { el.selectionStart = el.selectionEnd = pos; } catch (e) { }
         if (el.tagName === 'TEXTAREA') { el.scrollTop = el.scrollHeight; }
         $(el).trigger('input');   // marca o campo como alterado (o salvamento automático de sempre)
+        agendaSalvar(el);
     }
 
     /* ---------- reconhecimento ---------- */
@@ -102,6 +112,7 @@
     }
     function para() {
         ativo = false;
+        clearTimeout(avisoTimer); clearTimeout(salvaTimer);
         if (rec) { try { rec.stop(); } catch (e) { } }
         if ($botao) { $botao.removeClass('prm-mic-ativo'); }
         if (alvo) {
@@ -122,6 +133,7 @@
             rec.continuous = true;
             rec.interimResults = true;
             rec.onresult = function (ev) {
+                ouviuAlgo = true; clearTimeout(avisoTimer);
                 var parcial = '';
                 for (var i = ev.resultIndex; i < ev.results.length; i++) {
                     var r = ev.results[i];
@@ -136,19 +148,32 @@
                 } else if (ev.error === 'audio-capture') {
                     para();
                     swal('Microfone não encontrado', 'Confira se há um microfone ligado a este computador.', 'warning');
+                } else if (ev.error === 'network') {
+                    para();
+                    swal('Sem conexão com o serviço de voz', 'O reconhecimento de voz do navegador precisa de internet. Confira a conexão e tente de novo.', 'warning');
                 }
             };
             rec.onend = function () {
                 // o navegador encerra sozinho depois de um silêncio: continua enquanto o botão estiver ligado
+                // (e começa aqui quando o clique veio antes de a escuta anterior terminar de fechar)
+                reiniciar = false;
                 if (ativo) { try { rec.start(); } catch (e) { para(); } }
             };
         }
-        alvo = el; $botao = $b; ativo = true;
+        alvo = el; $botao = $b; ativo = true; ouviuAlgo = false;
         $b.addClass('prm-mic-ativo');
         $(el).addClass('prm-ditando');
         try { el.focus({ preventScroll: true }); } catch (e) { el.focus(); }
-        try { rec.start(); } catch (e) { /* já estava ouvindo */ }
+        try { rec.start(); } catch (e) {
+            // a escuta anterior ainda está fechando: o onend começa a nova
+            reiniciar = true;
+            try { rec.abort(); } catch (e2) { }
+        }
         balao('🎙 Pode falar…');
+        clearTimeout(avisoTimer);
+        avisoTimer = setTimeout(function () {
+            if (ativo && !ouviuAlgo) { balao('🎙 Não estou ouvindo nada: confira o microfone ou fale mais perto'); }
+        }, 7000);
     }
     function alterna(el, $b) {
         if (ativo && alvo === el) { para(); return; }

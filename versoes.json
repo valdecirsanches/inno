@@ -2,6 +2,21 @@
   "LEIA": "Histórico de versões do AppClinic e do Inno (o mesmo arquivo nos dois). A primeira é a atual. Para uma versão nova use: node tools/versao/nova.js",
   "versoes": [
     {
+      "versao": "2.7.4",
+      "data": "03/12/2026",
+      "titulo": "Ditado grava sozinho",
+      "itens": [
+        {
+          "tipo": "correcao",
+          "texto": "Ditado por voz: o texto ditado agora é gravado logo depois de cada frase, também em registros abertos pelo 'Editar', sem precisar clicar no microfone para parar."
+        },
+        {
+          "tipo": "melhoria",
+          "texto": "Ditado por voz: avisa quando não está ouvindo nada (microfone) e quando não há conexão com o serviço de voz; ligar o microfone logo depois de desligar outro não falha mais."
+        }
+      ]
+    },
+    {
       "versao": "2.7.3",
       "data": "03/12/2026",
       "titulo": "Visual moderno ou clássico numa escolha só",

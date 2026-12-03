@@ -433,8 +433,10 @@ prescrição, exames, relatório e atestado), em posição absoluta, sem mudar n
 (`SpeechRecognition`, Chrome ou Edge, em pt-BR, exige HTTPS e permissão do microfone; no Chrome o
 áudio é processado pelo serviço do Google). O texto entra onde está o cursor, com os comandos
 "vírgula", "ponto", "dois pontos", "interrogação", "nova linha", "novo parágrafo", "apagar última
-palavra" e "parar ditado"; cada trecho dispara o evento `input` do campo e, ao parar, o `blur`,
-que é o salvamento automático de sempre. Atalho: Ctrl+Shift+Espaço no campo em que está o cursor.
+palavra" e "parar ditado"; cada trecho dispara o evento `input` do campo e, 1,5 s depois (desde a
+2.7.4) e ao parar, o `blur`, que é o salvamento automático de sempre: grava mesmo sem clicar para
+parar e com registros abertos pelo "Editar". Se a escuta anterior ainda está fechando, a nova
+começa quando ela termina; sem som por 7 s, o balão avisa; sem internet, explica. Atalho: Ctrl+Shift+Espaço no campo em que está o cursor.
 
 A troca do estilo do menu lateral ficou só no próprio
 menu, embaixo (2.7.1); saiu da barra de cima e de "Minha conta".
