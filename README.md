@@ -436,7 +436,7 @@ prescrição, exames, relatório e atestado), em posição absoluta, sem mudar n
 palavra" e "parar ditado"; cada trecho dispara o evento `input` do campo e, 1,5 s depois (desde a
 2.7.4) e ao parar, o `blur`, que é o salvamento automático de sempre: grava mesmo sem clicar para
 parar e com registros abertos pelo "Editar". Se a escuta anterior ainda está fechando, a nova
-começa quando ela termina; sem som por 7 s, o balão avisa; sem internet, explica. Atalho: Ctrl+Shift+Espaço no campo em que está o cursor.
+começa quando ela termina; sem som por 7 s, o balão avisa. Falhas de rede passageiras (o Chrome dá algumas) reconectam sozinhas, até 4 seguidas; depois disso para e explica (2.7.5). O Brave diz ter reconhecimento de voz mas não tem o serviço (toda escuta falha com "network"): é reconhecido por `navigator.brave.isBrave()` e o aviso indica Chrome/Edge ou o ditado do Windows (Windows + H), que funciona em qualquer navegador. Atalho: Ctrl+Shift+Espaço no campo em que está o cursor.
 
 A troca do estilo do menu lateral ficou só no próprio
 menu, embaixo (2.7.1); saiu da barra de cima e de "Minha conta".

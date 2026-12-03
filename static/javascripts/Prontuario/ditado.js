@@ -19,6 +19,14 @@
     var Reconhecimento = window.SpeechRecognition || window.webkitSpeechRecognition;
     var rec = null, alvo = null, $botao = null, ativo = false, $balao = null;
     var salvaTimer = null, ouviuAlgo = false, avisoTimer = null, reiniciar = false;
+    var falhasRede = 0;   // erros "network" seguidos (o Chrome dá alguns de passagem e volta sozinho)
+    // O Brave diz que tem reconhecimento de voz, mas não tem o serviço por trás: toda escuta falha
+    // com "network". Ele é reconhecido aqui para explicar na hora, em vez de deixar o campo em branco.
+    var ehBrave = false;
+    try { if (navigator.brave && navigator.brave.isBrave) { navigator.brave.isBrave().then(function (b) { ehBrave = !!b; }); } } catch (e) { }
+    var MSG_OUTRO_NAVEGADOR = 'Para ditar no prontuário, abra o sistema no <b>Google Chrome</b> ou no <b>Microsoft Edge</b>.<br><br>' +
+        'Outra opção, em qualquer navegador (inclusive o Brave): no Windows, clique no campo e aperte ' +
+        '<b>Windows + H</b>, que abre o ditado do próprio Windows.';
 
     // grava pouco depois de cada trecho ditado (o mesmo salvamento de quando se sai do campo),
     // sem depender de clicar no microfone para parar nem de o cursor estar no campo
@@ -123,8 +131,11 @@
         alvo = null; $botao = null;
     }
     function comeca(el, $b) {
-        if (!Reconhecimento) {
-            swal('Ditado por voz', 'Este navegador não tem reconhecimento de voz. Use o Google Chrome ou o Microsoft Edge.', 'info');
+        if (!Reconhecimento || ehBrave) {
+            swal({ title: ehBrave ? 'O Brave não faz ditado' : 'Ditado por voz',
+                html: (ehBrave ? 'O Brave não tem o serviço de reconhecimento de voz (o microfone funciona, mas o texto não chega).<br><br>'
+                               : 'Este navegador não tem reconhecimento de voz.<br><br>') + MSG_OUTRO_NAVEGADOR,
+                type: 'info' });
             return;
         }
         if (!rec) {
@@ -133,7 +144,7 @@
             rec.continuous = true;
             rec.interimResults = true;
             rec.onresult = function (ev) {
-                ouviuAlgo = true; clearTimeout(avisoTimer);
+                ouviuAlgo = true; falhasRede = 0; clearTimeout(avisoTimer);
                 var parcial = '';
                 for (var i = ev.resultIndex; i < ev.results.length; i++) {
                     var r = ev.results[i];
@@ -149,18 +160,35 @@
                     para();
                     swal('Microfone não encontrado', 'Confira se há um microfone ligado a este computador.', 'warning');
                 } else if (ev.error === 'network') {
-                    para();
-                    swal('Sem conexão com o serviço de voz', 'O reconhecimento de voz do navegador precisa de internet. Confira a conexão e tente de novo.', 'warning');
+                    // o Chrome solta "network" de passagem (escuta longa, pausa grande): recomeça sozinho;
+                    // só avisa se falhar várias vezes seguidas sem ouvir nada no meio
+                    falhasRede++;
+                    if (falhasRede >= 4) {
+                        para();
+                        swal({ title: 'O texto falado não está chegando',
+                            html: 'O navegador não conseguiu falar com o serviço de reconhecimento de voz. Se a internet está normal, ' +
+                                'este navegador provavelmente não tem esse serviço (Brave, Opera e outros não têm), ' +
+                                'ou a rede da clínica bloqueia o endereço www.google.com.<br><br>' + MSG_OUTRO_NAVEGADOR,
+                            type: 'warning' });
+                    } else {
+                        balao('🎙 Reconectando o reconhecimento de voz…');
+                    }
                 }
             };
             rec.onend = function () {
                 // o navegador encerra sozinho depois de um silêncio: continua enquanto o botão estiver ligado
                 // (e começa aqui quando o clique veio antes de a escuta anterior terminar de fechar)
                 reiniciar = false;
-                if (ativo) { try { rec.start(); } catch (e) { para(); } }
+                if (ativo) {
+                    // pequena pausa antes de recomeçar (recomeçar na hora pode falhar de novo)
+                    setTimeout(function () {
+                        if (!ativo) { return; }
+                        try { rec.start(); } catch (e) { /* já recomeçou */ }
+                    }, falhasRede ? 400 * falhasRede : 0);
+                }
             };
         }
-        alvo = el; $botao = $b; ativo = true; ouviuAlgo = false;
+        alvo = el; $botao = $b; ativo = true; ouviuAlgo = false; falhasRede = 0;
         $b.addClass('prm-mic-ativo');
         $(el).addClass('prm-ditando');
         try { el.focus({ preventScroll: true }); } catch (e) { el.focus(); }

@@ -2,6 +2,21 @@
   "LEIA": "Histórico de versões do AppClinic e do Inno (o mesmo arquivo nos dois). A primeira é a atual. Para uma versão nova use: node tools/versao/nova.js",
   "versoes": [
     {
+      "versao": "2.7.5",
+      "data": "03/12/2026",
+      "titulo": "Ditado por voz: Brave e falhas passageiras",
+      "itens": [
+        {
+          "tipo": "correcao",
+          "texto": "O ditado não para mais na primeira falha de conexão com o serviço de voz: reconecta sozinho."
+        },
+        {
+          "tipo": "melhoria",
+          "texto": "No navegador Brave, que não tem o serviço de reconhecimento de voz, o microfone agora avisa na hora e indica o Chrome, o Edge ou o ditado do Windows (Windows + H)."
+        }
+      ]
+    },
+    {
       "versao": "2.7.4",
       "data": "03/12/2026",
       "titulo": "Ditado grava sozinho",
