@@ -414,7 +414,19 @@ No atendimento (todas as abas), na lista de atendimentos e no histórico, o usu�
 tamanho, espaçamento ou posição muda (conferido medindo a posição e o tamanho de cada componente nas
 10 abas, nos dois visuais). O botão de troca fica em posição absoluta, sem empurrar nada
 (`static/javascripts/Prontuario/prontuario-moderno.js`). A escolha fica no usuário
-(`inno_preferencias`, chave `tela_prontuario`). A troca do estilo do menu lateral ficou só no próprio
+(`inno_preferencias`, chave `tela_prontuario`).
+
+Ditado por voz (2.7.2, só no visual moderno do atendimento): um microfone sobre o canto dos campos de
+texto principais (queixa, história, observações do exame físico e do diagnóstico, evolução,
+prescrição, exames, relatório e atestado), em posição absoluta, sem mudar nada de lugar
+(`static/javascripts/Prontuario/ditado.js`). Usa o reconhecimento de voz do navegador
+(`SpeechRecognition`, Chrome ou Edge, em pt-BR, exige HTTPS e permissão do microfone; no Chrome o
+áudio é processado pelo serviço do Google). O texto entra onde está o cursor, com os comandos
+"vírgula", "ponto", "dois pontos", "interrogação", "nova linha", "novo parágrafo", "apagar última
+palavra" e "parar ditado"; cada trecho dispara o evento `input` do campo e, ao parar, o `blur`,
+que é o salvamento automático de sempre. Atalho: Ctrl+Shift+Espaço no campo em que está o cursor.
+
+A troca do estilo do menu lateral ficou só no próprio
 menu, embaixo (2.7.1); saiu da barra de cima e de "Minha conta".
 
 ## Diferenças em relação ao AppClinic

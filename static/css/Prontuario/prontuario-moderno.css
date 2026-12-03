@@ -141,3 +141,20 @@ html.prontuario-moderno .wrapper-content .pagination > .active > a { background:
 html.prontuario-moderno .modal-content { border-radius: 14px; overflow: hidden; border: 0; box-shadow: 0 24px 60px rgba(15, 27, 51, .25); }
 html.prontuario-moderno .inmodal .modal-header { background: linear-gradient(135deg, #f1f6fd, #e9fbf7); }
 html.prontuario-moderno .modal-title { color: #12305a; }
+
+/* ---------- ditado por voz (2.7.2): microfone sobre o canto do campo, sem mudar nada de lugar ---------- */
+.prm-mic {
+    position: absolute; z-index: 6; width: 26px; height: 26px; padding: 0; border: 0; border-radius: 50%;
+    display: inline-flex; align-items: center; justify-content: center; font-size: 13px; cursor: pointer;
+    color: #0f766e; background: #e6fbf6; box-shadow: 0 2px 6px rgba(15, 27, 51, .12); opacity: .85;
+    transition: transform .12s, opacity .12s, background .12s, color .12s;
+}
+.prm-mic:hover { opacity: 1; transform: scale(1.08); background: #cff5ec; }
+.prm-mic.prm-mic-ativo { color: #fff; background: linear-gradient(135deg, #f43f5e, #e11d48); opacity: 1; animation: prmMic 1.3s infinite; }
+@keyframes prmMic { 0% { box-shadow: 0 0 0 0 rgba(225, 29, 72, .55); } 70% { box-shadow: 0 0 0 10px rgba(225, 29, 72, 0); } 100% { box-shadow: 0 0 0 0 rgba(225, 29, 72, 0); } }
+html.prontuario-moderno .form-control.prm-ditando { border-color: #f43f5e !important; box-shadow: 0 0 0 3px rgba(244, 63, 94, .15) !important; background-color: #fff; }
+.prm-mic-balao {
+    position: absolute; z-index: 3000; max-width: 260px; padding: 6px 12px; border-radius: 12px; display: none;
+    font-size: 12.5px; color: #fff; background: rgba(15, 27, 51, .92); box-shadow: 0 8px 20px rgba(15, 27, 51, .3);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis; pointer-events: none;
+}

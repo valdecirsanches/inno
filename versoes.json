@@ -2,6 +2,21 @@
   "LEIA": "Histórico de versões do AppClinic e do Inno (o mesmo arquivo nos dois). A primeira é a atual. Para uma versão nova use: node tools/versao/nova.js",
   "versoes": [
     {
+      "versao": "2.7.2",
+      "data": "03/12/2026",
+      "titulo": "Ditado por voz no prontuário",
+      "itens": [
+        {
+          "tipo": "novo",
+          "texto": "Prontuário (visual moderno): ditado por voz nos campos principais (queixa, história, exame físico, diagnóstico, evolução, prescrição, exames, relatório e atestado). Clique no microfone do campo, fale e clique de novo para parar; o texto é salvo como se tivesse sido digitado."
+        },
+        {
+          "tipo": "novo",
+          "texto": "Comandos falados: 'vírgula', 'ponto', 'dois pontos', 'interrogação', 'nova linha', 'novo parágrafo', 'apagar última palavra' e 'parar ditado'. Atalho: Ctrl+Shift+Espaço no campo em que está o cursor. Funciona no Google Chrome e no Microsoft Edge."
+        }
+      ]
+    },
+    {
       "versao": "2.7.1",
       "data": "03/12/2026",
       "titulo": "Botões embaixo e troca de menu no pé do menu",
