@@ -1,7 +1,7 @@
 /*
- * Menu lateral: o usuário escolhe entre o clássico (padrão) e o moderno. A escolha fica neste
- * navegador (localStorage 'inno_menu'). O moderno só acrescenta coisas por cima do mesmo menu:
- * cartão do usuário, busca no menu (Ctrl+K), títulos de seção, destaque da página atual e o
+ * Menu lateral: o usuário escolhe entre o clássico (padrão) e o moderno. A escolha fica no
+ * usuário (servidor, inno_preferencias). O moderno só acrescenta coisas por cima do mesmo menu:
+ * cartão do usuário, títulos de seção, destaque da página atual e o
  * rodapé com a troca de estilo. Nada disso existe no clássico.
  */
 var InnoMenu = (function () {
@@ -17,7 +17,6 @@ var InnoMenu = (function () {
         try { localStorage.removeItem(CHAVE); } catch (e) { }
     }
     function moderno() { return document.documentElement.classList.contains('menu-moderno'); }
-    function semAcento(s) { return String(s || '').toLowerCase().normalize ? String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '') : String(s || '').toLowerCase(); }
 
     function iniciais(t) {
         var p = String(t || '').trim().split(/[\s._@-]+/).filter(Boolean);
@@ -60,12 +59,11 @@ var InnoMenu = (function () {
         $cartao.find('.mm-clinica').text(clinica);
         $cartao.find('.mm-versao').text('versão ' + versao);
         $header.prepend($cartao);
+        // na Agenda, o menu traz o médico, o calendário e os filtros: ganham um painel próprio
+        $('#datepicker_agenda').closest('#side-menu > li').addClass('mm-agenda');
         $header.find('.profile-element > a .clear').after('<span class="mm-conta"><i class="fa fa-cog"></i> Minha conta <b class="caret"></b></span>');
 
-        var $busca = $('<li class="mm-busca mm-extra"><div class="mm-busca-caixa"><i class="fa fa-search"></i>' +
-            '<input type="text" placeholder="Buscar…" aria-label="Buscar no menu" autocomplete="off"><kbd>Ctrl K</kbd></div></li>');
-        $header.after($busca);
-        $busca.after('<li class="mm-titulo-secao mm-extra">Navegação</li>');
+        $header.after('<li class="mm-titulo-secao mm-extra">Navegação</li>');
 
         var $rodape = $('<div class="mm-rodape mm-extra"><div class="mm-rodape-caixa"><i class="fa fa-magic"></i>' +
             '<span><b class="mm-relogio"></b></span><a title="Voltar ao menu clássico">clássico</a></div></div>');
@@ -73,41 +71,11 @@ var InnoMenu = (function () {
         $rodape.find('a').on('click', function () { aplica('classico'); });
         relogio();
         setInterval(relogio, 15000);
-
-        $busca.find('input').on('input', function () { filtra(this.value); })
-            .on('keydown', function (e) {
-                if (e.key === 'Enter') {
-                    var $a = $('#side-menu a[href^="/"]:visible').filter(function () { return $(this).closest('li.mm-escondido').length === 0; }).first();
-                    if ($a.length) { window.location.href = $a.attr('href'); }
-                } else if (e.key === 'Escape') { this.value = ''; filtra(''); this.blur(); }
-            });
     }
 
     function relogio() {
         var d = new Date();
         $('.mm-relogio').text(('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2));
-    }
-
-    function filtra(q) {
-        var t = semAcento($.trim(q));
-        var $itens = $('#side-menu > li').not('.nav-header, .mm-busca, .mm-titulo-secao, .mm-nada');
-        $('#side-menu .mm-nada').remove();
-        $itens.removeClass('mm-escondido mm-achado').find('li').removeClass('mm-escondido mm-achado');
-        if (!t) { return; }
-        var algum = false;
-        $itens.each(function () {
-            var $li = $(this), proprio = semAcento($li.children('a').text()).indexOf(t) >= 0, filho = false;
-            $li.find('.nav-second-level > li').each(function () {
-                var ok = proprio || semAcento($(this).text()).indexOf(t) >= 0;
-                $(this).toggleClass('mm-escondido', !ok).toggleClass('mm-achado', ok && !proprio);
-                filho = filho || ok;
-            });
-            var mostra = proprio || filho;
-            $li.toggleClass('mm-escondido', !mostra);
-            if (filho) { $li.children('ul').addClass('in').css('height', ''); }
-            algum = algum || mostra;
-        });
-        if (!algum) { $('#side-menu').append('<li class="mm-nada">Nada encontrado no menu.</li>'); }
     }
 
     function aplica(estilo) {
@@ -121,7 +89,6 @@ var InnoMenu = (function () {
             marcaAtual();
         } else {
             html.classList.remove('menu-moderno');
-            filtra('');
         }
         $('.mm-troca-estilo span').text(estilo === 'moderno' ? 'Menu clássico' : 'Menu moderno');
     }
@@ -139,12 +106,6 @@ var InnoMenu = (function () {
         if (moderno()) { monta(); marcaAtual(); }
         // escolha antiga só deste navegador: passa a ser do usuário
         if (window.__innoPref && window.__innoPref.menuDoNavegador) { grava(window.__innoPref.menuDoNavegador); }
-        $(document).on('keydown', function (e) {
-            if ((e.ctrlKey || e.metaKey) && (e.key === 'k' || e.key === 'K') && moderno()) {
-                e.preventDefault();
-                $('.mm-busca input').focus().select();
-            }
-        });
     });
 
     return { aplica: aplica, alterna: alterna, estilo: le };

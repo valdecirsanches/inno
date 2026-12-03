@@ -2,6 +2,21 @@
   "LEIA": "Histórico de versões do AppClinic e do Inno (o mesmo arquivo nos dois). A primeira é a atual. Para uma versão nova use: node tools/versao/nova.js",
   "versoes": [
     {
+      "versao": "2.6.4",
+      "data": "03/12/2026",
+      "titulo": "Menu moderno: Agenda organizada",
+      "itens": [
+        {
+          "tipo": "melhoria",
+          "texto": "No menu moderno, a Agenda ganhou um painel próprio: médico, calendário e filtros A/B/C no mesmo estilo do menu, com os dias de agenda nas cores de sempre."
+        },
+        {
+          "tipo": "melhoria",
+          "texto": "A busca do menu moderno (Ctrl+K) saiu, deixando o menu mais limpo."
+        }
+      ]
+    },
+    {
       "versao": "2.6.3",
       "data": "03/12/2026",
       "titulo": "Pesquisa de paciente já selecionada",

@@ -375,11 +375,12 @@ com `chave`/`valor` de uma lista fechada). O `base.html` recebe as escolhas em `
 a classe antes de desenhar a página (no Django `user.inno` não existe e sai vazio, igual ao Inno sem
 escolha); a escolha antiga só do navegador (`localStorage` `inno_menu`, 2.6.0) é passada uma vez
 para o usuário e apagada. No clássico, nada do moderno aparece (`.mm-extra` escondido). O moderno não muda o HTML do menu: só
-acrescenta, por JavaScript, o cartão do usuário (iniciais, clínica, versão), a busca no menu
-(Ctrl+K, Enter abre o primeiro item, Esc limpa), o título de seção, o destaque da página atual e o
+acrescenta, por JavaScript, o cartão do usuário (iniciais, clínica, versão), o título de seção
+(a busca no menu, Ctrl+K, saiu na 2.6.4 a pedido do dono), o destaque da página atual e o
 rodapé com o relógio e a volta ao clássico; o visual vem de `static/css/Base/menu-moderno.css`
 (tudo debaixo de `html.menu-moderno`). Recolhido (botão ☰), vira um trilho de ícones que abre ao
-passar o mouse. Arquivos: `static/css/Base/menu-moderno.css`, `static/javascripts/Base/menu-moderno.js`
+passar o mouse. Na Agenda, o médico, o calendário e os filtros A/B/C do menu ganham um painel
+próprio no estilo (classe `mm-agenda`), com as cores dos dias de sempre em tons para o fundo escuro. Arquivos: `static/css/Base/menu-moderno.css`, `static/javascripts/Base/menu-moderno.js`
 e três linhas no `base.html` (também no do AppClinic, para as telas continuarem iguais na comparação).
 
 ## Tela de pacientes moderna (novo no Inno, 2.6.1)

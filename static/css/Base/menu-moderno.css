@@ -208,3 +208,65 @@ html:not(.menu-moderno) #side-menu li.mm-escondido { display: list-item !importa
 
 /* troca suave entre os estilos */
 html.mm-trocando .navbar-static-side, html.mm-trocando #side-menu a { transition: all .35s ease; }
+
+/* ---------- Agenda: médico, calendário e filtros dentro do menu (2.6.4) ---------- */
+html.menu-moderno #side-menu > li.mm-agenda > .nav-second-level {
+    margin: 8px 0 10px !important; padding: 10px 8px 8px !important; border-left: 0;
+    border-radius: 16px; background: rgba(255, 255, 255, .05) !important; border: 1px solid var(--mm-borda);
+}
+html.menu-moderno #side-menu > li.mm-agenda > .nav-second-level > li { padding: 0; margin: 0; }
+html.menu-moderno #side-menu > li.mm-agenda > .nav-second-level > li + li { margin-top: 8px; }
+/* médico */
+html.menu-moderno .mm-agenda .selectize-control { margin: 0; }
+html.menu-moderno .mm-agenda .selectize-input,
+html.menu-moderno .mm-agenda select.form-control {
+    min-height: 34px; padding: 8px 12px; border-radius: 10px; border: 1px solid var(--mm-borda) !important;
+    background: rgba(255, 255, 255, .08) !important; color: #fff !important; box-shadow: none !important; font-size: 13px;
+}
+html.menu-moderno .mm-agenda .selectize-input > input { color: #fff !important; }
+html.menu-moderno .mm-agenda .selectize-input .item { color: #fff; }
+html.menu-moderno .mm-agenda .selectize-input::after { border-top-color: #c6d2e3 !important; }
+html.menu-moderno .mm-agenda .selectize-dropdown { border-radius: 10px; overflow: hidden; color: #1f2d3d; }
+/* calendário */
+html.menu-moderno .mm-agenda .datepicker,
+html.menu-moderno .mm-agenda .datepicker-inline { width: 100% !important; padding: 0; background: none; }
+html.menu-moderno .mm-agenda .datepicker table { width: 100%; border-collapse: separate; border-spacing: 2px; }
+html.menu-moderno .mm-agenda .datepicker th,
+html.menu-moderno .mm-agenda .datepicker td {
+    width: auto; height: 26px; padding: 0; border-radius: 8px; font-size: 12px; color: #dbe5f2; background: none; text-shadow: none;
+}
+html.menu-moderno .mm-agenda .datepicker th.dow { color: rgba(198, 210, 227, .55); font-size: 10.5px; font-weight: 700; text-transform: uppercase; height: 22px; }
+html.menu-moderno .mm-agenda .datepicker th.datepicker-switch { color: #fff; font-weight: 700; font-size: 13px; letter-spacing: .3px; }
+html.menu-moderno .mm-agenda .datepicker th.prev,
+html.menu-moderno .mm-agenda .datepicker th.next { color: var(--mm-acento-1); font-size: 15px; }
+html.menu-moderno .mm-agenda .datepicker thead tr:first-child th:hover,
+html.menu-moderno .mm-agenda .datepicker td.day:hover,
+html.menu-moderno .mm-agenda .datepicker td span:hover { background: rgba(255, 255, 255, .12) !important; color: #fff; cursor: pointer; }
+html.menu-moderno .mm-agenda .datepicker td.old,
+html.menu-moderno .mm-agenda .datepicker td.new { color: rgba(198, 210, 227, .32); }
+html.menu-moderno .mm-agenda .datepicker td.today { box-shadow: inset 0 0 0 1.5px rgba(34, 211, 182, .8); background: none; color: #fff; }
+/* dias com agenda (mesmo significado das cores de sempre, em tons para o fundo escuro) */
+html.menu-moderno .mm-agenda .datepicker td.HLA { background: rgba(96, 165, 250, .38) !important; color: #fff; }
+html.menu-moderno .mm-agenda .datepicker td.HLB { background: rgba(45, 212, 191, .38) !important; color: #fff; }
+html.menu-moderno .mm-agenda .datepicker td.HLC { background: rgba(250, 204, 21, .32) !important; color: #fff; }
+html.menu-moderno .mm-agenda .datepicker td.HLR { background: rgba(244, 114, 182, .42) !important; color: #fff; }
+html.menu-moderno .mm-agenda .datepicker td.HLA.old, html.menu-moderno .mm-agenda .datepicker td.HLA.new,
+html.menu-moderno .mm-agenda .datepicker td.HLR.old, html.menu-moderno .mm-agenda .datepicker td.HLR.new { opacity: .55; }
+html.menu-moderno .mm-agenda .datepicker td.active,
+html.menu-moderno .mm-agenda .datepicker td.active:hover {
+    background: linear-gradient(135deg, var(--mm-acento-1), var(--mm-acento-2)) !important; color: #fff !important;
+    box-shadow: 0 4px 12px rgba(34, 211, 182, .45); font-weight: 700;
+}
+html.menu-moderno .mm-agenda .datepicker td span { border-radius: 8px; color: #dbe5f2; height: 40px; line-height: 40px; }
+html.menu-moderno .mm-agenda .datepicker td span.active { background: linear-gradient(135deg, var(--mm-acento-1), var(--mm-acento-2)) !important; color: #fff; }
+html.menu-moderno .mm-agenda .datepicker tfoot th.today {
+    display: table-cell !important; height: 28px; margin-top: 4px; color: var(--mm-acento-1); font-weight: 700; font-size: 12px;
+    background: rgba(34, 211, 182, .10); border-radius: 9px;
+}
+/* filtros A / B / C e os dois de baixo */
+html.menu-moderno #side-menu > li.mm-agenda > .nav-second-level > li.text-center {
+    display: flex; align-items: center; justify-content: center; gap: 6px; flex-wrap: wrap;
+    color: #c6d2e3; font-weight: 700; font-size: 12px;
+}
+html.menu-moderno #side-menu > li.mm-agenda > .nav-second-level > li.text-center { flex-wrap: nowrap; gap: 0; }
+html.menu-moderno .mm-agenda .switchery { margin: 0 2px 0 3px; transform: scale(.82); transform-origin: center; }
