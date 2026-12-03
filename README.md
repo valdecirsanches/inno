@@ -489,10 +489,12 @@ selecionada e da área da prescrição ficam as originais, na Agenda, na lista d
 no prontuário. O moderno muda só tamanho, espaço e cantos (e o menu e o cabeçalho da página).
 Ao mexer no visual moderno, confira as cores das duas versões com `getComputedStyle`.
 
-## Pesquisa de paciente por voz (2.7.11)
+## Pesquisa de paciente por voz (2.7.11; Histórico e nova fala na 2.7.12)
 
-Na tela Iniciar, no visual moderno, um microfone dentro da caixa de pesquisa
-(`paciente-moderno.js` / `.css`): o reconhecimento de voz do navegador (pt-BR, uma frase) põe o
+Na tela Iniciar e no Histórico, no visual moderno, um microfone dentro da caixa de pesquisa
+`#pesquisa_str_iniciar` (`InnoPesquisaVoz` em `Base/menu-moderno.js`, que se liga sozinho depois
+que a página abre; estilo `.mv-*` em `Base/menu-moderno.css`). Cada fala começa uma pesquisa nova:
+apaga o texto e a lista anteriores (`clear(true)` silencioso, sem trocar o paciente aberto). o reconhecimento de voz do navegador (pt-BR, uma frase) põe o
 que foi falado na pesquisa do selectize (`setTextboxValue` + `onSearchChange` + `open`) e a lista
 de pacientes abre; o resto é a pesquisa de sempre. Pontuação do fim é tirada e um número falado
 em partes ("10 01") vira "1001". Brave e navegadores sem o serviço recebem o aviso com o Chrome,

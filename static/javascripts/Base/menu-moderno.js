@@ -138,3 +138,113 @@ var InnoMenu = (function () {
 
     return { aplica: aplica, alterna: alterna, estilo: le };
 })();
+
+/* Pesquisa de paciente por voz (visual moderno), na tela Iniciar e no Histórico: o microfone fica
+   dentro da caixa de pesquisa (#pesquisa_str_iniciar). Cada fala começa uma pesquisa nova; o que
+   foi falado vira o texto pesquisado e a lista de pacientes abre; um clique no paciente faz o de
+   sempre. Usa o reconhecimento de voz do navegador (Chrome e Edge; o Brave não tem). */
+function InnoPesquisaVoz(el) {
+    'use strict';
+    if (!el || !el.selectize || el.__innoVoz) { return; }
+    el.__innoVoz = true;
+    var sz = el.selectize;
+    var Reconhecimento = window.SpeechRecognition || window.webkitSpeechRecognition;
+    var ehBrave = false;
+    try { if (navigator.brave && navigator.brave.isBrave) { navigator.brave.isBrave().then(function (b) { ehBrave = !!b; }); } } catch (e) { }
+    var OUTRO = 'Para pesquisar por voz, abra o sistema no <b>Google Chrome</b> ou no <b>Microsoft Edge</b>.<br><br>' +
+        'Outra opção, em qualquer navegador: no Windows, clique na pesquisa e aperte <b>Windows + H</b>.';
+
+    var $mic = $('<button type="button" class="mv-mic" title="Pesquisar falando o nome, o código ou o CPF">' +
+        '<i class="fa fa-microphone"></i></button>');
+    var $dica = $('<div class="mv-dica" aria-live="polite"></div>');
+    sz.$wrapper.addClass('mv-com-mic').append($mic).append($dica);
+
+    var rec = null, ouvindo = false, ouviu = false;
+
+    function limpa(t) {
+        // "Maria da Silva." -> "Maria da Silva"; "123 456" (código falado em partes) -> "123456"
+        t = String(t || '').replace(/[.!?,;:]+$/g, '').trim();
+        if (/^[\d\s.\-]+$/.test(t)) { t = t.replace(/[\s.\-]/g, ''); }
+        return t;
+    }
+    function pesquisa(t) {
+        sz.focus();
+        sz.setTextboxValue(t);
+        sz.onSearchChange(t);
+        sz.refreshOptions(true);
+        sz.open();
+    }
+    // cada fala começa uma pesquisa nova: apaga o texto e a lista anteriores (o paciente aberto
+    // na ficha continua; "silencioso" para não disparar a troca de paciente)
+    function zera() {
+        try {
+            sz.close();
+            sz.clear(true);
+            sz.clearOptions();
+            sz.setTextboxValue('');
+            sz.lastQuery = null;
+        } catch (e) { }
+    }
+    function mostra(t) { $dica.text(t || '').toggleClass('mv-dica-on', !!t); }
+    function para() {
+        ouvindo = false;
+        $mic.removeClass('mv-mic-on');
+        if (rec) { try { rec.abort(); } catch (e) { } rec = null; }
+        setTimeout(function () { if (!ouvindo) { mostra(''); } }, 1200);
+    }
+
+    $mic.on('mousedown', function (e) { e.preventDefault(); e.stopPropagation(); });   // não fecha a lista nem tira o foco
+    $mic.on('click', function (e) {
+        e.preventDefault(); e.stopPropagation();
+        if (ouvindo) { para(); return; }
+        if (!Reconhecimento || ehBrave) {
+            swal({ title: ehBrave ? 'O Brave não faz reconhecimento de voz' : 'Pesquisa por voz',
+                html: (ehBrave ? 'O microfone funciona, mas o Brave não tem o serviço que transforma a fala em texto.<br><br>' : 'Este navegador não tem reconhecimento de voz.<br><br>') + OUTRO,
+                type: 'info' });
+            return;
+        }
+        zera();
+        rec = new Reconhecimento();
+        rec.lang = 'pt-BR'; rec.continuous = false; rec.interimResults = true; rec.maxAlternatives = 1;
+        ouviu = false;
+        rec.onresult = function (ev) {
+            var txt = '', final = false;
+            for (var i = ev.resultIndex; i < ev.results.length; i++) {
+                txt += ev.results[i][0].transcript;
+                if (ev.results[i].isFinal) { final = true; }
+            }
+            txt = limpa(txt);
+            if (!txt) { return; }
+            ouviu = true;
+            mostra('🎙 ' + txt);
+            if (final) { pesquisa(txt); }
+        };
+        rec.onerror = function (ev) {
+            var erro = ev && ev.error;
+            if (erro === 'no-speech' || erro === 'aborted') { return; }
+            para();
+            if (erro === 'not-allowed' || erro === 'service-not-allowed') {
+                swal('Microfone bloqueado', 'Libere o microfone para este site: clique no cadeado ao lado do endereço, em "Microfone", e escolha "Permitir".', 'warning');
+            } else if (erro === 'network') {
+                swal({ title: 'O texto falado não está chegando', html: 'O navegador não conseguiu falar com o serviço de reconhecimento de voz.<br><br>' + OUTRO, type: 'warning' });
+            } else if (erro === 'audio-capture') {
+                swal('Microfone não encontrado', 'Confira se o microfone está ligado e escolhido no computador.', 'warning');
+            }
+        };
+        rec.onend = function () {
+            if (!ouviu && ouvindo) { mostra('Não ouvi nada. Clique no microfone e fale o nome do paciente.'); }
+            ouvindo = false; $mic.removeClass('mv-mic-on'); rec = null;
+            setTimeout(function () { if (!ouvindo) { mostra(''); } }, 2500);
+        };
+        try {
+            rec.start();
+            ouvindo = true;
+            $mic.addClass('mv-mic-on');
+            mostra('🎙 Fale o nome, o código ou o CPF do paciente…');
+        } catch (err) { para(); }
+    });
+}
+$(window).on('load', function () {
+    var liga = function () { InnoPesquisaVoz(document.getElementById('pesquisa_str_iniciar')); };
+    liga(); setTimeout(liga, 800);
+});

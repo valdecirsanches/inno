@@ -2,6 +2,21 @@
   "LEIA": "Histórico de versões do AppClinic e do Inno (o mesmo arquivo nos dois). A primeira é a atual. Para uma versão nova use: node tools/versao/nova.js",
   "versoes": [
     {
+      "versao": "2.7.12",
+      "data": "03/12/2026",
+      "titulo": "Pesquisa por voz também no Histórico",
+      "itens": [
+        {
+          "tipo": "novo",
+          "texto": "Histórico (visual moderno): o mesmo microfone da tela Iniciar para pesquisar o paciente falando."
+        },
+        {
+          "tipo": "melhoria",
+          "texto": "Pesquisa por voz: cada nova fala apaga a pesquisa anterior e começa outra, sem precisar limpar a caixa."
+        }
+      ]
+    },
+    {
       "versao": "2.7.11",
       "data": "03/12/2026",
       "titulo": "Pesquisa de paciente por voz",
