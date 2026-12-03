@@ -397,3 +397,7 @@
 @media (prefers-reduced-motion: reduce) {
     .clinica-page .classClinica .form-control { transition: none; }
 }
+
+/* chegou pelo ícone do WhatsApp do topo: a seção pisca de leve */
+.clinica-page .clinica-secao.clinica-secao-destaque { animation: clinicaDestaque 1.2s ease 2; }
+@keyframes clinicaDestaque { 0%, 100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); } 50% { box-shadow: 0 0 0 6px rgba(37, 211, 102, .35); } }

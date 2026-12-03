@@ -471,6 +471,18 @@ números do dia em cartões (`.agm-kpis`, preenchidos junto com os de sempre em 
 convênio e procedimento numa linha só; ícone de necessidade especial menor e sem o texto miúdo;
 WhatsApp sem a vírgula e a quebra. Colunas, botões e ordem são os mesmos; o clássico fica igual.
 
+**Botões e etiquetas (2.7.9):** hora, chegada, lixeira, código e nome viram botões claros sobre o
+fundo da linha (texto na cor de link de sempre); a célula do status fica com a cor do período e a
+cor do status (#FFFF5A livre, #fcf8e3 aguardando, #f2dede faltou, #dff0d8 em atendimento, #d9edf7
+atendido) vai só para a etiqueta, e o botão do relógio (troca de status) fica redondo com a
+mesma cor. Linha de cerca de 30 px.
+
+**WhatsApp no topo (2.7.9, só do Inno):** no visual moderno, um botão ao lado do "Log out" mostra
+o WhatsApp da clínica verde (conectado) ou vermelho (desconectado), consultando
+`GET /inno/whatsapp/situacao/` (resposta guardada 30 s por clínica; a tela confere a cada minuto,
+só com a aba visível). O clique abre `/cadastros/clinica/?whatsapp=<id>`, que carrega a clínica e
+rola até a configuração do WhatsApp. No AppClinic o endereço não existe (404) e o botão some.
+
 **Cores (decisão do dono, 2.7.8):** o visual moderno não troca as cores do clássico na área de
 trabalho: fundo das linhas por período e por status, cor dos links, dos botões, da linha
 selecionada e da área da prescrição ficam as originais, na Agenda, na lista de Atendimentos e

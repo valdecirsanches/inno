@@ -2,6 +2,21 @@
   "LEIA": "Histórico de versões do AppClinic e do Inno (o mesmo arquivo nos dois). A primeira é a atual. Para uma versão nova use: node tools/versao/nova.js",
   "versoes": [
     {
+      "versao": "2.7.9",
+      "data": "03/12/2026",
+      "titulo": "WhatsApp no topo e Agenda com botões",
+      "itens": [
+        {
+          "tipo": "novo",
+          "texto": "Visual moderno: o WhatsApp aparece no topo da tela, verde quando está conectado e vermelho quando cai; um clique leva direto à configuração do WhatsApp da clínica."
+        },
+        {
+          "tipo": "melhoria",
+          "texto": "Agenda moderna: hora, chegada, excluir, código e nome do paciente viraram botões, e a cor do status (amarelo do livre, creme do aguardando...) fica só na etiqueta, com as cores de sempre. As linhas ficaram ainda mais baixas: cabem mais horários na tela."
+        }
+      ]
+    },
+    {
       "versao": "2.7.8",
       "data": "03/12/2026",
       "titulo": "Visual moderno com as cores de sempre",

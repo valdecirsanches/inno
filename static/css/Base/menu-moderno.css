@@ -293,3 +293,19 @@ html.menu-moderno .nav-third-level {
 html.menu-moderno .nav-third-level li a { padding: 5px 10px 5px 18px !important; font-size: 12.5px; font-weight: 500; }
 html.menu-moderno .nav-third-level li a::before { width: 6px; height: 6px; margin-top: -3px; left: -9px; }
 html.menu-moderno .nav-second-level li.active > a .fa.arrow { color: inherit; }
+
+/* ---------- WhatsApp no topo: verde conectado, vermelho desconectado ---------- */
+html:not(.menu-moderno) .mm-wa-li { display: none !important; }
+html.menu-moderno .navbar-top-links .mm-wa {
+    display: inline-flex; align-items: center; gap: 7px; margin: 12px 10px 0 0; padding: 6px 14px !important;
+    min-height: 0; border-radius: 999px; font-size: 13px; font-weight: 700; line-height: 1.2;
+    color: #64748b; background: #f1f5f9; border: 1px solid #e2e8f0; transition: transform .15s ease, box-shadow .15s ease;
+}
+html.menu-moderno .navbar-top-links .mm-wa .fa { font-size: 18px; }
+html.menu-moderno .navbar-top-links .mm-wa:hover { transform: translateY(-1px); box-shadow: 0 6px 16px rgba(15, 27, 51, .12); text-decoration: none; }
+html.menu-moderno .navbar-top-links .mm-wa .mm-wa-ponto { width: 9px; height: 9px; border-radius: 50%; background: #94a3b8; }
+html.menu-moderno .navbar-top-links .mm-wa.mm-wa-ok { color: #fff; background: #25d366; border-color: #1fb457; }
+html.menu-moderno .navbar-top-links .mm-wa.mm-wa-ok .mm-wa-ponto { background: #fff; box-shadow: 0 0 0 3px rgba(255, 255, 255, .35); }
+html.menu-moderno .navbar-top-links .mm-wa.mm-wa-off { color: #fff; background: #ed5565; border-color: #d9434f; }
+html.menu-moderno .navbar-top-links .mm-wa.mm-wa-off .mm-wa-ponto { background: #fff; animation: mmWaPisca 1s ease-in-out infinite; }
+@keyframes mmWaPisca { 50% { opacity: .2; } }

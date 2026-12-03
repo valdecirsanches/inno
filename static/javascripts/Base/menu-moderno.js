@@ -71,6 +71,34 @@ var InnoMenu = (function () {
         $rodape.find('a').on('click', function () { aplica('classico'); });
         relogio();
         setInterval(relogio, 15000);
+        whatsapp();
+    }
+
+    /* WhatsApp no topo (só no moderno): verde conectado, vermelho desconectado; o clique leva
+     * direto à configuração do WhatsApp no cadastro da clínica. Endereço só do Inno: no AppClinic
+     * (404) o ícone some. */
+    var waTimer = null;
+    function whatsapp() {
+        if ($('.mm-wa').length) { return; }
+        var $li = $('<li class="mm-extra mm-wa-li"><a class="mm-wa mm-wa-carregando" href="/cadastros/clinica/?whatsapp=1">' +
+            '<i class="fa fa-whatsapp"></i><span class="mm-wa-txt">WhatsApp</span><span class="mm-wa-ponto"></span></a></li>');
+        $('.navbar-top-links.navbar-right').prepend($li);
+        var confere = function () {
+            if (!moderno() || document.hidden) { return; }
+            $.ajax({ url: '/inno/whatsapp/situacao/', dataType: 'json', global: false }).done(function (r) {
+                var $a = $li.find('.mm-wa').removeClass('mm-wa-carregando mm-wa-ok mm-wa-off');
+                $a.addClass(r.conectado ? 'mm-wa-ok' : 'mm-wa-off');
+                $a.attr('href', '/cadastros/clinica/?whatsapp=' + (r.id_clinica || 1));
+                $a.attr('title', r.conectado ? 'WhatsApp conectado (' + (r.provedor || '') + '). Clique para ver a configuração.'
+                    : 'WhatsApp NÃO conectado' + (r.mensagem ? ' (' + r.mensagem + ')' : '') + '. Clique para configurar.');
+                $a.find('.mm-wa-txt').text(r.conectado ? 'WhatsApp' : 'WhatsApp desconectado');
+            }).fail(function (x) {
+                if (x.status === 404) { $li.remove(); clearInterval(waTimer); }
+            });
+        };
+        confere();
+        waTimer = setInterval(confere, 60000);
+        document.addEventListener('visibilitychange', function () { if (!document.hidden) { confere(); } });
     }
 
     function relogio() {

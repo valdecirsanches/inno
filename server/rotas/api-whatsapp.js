@@ -502,7 +502,33 @@ async function enviaWhatsApp(req) {
   }
 }
 
+/*
+ * Situação do WhatsApp para o ícone do topo (só do Inno, visual moderno): verde conectado,
+ * vermelho desconectado. A resposta de cada clínica fica 30 s guardada, para que várias telas
+ * abertas não consultem o servidor do WhatsApp toda hora.
+ */
+const situacoes = new Map();   // id da clínica -> { quando, dados }
+async function situacaoWhatsApp(req, res) {
+  if (!(req.user && req.user.is_authenticated)) return res.status(401).json({ erro: 'login' });
+  const idClinica = req.user.fk_clinica_id || null;
+  const guardada = situacoes.get(idClinica);
+  if (guardada && Date.now() - guardada.quando < 30000) return res.json(guardada.dados);
+  let dados;
+  try {
+    const ws = new WhatsAppService(await usuarioComClinica(req.user.id));
+    const st = await ws.check_status();
+    const conectado = st.status === 'WORKING' || st.status === 'CONNECTED';
+    dados = { conectado, status: pyStrValor(st.status), mensagem: conectado ? '' : pyStrValor(st.message || st.status || ''),
+      provedor: ws.evo ? 'Evolution API' : 'WAHA', id_clinica: idClinica };
+  } catch (e) {
+    dados = { conectado: false, status: 'ERRO', mensagem: e.message, id_clinica: idClinica };
+  }
+  situacoes.set(idClinica, { quando: Date.now(), dados });
+  res.json(dados);
+}
+
 module.exports = function (app) {
+  app.get('/inno/whatsapp/situacao/', (req, res) => { situacaoWhatsApp(req, res).catch((e) => res.status(500).json({ erro: e.message })); });
   viewset.registra(app, '/api/whatsapp', {
     modelo: W,
     serializer: {},

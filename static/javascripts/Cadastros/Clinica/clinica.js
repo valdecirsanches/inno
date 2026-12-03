@@ -302,3 +302,31 @@ function TestaWebhookWhatsapp() {
         $('#webhook_teste_resultado').html('<span style="color:#a93226;">Falhou.</span>');
     });
 }
+
+
+// Atalho do ícone do WhatsApp no topo (visual moderno): /cadastros/clinica/?whatsapp=<id da clínica>
+// abre a clínica e rola até a configuração do WhatsApp.
+(function () {
+    var m = /[?&]whatsapp=(\d+)/.exec(window.location.search);
+    if (!m || typeof $tableClinica === 'undefined') { return; }
+    var feito = false;
+    var abre = function () {
+        if (feito) { return; }
+        var linhas = $tableClinica.bootstrapTable('getData') || [];
+        if (!linhas.length) { return; }
+        feito = true;
+        var row = linhas.filter(function (r) { return String(r.id) === m[1]; })[0] || (linhas.length === 1 ? linhas[0] : null);
+        if (!row) { return; }
+        ReadClinica(row);
+        setTimeout(function () {
+            var $s = $('.clinica-secao-whatsapp');
+            if (!$s.length) { return; }
+            $('html, body').animate({ scrollTop: Math.max(0, $s.offset().top - 90) }, 300);
+            $s.addClass('clinica-secao-destaque');
+            setTimeout(function () { $s.removeClass('clinica-secao-destaque'); }, 2500);
+        }, 150);
+    };
+    // depois que a página termina de abrir (antes disso o formulário ainda é limpo)
+    var tenta = function (n) { abre(); if (!feito && n > 0) { setTimeout(function () { tenta(n - 1); }, 300); } };
+    $(window).on('load', function () { setTimeout(function () { tenta(20); }, 300); });
+})();
