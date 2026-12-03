@@ -20,6 +20,9 @@ app.set('trust proxy', true);
 // arquivos estáticos (CSS, JS, imagens): os mesmos do AppClinic
 app.use('/static', express.static(path.join(config.raiz, 'static'), { maxAge: '1h' }));
 
+// pedidos lentos vão para o log ([lento] ...) e para /inno/lentidao/
+app.use(require('./util/lentidao').middleware);
+
 // corpo da requisição como no Django: request.GET / request.POST (QueryDict)
 // e request.data (JSON das chamadas axios / API)
 // o robô do WhatsApp (/webhook/) lê o corpo cru (json.loads(request.body))

@@ -2,6 +2,29 @@
   "LEIA": "Histórico de versões do AppClinic e do Inno (o mesmo arquivo nos dois). A primeira é a atual. Para uma versão nova use: node tools/versao/nova.js",
   "versoes": [
     {
+      "versao": "2.7.6",
+      "data": "03/12/2026",
+      "titulo": "Mais rapidez nos Padrões, atalhos da Memed e Atendimentos moderno",
+      "itens": [
+        {
+          "tipo": "melhoria",
+          "texto": "Os botões Padrões (exames, prescrições e relatórios) ficaram mais rápidos, e o prontuário abre mais leve: as listas de modelos só são buscadas quando você clica."
+        },
+        {
+          "tipo": "novo",
+          "texto": "Memed: cada dado que falta no cadastro do paciente (CPF, celular, nome da mãe...) virou um botão que abre uma janela para corrigir ali mesmo; ao salvar, a receita abre sozinha."
+        },
+        {
+          "tipo": "novo",
+          "texto": "Lista de Atendimentos no visual moderno: números do dia em cartões coloridos, filtros com nome no menu e status em etiquetas."
+        },
+        {
+          "tipo": "melhoria",
+          "texto": "O sistema passa a anotar as telas que demoram, para acharmos o que deixar mais rápido."
+        }
+      ]
+    },
+    {
       "versao": "2.7.5",
       "data": "03/12/2026",
       "titulo": "Ditado por voz: Brave e falhas passageiras",

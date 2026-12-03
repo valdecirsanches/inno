@@ -198,7 +198,8 @@ function AdicionaRelatorioPadrao(){
 }
 
 function SelecionaRelatorio() {
-    $tableConfRelatorios.bootstrapTable('refresh');
+    // a lista vem só agora (o endereço fica em data-lista-url, para não ser buscada ao abrir o prontuário)
+    $tableConfRelatorios.bootstrapTable('refresh', { url: $tableConfRelatorios.data('lista-url') });
     $('#modalConfRelatorios').modal('show');
 }
 

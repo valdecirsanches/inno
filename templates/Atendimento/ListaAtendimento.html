@@ -35,11 +35,11 @@
         <ul class="nav nav-second-level">
             <li class="text-center">
                 <form id="id_stt">
-                    <input type="checkbox" id="id_Age" name="stt" value="AGENDADO"/>
-                    <input type="checkbox" id="id_Agu" name="stt" value="AGUARDANDO" checked/>
-                    <input type="checkbox" id="id_Att" name="stt" value="ATENDIMENTO" checked/>
-                    <input type="checkbox" id="id_Atd" name="stt" value="ATENDIDO"/>
-                    <input type="checkbox" id="id_Flt" name="stt" value="FALTOU"/>
+                    <input type="checkbox" id="id_Age" name="stt" value="AGENDADO"/><span class="prm-extra-moderno prm-filtro f-Age" data-para="id_Age">Agendados</span>
+                    <input type="checkbox" id="id_Agu" name="stt" value="AGUARDANDO" checked/><span class="prm-extra-moderno prm-filtro f-Agu" data-para="id_Agu">Aguardando</span>
+                    <input type="checkbox" id="id_Att" name="stt" value="ATENDIMENTO" checked/><span class="prm-extra-moderno prm-filtro f-Att" data-para="id_Att">Atendendo</span>
+                    <input type="checkbox" id="id_Atd" name="stt" value="ATENDIDO"/><span class="prm-extra-moderno prm-filtro f-Atd" data-para="id_Atd">Atendidos</span>
+                    <input type="checkbox" id="id_Flt" name="stt" value="FALTOU"/><span class="prm-extra-moderno prm-filtro f-Flt" data-para="id_Flt">Faltas</span>
                 </form>
             </li>
         </ul>
@@ -66,7 +66,16 @@
         </div>
         <div class="col-md-9">
             <div class="pull-right m-t-sm">
-                <span style="color: #0a6aa1">
+                {# visual moderno: os mesmos números em cartões (listaAtendimento.js preenche os dois) #}
+                <div class="prm-extra-moderno prm-kpis">
+                    <div class="prm-kpi k-age"><i class="fa fa-calendar"></i><b id="kpi_agendados">&ndash;</b><span>Agendados</span></div>
+                    <div class="prm-kpi k-enc"><i class="fa fa-plus-square"></i><b id="kpi_encaixes">&ndash;</b><span>Encaixes</span></div>
+                    <div class="prm-kpi k-bal"><i class="fa fa-user-plus"></i><b id="kpi_balcao">&ndash;</b><span>Balcão</span></div>
+                    <div class="prm-kpi k-agu"><i class="fa fa-clock-o"></i><b id="kpi_aguardando">&ndash;</b><span>Aguardando</span></div>
+                    <div class="prm-kpi k-atd"><i class="fa fa-check-circle"></i><b id="kpi_atendidos">&ndash;</b><span>Atendidos</span></div>
+                    <div class="prm-kpi k-flt"><i class="fa fa-user-times"></i><b id="kpi_faltas">&ndash;</b><span>Faltou</span></div>
+                </div>
+                <span class="prm-extra-classico" style="color: #0a6aa1">
                     Agendados: <span id="id_agendados" style="color: red"> </span> &nbsp;&nbsp;&nbsp;
                     Encaixes: <span id="id_encaixes" style="color: red"></span> &nbsp;&nbsp;&nbsp;
                     Balcão: <span id="id_balcao" style="color: red"></span> &nbsp;&nbsp;&nbsp;
@@ -83,7 +92,7 @@
     <input type="hidden" id="data" value="{{ data }}">
     <div class="row">
         <div class="col-lg-12" id="col_agenda">
-            <div class="ibox float-e-margins" id="panel_atendimento">
+            <div class="ibox float-e-margins prm-lista-atd" id="panel_atendimento">
                 <div class="ibox-content">
                     {% include 'Atendimento/Table/ConsultasDia.html' %}
                 </div>
@@ -97,7 +106,7 @@
                 <div class="ibox-content">
                     <div>
                         <h3 class="font-bold no-margins">
-                            Situação da agenda no mês
+                            <i class="fa fa-line-chart prm-extra-moderno prm-ico-titulo"></i>Situação da agenda no mês
                         </h3>
                         <small><span id="total_agendamentos"></span> consultas atendidas neste mês</small>
                     </div>
@@ -112,7 +121,7 @@
                 <div class="ibox-content">
                     <div>
                         <h3 class="font-bold no-margins">
-                            Tipos de consultas hoje
+                            <i class="fa fa-bar-chart prm-extra-moderno prm-ico-titulo"></i>Tipos de consultas hoje
                         </h3>
                     </div>
                     <div>

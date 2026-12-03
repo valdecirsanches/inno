@@ -158,3 +158,123 @@ html.prontuario-moderno .form-control.prm-ditando { border-color: #f43f5e !impor
     font-size: 12.5px; color: #fff; background: rgba(15, 27, 51, .92); box-shadow: 0 8px 20px rgba(15, 27, 51, .3);
     white-space: nowrap; overflow: hidden; text-overflow: ellipsis; pointer-events: none;
 }
+
+/* =====================================================================
+ * Lista de Atendimentos (visual moderno): indicadores em cartões, filtros
+ * com nome no menu, status em etiquetas e linhas marcadas pela cor do status.
+ * Os componentes continuam nos mesmos lugares.
+ * ===================================================================== */
+.prm-kpis { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
+.prm-kpi {
+    --k: 148, 163, 184;
+    display: flex; align-items: center; gap: 8px; min-width: 104px; padding: 6px 12px 6px 8px;
+    border-radius: 12px; background: rgba(255, 255, 255, .07); border: 1px solid rgba(255, 255, 255, .12);
+    backdrop-filter: blur(6px); color: #c6d2e3; line-height: 1.1;
+    transition: transform .15s ease, background .15s ease;
+}
+.prm-kpi:hover { transform: translateY(-2px); background: rgba(255, 255, 255, .12); }
+.prm-kpi .fa {
+    width: 28px; height: 28px; border-radius: 9px; display: inline-flex; align-items: center; justify-content: center;
+    font-size: 13px; color: #fff; background: rgb(var(--k)); box-shadow: 0 4px 14px rgba(var(--k), .45);
+}
+.prm-kpi b { font-size: 19px; font-weight: 800; color: #fff; min-width: 14px; }
+.prm-kpi span { font-size: 10.5px; font-weight: 700; letter-spacing: .5px; text-transform: uppercase; }
+.prm-kpi.k-age { --k: 96, 165, 250; }
+.prm-kpi.k-enc { --k: 167, 139, 250; }
+.prm-kpi.k-bal { --k: 45, 212, 191; }
+.prm-kpi.k-agu { --k: 245, 158, 11; }
+.prm-kpi.k-atd { --k: 16, 185, 129; }
+.prm-kpi.k-flt { --k: 244, 63, 94; }
+html.prontuario-moderno .page-heading .prm-kpis { margin-top: -4px; }
+
+/* filtros do menu: chave + nome, um por linha */
+html.prontuario-moderno #id_stt {
+    display: grid; grid-template-columns: 34px 1fr; align-items: center; gap: 6px 6px;
+    padding: 6px 4px 4px 6px; text-align: left;
+}
+html.prontuario-moderno #id_stt .switchery { margin: 0; transform: scale(.8); transform-origin: left center; }
+html.prontuario-moderno #id_stt .prm-filtro::before { flex: 0 0 auto; }
+html.prontuario-moderno #id_stt .prm-filtro {
+    font-size: 12px; font-weight: 600; color: #c6d2e3; cursor: pointer; user-select: none; white-space: nowrap;
+    display: inline-flex; align-items: center; gap: 6px;
+}
+html.prontuario-moderno #id_stt .prm-filtro::before {
+    content: ''; width: 8px; height: 8px; border-radius: 50%; background: currentColor; opacity: .9;
+}
+html.prontuario-moderno #id_stt .prm-filtro:hover { color: #fff; }
+html.prontuario-moderno #id_stt .f-Age::before { background: #94a3b8; }
+html.prontuario-moderno #id_stt .f-Agu::before { background: #f59e0b; }
+html.prontuario-moderno #id_stt .f-Att::before { background: #10b981; }
+html.prontuario-moderno #id_stt .f-Atd::before { background: #38bdf8; }
+html.prontuario-moderno #id_stt .f-Flt::before { background: #f43f5e; }
+
+/* tabela */
+html.prontuario-moderno .prm-lista-atd .ibox-content { border-radius: 16px; padding: 18px 20px; }
+html.prontuario-moderno .prm-lista-atd .fixed-table-container { border: 0; }
+html.prontuario-moderno #tabelaConsultas > thead > tr > th {
+    background: transparent; border-bottom: 2px solid #e6edf5 !important;
+    color: #64748b; font-size: 11px; font-weight: 800; letter-spacing: .6px; text-transform: uppercase;
+}
+html.prontuario-moderno #tabelaConsultas > tbody > tr > td {
+    background: #fff; border-top: 1px solid #f1f5f9; padding-top: 10px; padding-bottom: 10px; vertical-align: middle; color: #1f2d3d;
+}
+html.prontuario-moderno #tabelaConsultas > tbody > tr > td:first-child { box-shadow: inset 4px 0 0 #cbd5e1; }
+html.prontuario-moderno #tabelaConsultas > tbody > tr.AGUARDANDO > td { background: #fffbeb; }
+html.prontuario-moderno #tabelaConsultas > tbody > tr.AGUARDANDO > td:first-child { box-shadow: inset 4px 0 0 #f59e0b; }
+html.prontuario-moderno #tabelaConsultas > tbody > tr.ATENDIMENTO > td { background: #ecfdf5; }
+html.prontuario-moderno #tabelaConsultas > tbody > tr.ATENDIMENTO > td:first-child { box-shadow: inset 4px 0 0 #10b981; }
+html.prontuario-moderno #tabelaConsultas > tbody > tr.ATENDIDO > td { background: #f0f9ff; }
+html.prontuario-moderno #tabelaConsultas > tbody > tr.ATENDIDO > td:first-child { box-shadow: inset 4px 0 0 #38bdf8; }
+html.prontuario-moderno #tabelaConsultas > tbody > tr.FALTOU > td { background: #fff1f2; }
+html.prontuario-moderno #tabelaConsultas > tbody > tr.FALTOU > td:first-child { box-shadow: inset 4px 0 0 #f43f5e; }
+html.prontuario-moderno #tabelaConsultas > tbody > tr:hover > td { filter: brightness(.98); }
+html.prontuario-moderno #tabelaConsultas a.pac { color: #12305a; font-weight: 700; }
+html.prontuario-moderno #tabelaConsultas a.pac .fa {
+    width: 24px; height: 24px; line-height: 24px; text-align: center; border-radius: 50%;
+    background: linear-gradient(135deg, #22d3b6, #6366f1); color: #fff; font-size: 11px; margin-right: 4px;
+}
+html.prontuario-moderno #tabelaConsultas a.pac:hover { color: #0f766e; text-decoration: none; }
+html.prontuario-moderno #tabelaConsultas .no-records-found td {
+    padding: 30px 0 !important; color: #94a3b8; font-weight: 600; box-shadow: none !important;
+}
+html.prontuario-moderno #tabelaConsultas .no-records-found td::before {
+    content: '\f0f1'; font-family: FontAwesome; display: block; font-size: 26px; color: #cbd5e1; margin-bottom: 6px;
+}
+
+/* status em etiqueta */
+html.prontuario-moderno .prm-stt {
+    --s: 100, 116, 139;
+    display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 10.5px; font-weight: 800; letter-spacing: .4px;
+    color: rgb(var(--s)); background: rgba(var(--s), .12); border: 1px solid rgba(var(--s), .25);
+}
+html.prontuario-moderno .prm-stt.s-AGUARDANDO { --s: 217, 119, 6; }
+html.prontuario-moderno .prm-stt.s-ATENDIMENTO { --s: 5, 150, 105; }
+html.prontuario-moderno .prm-stt.s-ATENDIDO { --s: 2, 132, 199; }
+html.prontuario-moderno .prm-stt.s-FALTOU { --s: 225, 29, 72; }
+
+/* botões da linha */
+html.prontuario-moderno #tabelaConsultas .btn_atendimento,
+html.prontuario-moderno #tabelaConsultas .encerrar_atendimento {
+    border: 0; border-radius: 9px; font-weight: 700; color: #fff; padding: 5px 12px;
+}
+html.prontuario-moderno #tabelaConsultas .btn_atendimento.btn-warning { background: linear-gradient(135deg, #f59e0b, #ea580c); box-shadow: 0 6px 16px rgba(234, 88, 12, .28); }
+html.prontuario-moderno #tabelaConsultas .btn_atendimento.btn-success { background: linear-gradient(135deg, #10b981, #0d9488); box-shadow: 0 6px 16px rgba(13, 148, 136, .28); }
+html.prontuario-moderno #tabelaConsultas .encerrar_atendimento { background: linear-gradient(135deg, #f43f5e, #e11d48); box-shadow: 0 6px 16px rgba(225, 29, 72, .25); }
+html.prontuario-moderno #tabelaConsultas .btn_atendimento:hover,
+html.prontuario-moderno #tabelaConsultas .encerrar_atendimento:hover { filter: brightness(1.07); }
+
+/* cartões dos gráficos */
+html.prontuario-moderno .prm-ico-titulo {
+    width: 30px; height: 30px; line-height: 30px; text-align: center; border-radius: 10px; margin-right: 9px; font-size: 14px;
+    color: #fff; background: linear-gradient(135deg, #14b8a6, #6366f1); box-shadow: 0 6px 16px rgba(99, 102, 241, .28);
+}
+html.prontuario-moderno #lineChart, html.prontuario-moderno #lineChartPaciente { margin-top: 10px; }
+
+/* data e atraso (barra fixa de baixo) */
+html.prontuario-moderno .header.fixed { background: #fff; border-top: 1px solid #e6edf5; box-shadow: 0 -6px 20px rgba(15, 27, 51, .05); }
+html.prontuario-moderno .header.fixed #titData {
+    display: inline-block; padding: 3px 12px; border-radius: 999px; font-size: 14px;
+    background: #eef2ff; color: #3730a3;
+}
+html.prontuario-moderno .header.fixed #titData::before { content: '\f073'; font-family: FontAwesome; margin-right: 7px; }
+html.prontuario-moderno #idAtrasoMedico { color: #e11d48 !important; }

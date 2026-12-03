@@ -441,6 +441,27 @@ começa quando ela termina; sem som por 7 s, o balão avisa. Falhas de rede pass
 A troca do estilo do menu lateral ficou só no próprio
 menu, embaixo (2.7.1); saiu da barra de cima e de "Minha conta".
 
+## Lentidão, Memed e lista de Atendimentos (2.7.6)
+
+- **Padrões de exame, prescrição e relatório:** as três listas eram buscadas ao abrir o
+  prontuário (e de novo a cada clique em "Padrões"), com o texto inteiro de cada modelo. Agora o
+  endereço fica em `data-lista-url` e a lista só vem ao clicar em "Padrões" (nos dois sistemas),
+  e o servidor lê só as colunas que a lista mostra (a resposta é a mesma). Com 800 modelos, de
+  90–180 ms para 20–40 ms por lista no servidor.
+- **Pedidos lentos (só do Inno):** `server/util/lentidao.js` registra todo pedido acima de
+  `LENTO_MS` (padrão 1500 ms) no log, como `[lento] 2345 ms GET /endereco (usuário)`, e guarda os
+  últimos 200 em `/inno/lentidao/` (só administradores), para achar em produção o que demora.
+- **Ditado:** o reposicionamento dos microfones só escreve quando a posição muda, e não roda no
+  visual clássico nem com a aba escondida.
+- **Memed:** cada pendência do cadastro (CPF, celular, nome da mãe...) é um botão que abre uma
+  janela só com aquele dado (ou "Corrigir tudo de uma vez"); grava pelo mesmo `SalvaPaciente` da
+  ficha do atendimento (com o `form_inicial`), confere o CPF (dígitos verificadores) e o celular
+  antes, e depois confere a Memed de novo, que abre sozinha se não faltar mais nada.
+- **Lista de Atendimentos no visual moderno:** os números do cabeçalho em cartões
+  (`.prm-kpis`, `prm-extra-moderno`; o texto antigo continua no clássico), nome ao lado de cada
+  filtro do menu (clicar no nome liga a chave), status em etiqueta, linha marcada pela cor do
+  status, botões em degradê e gráficos nas cores do tema. Nada muda de lugar; o clássico fica igual.
+
 ## Diferenças em relação ao AppClinic
 
 O Inno reproduz até os erros do AppClinic, porque as telas contam com eles. As exceções, todas a favor do usuário:

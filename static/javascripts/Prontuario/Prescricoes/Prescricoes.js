@@ -182,7 +182,8 @@ function AdicionaPrescricaoPadrao(){
 }
 
 function SelecionaPrescricao() {
-    $tableConfPrescricoes.bootstrapTable('refresh');
+    // a lista vem só agora (o endereço fica em data-lista-url, para não ser buscada ao abrir o prontuário)
+    $tableConfPrescricoes.bootstrapTable('refresh', { url: $tableConfPrescricoes.data('lista-url') });
     $('#modalConfPrescricoes').modal('show');
 }
 

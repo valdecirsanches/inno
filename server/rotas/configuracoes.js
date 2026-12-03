@@ -23,6 +23,8 @@ const doMedico = (q, m, coluna, id) => (id === null || id === undefined ? q.wher
 const doMesmoMedico = (q, M, medicoId) => (medicoId === null || medicoId === undefined
   ? q.whereNull(col(M, 'fk_medico_id')) : q.where(col(M, 'fk_medico_id'), medicoId));
 const buscaOrigem = async (M, id) => (/^\d+$/.test(String(id)) ? db.busca(M, { id: parseInt(id, 10) }) : null);
+// listas de padrões: só as colunas que a tela mostra (o texto inteiro de cada modelo era lido e descartado)
+const colunas = (M, ...ats) => ats.map((at) => col(M, at));
 const dictErro = () => { throw erroPython('dictionary update sequence element #0 has length 1; 2 is required'); };
 
 module.exports = function (app) {
@@ -55,7 +57,7 @@ module.exports = function (app) {
   app.get(`${C}/exames/CarregaConfExames/`, a(async (req, res) => {
     // usuário sem médico vinculado vê os padrões de todos os médicos (antes só os sem médico)
     const q = req.user.fk_medico_id ? doMedico(db.tabela(CE), CE, 'fk_medico_id', req.user.fk_medico_id) : db.tabela(CE);
-    const l = db.linhas(CE, await q.orderBy(col(CE, 'nome')));
+    const l = db.linhas(CE, await q.select(colunas(CE, 'id', 'nome', 'descricao', 'data_salvo')).orderBy(col(CE, 'nome')));
     json(res, l.map((i) => ({ id: i.id, nome: i.nome, descricao: i.descricao, data_salvo: dataSalvo(i) })));
   }));
   app.get(`${C}/exames/SalvaConfExame/`, a(async (req, res) => {
@@ -96,7 +98,7 @@ module.exports = function (app) {
   app.get(`${C}/prescricoes/CarregaConfPrescricoes/`, a(async (req, res) => {
     // usuário sem médico vinculado vê os padrões de todos os médicos (antes não via nenhum)
     const q = req.user.fk_medico_id ? doMedico(db.tabela(CP), CP, 'fk_medico_id', req.user.fk_medico_id) : db.tabela(CP);
-    const l = db.linhas(CP, await q.orderBy(col(CP, 'nome')));
+    const l = db.linhas(CP, await q.select(colunas(CP, 'id', 'fk_medico_id', 'nome')).orderBy(col(CP, 'nome')));
     json(res, l.map((i) => ({ id: i.id, fk_medico_id: i.fk_medico_id, nome: i.nome })));
   }));
   app.get(`${C}/prescricoes/CarregaConfPrescricao/`, a(async (req, res) => {
@@ -163,7 +165,7 @@ module.exports = function (app) {
     // usuário sem médico vinculado vê os padrões de todos os médicos (antes não via os que
     // salvava: o padrão fica com o médico do relatório)
     const q = req.user.fk_medico_id ? doMedico(db.tabela(CL), CL, 'fk_medico_id', req.user.fk_medico_id) : db.tabela(CL);
-    const l = db.linhas(CL, await q.orderBy(col(CL, 'nome')));
+    const l = db.linhas(CL, await q.select(colunas(CL, 'id', 'nome', 'titulo', 'data_salvo')).orderBy(col(CL, 'nome')));
     json(res, l.map((i) => ({ id: i.id, nome: i.nome, titulo: i.titulo, data_salvo: dataSalvo(i) })));
   }));
   app.get(`${C}/relatorios/SalvaConfRelatorio/`, a(async (req, res) => {

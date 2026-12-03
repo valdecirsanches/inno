@@ -55,11 +55,13 @@
             var $c = $(sel), $b = $c.data('ditado');
             if (!$b) { return; }
             var el = $c[0], $pai = $c.parent();
-            if (!el.offsetParent) { $b.hide(); return; }
+            if (!el.offsetParent) { if ($b.data('pos')) { $b.data('pos', '').hide(); } return; }
             if ($pai.css('position') === 'static') { $pai.css('position', 'relative'); }
             var p = $c.position();
             var alto = el.tagName === 'TEXTAREA' ? 8 : Math.max(2, (el.offsetHeight - 26) / 2);
-            $b.css({ top: p.top + alto, left: p.left + el.offsetWidth - 34 }).show();
+            // só mexe no botão quando a posição muda (a cada 1,5 s; escrever sempre forçava o navegador a refazer a tela)
+            var pos = Math.round(p.top + alto) + ',' + Math.round(p.left + el.offsetWidth - 34);
+            if ($b.data('pos') !== pos || !$b.is(':visible')) { $b.data('pos', pos).css({ top: p.top + alto, left: p.left + el.offsetWidth - 34 }).show(); }
         });
     }
 
@@ -218,7 +220,10 @@
     // troca de aba, de visual ou de tamanho: reposiciona; sair do visual moderno desliga o ditado
     $(document).on('shown.bs.tab', function () { if (ativo) { para(); } setTimeout(posiciona, 50); });
     $(window).on('resize', posiciona);
-    setInterval(function () { if (!moderno() && ativo) { para(); } posiciona(); }, 1500);
+    setInterval(function () {
+        if (!moderno()) { if (ativo) { para(); } return; }   // no clássico os microfones nem aparecem
+        if (!document.hidden) { posiciona(); }
+    }, 1500);
     $(cria);
 
     window.InnoDitado = { para: para, trata: trata, insere: insere };

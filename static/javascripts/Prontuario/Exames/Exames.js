@@ -160,7 +160,8 @@ function AdicionaExamePadrao(){
 }
 
 function SelecionaExame() {
-    $tableConfExames.bootstrapTable('refresh');
+    // a lista vem só agora (o endereço fica em data-lista-url, para não ser buscada ao abrir o prontuário)
+    $tableConfExames.bootstrapTable('refresh', { url: $tableConfExames.data('lista-url') });
     $('#modalConfExames').modal('show');
 }
 
