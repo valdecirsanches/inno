@@ -26,7 +26,8 @@ const { formata } = require('../util/formato-data');
 const A = 'TbAgendaCons';
 const W = 'TbWhatsApp';
 const API_KEY = 'eds.2013';
-const LOGO = path.join(config.raiz, 'static', 'img', 'neuro100.png');
+// a logo sobre fundo branco: a neuro100.png é transparente e o WhatsApp deixava o fundo preto
+const LOGO = path.join(config.raiz, 'static', 'img', 'neuro100-whatsapp.jpg');
 
 /** Response do DRF */
 const responde = (res, dados, status = 200) => drf.responde(res, dados, status);

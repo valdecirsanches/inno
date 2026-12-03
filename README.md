@@ -489,6 +489,14 @@ selecionada e da área da prescrição ficam as originais, na Agenda, na lista d
 no prontuário. O moderno muda só tamanho, espaço e cantos (e o menu e o cabeçalho da página).
 Ao mexer no visual moderno, confira as cores das duas versões com `getComputedStyle`.
 
+## Logo do WhatsApp com fundo branco (2.7.10)
+
+A `neuro100.png` tem fundo transparente (70% da imagem, com os pixels transparentes em preto) e o
+WhatsApp converte a imagem para JPEG: o fundo chegava preto. As mensagens ao paciente (agenda e
+robô, nos dois sistemas) passam a usar `static/img/neuro100-whatsapp.jpg`, a mesma logo sobre fundo
+branco, com margem e 4x maior (448x488) para não ficar borrada. A `neuro100.png` continua nos
+impressos e no campo `logo` do `agenda_texto`.
+
 ## Diferenças em relação ao AppClinic
 
 O Inno reproduz até os erros do AppClinic, porque as telas contam com eles. As exceções, todas a favor do usuário:

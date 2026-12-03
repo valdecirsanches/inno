@@ -75,7 +75,7 @@ waha.listen(0, async () => {
       assert.equal(img[0].corpo.chatId, '5511999990000@c.us'); assert.equal(img[0].corpo.session, 'default');
       assert.equal(img[0].headers['x-api-key'], 'eds.2013');
       assert.ok(img[0].corpo.caption.length > 20, 'o texto vai como legenda');
-      assert.equal(img[0].corpo.file.mimetype, 'image/png'); assert.ok(img[0].corpo.file.data.length > 100); assert.equal(img[0].corpo.file.url, undefined);
+      assert.equal(img[0].corpo.file.mimetype, 'image/jpeg'); assert.equal(img[0].corpo.file.filename, 'neuro100-whatsapp.jpg');   // logo sobre fundo branco assert.ok(img[0].corpo.file.data.length > 100); assert.equal(img[0].corpo.file.url, undefined);
       assert.ok(!pedidos.some((p) => p.caminho === '/api/sendText'), 'uma mensagem só');
       const w = sq.prepare('SELECT * FROM tb_whatsapp').all();
       assert.equal(w.length, 1);

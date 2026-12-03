@@ -18,7 +18,8 @@ const { variantesTelefone } = require('./api-whatsapp');
 const { peloRobo } = require('./presenca');
 
 const W = 'TbWhatsApp';
-const LOGO = path.join(config.raiz, 'static', 'img', 'neuro100.png');
+// a logo sobre fundo branco: a neuro100.png é transparente e o WhatsApp deixava o fundo preto
+const LOGO = path.join(config.raiz, 'static', 'img', 'neuro100-whatsapp.jpg');
 const col = (at) => db.coluna(W, at);
 
 const limparNumero = (t) => (!t ? '' : pyStrValor(t).split('@')[0].replace(/\+/g, '').replace(/-/g, '').replace(/ /g, ''));
