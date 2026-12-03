@@ -1,0 +1,188 @@
+/*
+ * Agenda de Consultas no visual moderno (escolha do usuário, a mesma chave do menu moderno).
+ * Objetivo: mais horários na tela. Linhas compactas (convênio e procedimento numa linha só,
+ * ícones menores, sem a quebra do WhatsApp), cabeçalho mais baixo com os números em cartões,
+ * status em etiqueta e a cor do período (A, B, C) como faixa à esquerda.
+ * As colunas e os botões continuam os mesmos e na mesma ordem. Tudo só com <html class="menu-moderno">.
+ */
+html:not(.menu-moderno) .agm-so-moderno { display: none !important; }
+html.menu-moderno .agm-so-classico { display: none !important; }
+
+/* ---------- fundo e cabeçalho compacto ---------- */
+html.menu-moderno #page-wrapper.gray-bg { background-color: #eef2f7; }
+html.menu-moderno .page-heading {
+    min-height: 0; padding: 10px 0 !important; display: flex; align-items: center; flex-wrap: wrap;
+    background:
+        radial-gradient(520px 180px at 100% 0%, rgba(168, 85, 247, .30), transparent 60%),
+        radial-gradient(420px 200px at 0% 100%, rgba(34, 211, 182, .28), transparent 60%),
+        linear-gradient(135deg, #0f1b33 0%, #12305a 55%, #0b4a4c 100%) !important;
+    border-bottom: 0 !important;
+}
+html.menu-moderno .page-heading > [class*="col-"] { margin-top: 0 !important; float: none; }
+html.menu-moderno .page-heading .pull-right { margin-top: 0 !important; }
+html.menu-moderno #id_title1 {
+    padding: 0 0 0 10px !important; font-style: normal !important; font-size: 20px !important;
+    font-weight: 300; color: #fff; letter-spacing: .2px;
+}
+html.menu-moderno #id_title1::before {
+    content: '\f073'; font-family: FontAwesome; display: inline-flex; align-items: center; justify-content: center;
+    width: 34px; height: 34px; margin-right: 10px; border-radius: 11px; font-size: 15px; vertical-align: -6px;
+    color: #fff; background: linear-gradient(135deg, #14b8a6, #6366f1); box-shadow: 0 6px 18px rgba(99, 102, 241, .4);
+}
+html.menu-moderno #id_msgAgenda:not(:empty) {
+    display: inline-block; margin-left: 10px; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 700;
+    color: #fecdd3 !important; background: rgba(244, 63, 94, .18); border: 1px solid rgba(244, 63, 94, .35);
+}
+
+.agm-kpis { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; }
+.agm-kpi {
+    --k: 148, 163, 184;
+    display: flex; align-items: center; gap: 7px; padding: 4px 10px 4px 5px; border-radius: 11px;
+    background: rgba(255, 255, 255, .07); border: 1px solid rgba(255, 255, 255, .12); color: #c6d2e3; line-height: 1.1;
+    transition: transform .15s ease, background .15s ease;
+}
+.agm-kpi:hover { transform: translateY(-2px); background: rgba(255, 255, 255, .12); }
+.agm-kpi .fa {
+    width: 24px; height: 24px; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center;
+    font-size: 12px; color: #fff; background: rgb(var(--k)); box-shadow: 0 4px 12px rgba(var(--k), .45);
+}
+.agm-kpi b { font-size: 17px; font-weight: 800; color: #fff; }
+.agm-kpi span { font-size: 10px; font-weight: 700; letter-spacing: .5px; text-transform: uppercase; }
+.agm-kpi.k-age { --k: 96, 165, 250; }
+.agm-kpi.k-enc { --k: 45, 212, 191; }
+.agm-kpi.k-bal { --k: 251, 113, 133; }
+.agm-kpi.k-agu { --k: 245, 158, 11; }
+.agm-kpi.k-atd { --k: 16, 185, 129; }
+.agm-kpi.k-flt { --k: 244, 63, 94; }
+
+/* ---------- área da tabela ---------- */
+html.menu-moderno .wrapper-content { padding-top: 12px; }
+html.menu-moderno #panel_agenda { margin-bottom: 0; }
+html.menu-moderno #panel_agenda > .ibox-content {
+    padding: 6px 10px 10px; border: 0; border-radius: 16px; box-shadow: 0 8px 28px rgba(15, 27, 51, .07);
+}
+html.menu-moderno #panel_agenda > .ibox-content > div:first-child { margin-bottom: 0 !important; }
+html.menu-moderno #panel_agenda .fixed-table-container { border: 0; }
+html.menu-moderno #panel_agenda .fixed-table-toolbar { margin: 0; }
+html.menu-moderno #panel_agenda .fixed-table-toolbar .btn { border-radius: 8px; }
+
+/* cabeçalho das colunas */
+html.menu-moderno #tabelaConsultas > thead > tr > th {
+    background: #fff; border-bottom: 2px solid #e6edf5 !important; padding: 0 !important;
+    color: #64748b; font-size: 10.5px; font-weight: 800; letter-spacing: .6px; text-transform: uppercase;
+}
+html.menu-moderno #tabelaConsultas > thead > tr > th .th-inner { padding: 8px 6px !important; }
+html.menu-moderno #tabelaConsultas > thead > tr > th .btn { padding: 0 4px; border: 0; color: #94a3b8; }
+
+/* linhas compactas */
+html.menu-moderno #tabelaConsultas > tbody > tr > td {
+    padding: 2px 6px !important; line-height: 1.2; height: 30px; vertical-align: middle !important;
+    border-top: 1px solid rgba(15, 27, 51, .05) !important; font-size: 12.5px; color: #1f2d3d;
+}
+html.menu-moderno #tabelaConsultas > tbody > tr > td:first-child { padding-left: 12px !important; }
+html.menu-moderno #tabelaConsultas .text-lg { font-size: 13px !important; }
+html.menu-moderno #tabelaConsultas input[type="checkbox"] { margin: 0; vertical-align: middle; }
+
+/* período como faixa à esquerda e fundo bem claro (a cor continua dizendo A, B ou C) */
+/* a cor fica na linha; as células ficam transparentes (o tema antigo pinta algumas com !important) */
+html.menu-moderno #tabelaConsultas > tbody > tr > td { background-color: transparent !important; }
+html.menu-moderno #tabelaConsultas > tbody > tr { background-color: #fff; transition: background-color .15s ease; }
+html.menu-moderno #tabelaConsultas > tbody > tr.A { background-color: #f1f8ff; }
+html.menu-moderno #tabelaConsultas > tbody > tr.B { background-color: #ecfdf8; }
+html.menu-moderno #tabelaConsultas > tbody > tr.C { background-color: #fff2f4; }
+html.menu-moderno #tabelaConsultas > tbody > tr > td:first-child { box-shadow: inset 4px 0 0 #cbd5e1; }
+html.menu-moderno #tabelaConsultas > tbody > tr.A > td:first-child { box-shadow: inset 4px 0 0 #60a5fa; }
+html.menu-moderno #tabelaConsultas > tbody > tr.B > td:first-child { box-shadow: inset 4px 0 0 #2dd4bf; }
+html.menu-moderno #tabelaConsultas > tbody > tr.C > td:first-child { box-shadow: inset 4px 0 0 #fb7185; }
+html.menu-moderno #tabelaConsultas > tbody > tr:not([style*="background"]):hover { background-color: #e3edfb; }
+/* a cor escolhida pelo usuário na linha (row.cor, no style da linha) continua valendo */
+
+/* horário livre: mais discreto */
+html.menu-moderno #tabelaConsultas > tbody > tr:has(td.LIVRE):not([style*="background"]) { background-color: #fbfcfe; }
+html.menu-moderno #tabelaConsultas > tbody > tr:has(td.LIVRE) > td { color: #94a3b8; }
+html.menu-moderno #tabelaConsultas > tbody > tr:has(td.LIVRE) a.hora { color: #64748b; }
+
+/* links e ícones */
+html.menu-moderno #tabelaConsultas a { color: #2563eb; }
+html.menu-moderno #tabelaConsultas a:hover { color: #0f766e; text-decoration: none; }
+html.menu-moderno #tabelaConsultas a.hora { font-weight: 700; color: #12305a; white-space: nowrap; }
+html.menu-moderno #tabelaConsultas a.hora .fa { font-size: 11px; color: #94a3b8; margin-right: 2px; }
+html.menu-moderno #tabelaConsultas a.hr_chegada { color: #64748b; white-space: nowrap; }
+html.menu-moderno #tabelaConsultas a.hr_chegada .text-white { color: #0f766e !important; font-weight: 700; }
+html.menu-moderno #tabelaConsultas a.hr_exclui { color: #cbd5e1; }
+html.menu-moderno #tabelaConsultas a.hr_exclui:hover { color: #e11d48; }
+html.menu-moderno #tabelaConsultas a.prontuario { color: #64748b; font-size: 11.5px; }
+html.menu-moderno #tabelaConsultas a.prontuario .fa { font-family: inherit; font-weight: 600; }
+html.menu-moderno #tabelaConsultas a.prontuario .fa::before { font-family: FontAwesome; margin-right: 3px; color: #94a3b8; }
+html.menu-moderno #tabelaConsultas a.pac { color: #12305a; font-weight: 700; letter-spacing: .1px; }
+html.menu-moderno #tabelaConsultas a.pac:hover { color: #0f766e; }
+html.menu-moderno #tabelaConsultas a.btn-danger { padding: 0 6px; font-size: 11px; border-radius: 6px; }
+
+/* necessidade especial: ícone menor e sem o texto miúdo */
+html.menu-moderno #tabelaConsultas td img[src*="/img/appclinic/"] { width: 20px !important; }
+html.menu-moderno #tabelaConsultas td img[src*="/img/appclinic/"] + span { display: none; }
+
+/* convênio e procedimento na mesma linha */
+html.menu-moderno #tabelaConsultas td .inline br { display: none; }
+html.menu-moderno #tabelaConsultas td .inline > span:first-child { font-size: 11.5px !important; font-weight: 700; color: #334155; }
+html.menu-moderno #tabelaConsultas td .inline > span + br + span {
+    font-size: 10.5px !important; margin-left: 6px; padding: 0 7px; border-radius: 999px;
+    background: rgba(99, 102, 241, .10); color: #4f46e5; white-space: nowrap;
+}
+
+/* telefone */
+html.menu-moderno #tabelaConsultas td > span[style*="font-size: 10px"] { font-size: 11.5px !important; color: #475569; letter-spacing: .2px; }
+
+/* status em etiqueta (coluna com o texto) */
+html.menu-moderno #tabelaConsultas > tbody > tr > td:is(.AGENDADO, .AGUARDANDO, .ATENDIMENTO, .ATENDIDO, .FALTOU, .LIVRE):not(:has(a)) { font-size: 0 !important; }
+html.menu-moderno #tabelaConsultas > tbody > tr > td.AGENDADO:has(+ td.AGENDADO)::after,
+html.menu-moderno #tabelaConsultas > tbody > tr > td.AGUARDANDO:has(+ td.AGUARDANDO)::after,
+html.menu-moderno #tabelaConsultas > tbody > tr > td.ATENDIMENTO:has(+ td.ATENDIMENTO)::after,
+html.menu-moderno #tabelaConsultas > tbody > tr > td.ATENDIDO:has(+ td.ATENDIDO)::after,
+html.menu-moderno #tabelaConsultas > tbody > tr > td.FALTOU:has(+ td.FALTOU)::after,
+html.menu-moderno #tabelaConsultas > tbody > tr > td.LIVRE:has(+ td.LIVRE)::after {
+    --s: 100, 116, 139;
+    display: inline-block; padding: 1px 9px; border-radius: 999px; font-size: 10px; font-weight: 800; letter-spacing: .4px;
+    color: rgb(var(--s)); background: rgba(var(--s), .12); border: 1px solid rgba(var(--s), .28);
+}
+html.menu-moderno #tabelaConsultas td.AGENDADO:has(+ td.AGENDADO)::after { content: 'AGENDADO'; --s: 37, 99, 235; }
+html.menu-moderno #tabelaConsultas td.AGUARDANDO:has(+ td.AGUARDANDO)::after { content: 'AGUARDANDO'; --s: 217, 119, 6; }
+html.menu-moderno #tabelaConsultas td.ATENDIMENTO:has(+ td.ATENDIMENTO)::after { content: 'EM ATENDIMENTO'; --s: 5, 150, 105; }
+html.menu-moderno #tabelaConsultas td.ATENDIDO:has(+ td.ATENDIDO)::after { content: 'ATENDIDO'; --s: 2, 132, 199; }
+html.menu-moderno #tabelaConsultas td.FALTOU:has(+ td.FALTOU)::after { content: 'FALTOU'; --s: 225, 29, 72; }
+html.menu-moderno #tabelaConsultas td.LIVRE:has(+ td.LIVRE)::after { content: 'LIVRE'; --s: 148, 163, 184; background: transparent; border-style: dashed; }
+html.menu-moderno #tabelaConsultas a.status { color: #94a3b8; }
+html.menu-moderno #tabelaConsultas a.status:hover { color: #0f766e; }
+
+/* WhatsApp: ícone e data da confirmação lado a lado (sem a vírgula e a quebra) */
+html.menu-moderno #tabelaConsultas td:has(> a.whatsapp) { font-size: 0 !important; white-space: nowrap; }
+html.menu-moderno #tabelaConsultas td:has(> a.whatsapp) br { display: none; }
+html.menu-moderno #tabelaConsultas a.whatsapp {
+    font-size: 15px; display: inline-flex; align-items: center; justify-content: center;
+    width: 22px; height: 22px; border-radius: 50%; background: rgba(22, 163, 74, .10); vertical-align: middle;
+    transition: transform .12s ease, background .12s ease;
+}
+html.menu-moderno #tabelaConsultas a.whatsapp:hover { transform: scale(1.12); background: rgba(22, 163, 74, .2); }
+html.menu-moderno #tabelaConsultas td:has(> a.whatsapp) small { font-size: 10px !important; margin-left: 5px; vertical-align: middle; }
+
+/* ---------- barra fixa de baixo ---------- */
+html.menu-moderno .header.fixed {
+    background: rgba(255, 255, 255, .92); backdrop-filter: blur(8px);
+    border-top: 1px solid #e6edf5; box-shadow: 0 -8px 24px rgba(15, 27, 51, .06);
+}
+html.menu-moderno .header.fixed h3 { font-size: 14px; color: #12305a; }
+html.menu-moderno .header.fixed #titData:not(:empty) {
+    display: inline-block; padding: 2px 10px; border-radius: 999px; background: #eef2ff; color: #3730a3;
+}
+html.menu-moderno .header.fixed #titData:not(:empty)::before { content: '\f073'; font-family: FontAwesome; margin-right: 6px; }
+html.menu-moderno .header.fixed #titAgendados {
+    display: inline-block; min-width: 26px; text-align: center; padding: 2px 8px; border-radius: 999px;
+    background: linear-gradient(135deg, #14b8a6, #6366f1); color: #fff;
+}
+html.menu-moderno .header.fixed .btn { border-radius: 10px; border: 0; font-weight: 700; padding: 6px 14px; }
+html.menu-moderno .header.fixed .btn-primary { background: linear-gradient(135deg, #14b8a6, #0d9488); box-shadow: 0 6px 16px rgba(13, 148, 136, .28); }
+html.menu-moderno .header.fixed .btn-danger { background: linear-gradient(135deg, #f43f5e, #e11d48); box-shadow: 0 6px 16px rgba(225, 29, 72, .25); }
+html.menu-moderno .header.fixed .btn:hover { filter: brightness(1.07); }
+
+/* lixeira do horário alinhada com o resto da linha */
+html.menu-moderno #tabelaConsultas td > div:has(> a.hr_exclui) { display: inline; }

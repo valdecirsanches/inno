@@ -2,6 +2,21 @@
   "LEIA": "Histórico de versões do AppClinic e do Inno (o mesmo arquivo nos dois). A primeira é a atual. Para uma versão nova use: node tools/versao/nova.js",
   "versoes": [
     {
+      "versao": "2.7.7",
+      "data": "03/12/2026",
+      "titulo": "Agenda moderna: mais horários na tela",
+      "itens": [
+        {
+          "tipo": "novo",
+          "texto": "Agenda no visual moderno: linhas compactas que mostram bem mais horários de uma vez, números do dia em cartões coloridos no topo, status em etiquetas e a cor do período como faixa ao lado de cada horário."
+        },
+        {
+          "tipo": "melhoria",
+          "texto": "Na Agenda moderna, convênio e procedimento aparecem na mesma linha, e os horários livres ficam mais discretos para destacar os pacientes."
+        }
+      ]
+    },
+    {
       "versao": "2.7.6",
       "data": "03/12/2026",
       "titulo": "Mais rapidez nos Padrões, atalhos da Memed e Atendimentos moderno",

@@ -20,6 +20,9 @@
     <!-- switchery -->
     <link href="/static/css/plugins/switchery/switchery.min.css" rel="stylesheet">
 
+    <!-- agenda no visual moderno (escolha do usuário) -->
+    <link href="/static/css/Agenda/agenda-moderna.css?{{ user.release }}" rel="stylesheet">
+
 
 {% endblock %}
 
@@ -82,7 +85,16 @@
         </div>
         <div class="col-md-7">
             <div class="pull-right m-t-sm">
-                <span style="color: #0a6aa1">
+                {# visual moderno: os mesmos números em cartões (consultas.js preenche os dois) #}
+                <div class="agm-so-moderno agm-kpis">
+                    <div class="agm-kpi k-age"><i class="fa fa-calendar"></i><b id="kpi_agendados">&ndash;</b><span>Agendados</span></div>
+                    <div class="agm-kpi k-enc"><i class="fa fa-plus-square"></i><b id="kpi_encaixes">&ndash;</b><span>Encaixes</span></div>
+                    <div class="agm-kpi k-bal"><i class="fa fa-user-plus"></i><b id="kpi_balcao">&ndash;</b><span>Balcão</span></div>
+                    <div class="agm-kpi k-agu"><i class="fa fa-clock-o"></i><b id="kpi_aguardando">&ndash;</b><span>Aguardando</span></div>
+                    <div class="agm-kpi k-atd"><i class="fa fa-check-circle"></i><b id="kpi_atendidos">&ndash;</b><span>Atendidos</span></div>
+                    <div class="agm-kpi k-flt"><i class="fa fa-user-times"></i><b id="kpi_faltas">&ndash;</b><span>Faltou</span></div>
+                </div>
+                <span class="agm-so-classico" style="color: #0a6aa1">
                     Agendados: <span id="id_agendados" style="color: red"> </span> &nbsp;&nbsp;&nbsp;
                     Encaixes: <span id="id_encaixes" style="color: red"></span> &nbsp;&nbsp;&nbsp;
                     Balcão: <span id="id_balcao" style="color: red"></span> &nbsp;&nbsp;&nbsp;

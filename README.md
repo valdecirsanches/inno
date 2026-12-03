@@ -462,6 +462,18 @@ menu, embaixo (2.7.1); saiu da barra de cima e de "Minha conta".
   filtro do menu (clicar no nome liga a chave), status em etiqueta, linha marcada pela cor do
   status, botões em degradê e gráficos nas cores do tema. Nada muda de lugar; o clássico fica igual.
 
+## Agenda no visual moderno (2.7.7)
+
+`static/css/Agenda/agenda-moderna.css` (ligado em `Agenda/Consultas/Consultas.html`), com a mesma
+chave do menu moderno (`html.menu-moderno`). Objetivo: mais horários na tela (numa tela de
+1880x930, de 11 para 18 linhas; linha de 54 px para cerca de 35 px). Cabeçalho mais baixo com os
+números do dia em cartões (`.agm-kpis`, preenchidos junto com os de sempre em `consultas.js`);
+convênio e procedimento numa linha só; ícone de necessidade especial menor e sem o texto miúdo;
+WhatsApp sem a vírgula e a quebra; status em etiqueta só na coluna Status; a cor do período
+(A, B, C) vira faixa à esquerda e fundo claro na linha (a cor escolhida pelo usuário na linha
+continua valendo); horários livres mais discretos. Colunas, botões e ordem são os mesmos; o
+clássico fica igual.
+
 ## Diferenças em relação ao AppClinic
 
 O Inno reproduz até os erros do AppClinic, porque as telas contam com eles. As exceções, todas a favor do usuário:

@@ -1278,6 +1278,10 @@ function _TabelaMedico(data, id_medico){
         $('#id_agendados').html(data.agendados);
         $('#id_encaixes').html(data.encaixes);
         $('#id_balcao').html(data.balcao);
+        // visual moderno: os mesmos números nos cartões do cabeçalho
+        $('#kpi_agendados').html(data.agendados); $('#kpi_encaixes').html(data.encaixes);
+        $('#kpi_balcao').html(data.balcao); $('#kpi_aguardando').html(data.aguardando);
+        $('#kpi_atendidos').html(data.atendidos); $('#kpi_faltas').html(data.faltas);
 
         if (data.receita) {
             $('#btnNovoReceita').removeClass('hidden');
