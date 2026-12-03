@@ -25,6 +25,11 @@
     $raiz.find('> label[for="pesquisa_str_iniciar"]').append(
         '<a class="pm-troca pm-troca-classica pm-troca-estilo" title="Mesma tela, com visual novo"><i class="fa fa-magic"></i> Experimentar a tela moderna</a>');
 
+    // títulos dos grupos de campos (só aparecem na tela moderna; não são campos do formulário)
+    var $comp = $('#formComplementosPaciente');
+    [['contato', 'fa-phone', 'Contato'], ['endereco', 'fa-map-marker', 'Endereço'], ['convenio', 'fa-credit-card', 'Convênio e observações']]
+        .forEach(function (s) { $comp.append('<div class="pm-secao pm-extra pm-secao-' + s[0] + '"><i class="fa ' + s[1] + '"></i>' + s[2] + '</div>'); });
+
     function chip(icone, texto, classe) {
         return '<span class="pm-chip ' + (classe || '') + '"><i class="fa ' + icone + '"></i>' + $('<div>').text(texto).html() + '</span>';
     }
@@ -52,7 +57,7 @@
         if (cod) { chips += chip('fa-hashtag', 'Prontuário ' + cod); }
         if (idade) { chips += chip('fa-birthday-cake', idade + ' anos'); }
         if (sexo) { chips += chip('fa-venus-mars', sexo); }
-        if (conv) { chips += chip('fa-id-card-o', conv); }
+        if (conv) { chips += chip('fa-credit-card', conv); }
         $heroi.find('.pm-chips').html(chips);
     }
     setInterval(atualiza, 400);

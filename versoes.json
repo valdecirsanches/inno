@@ -2,6 +2,25 @@
   "LEIA": "Histórico de versões do AppClinic e do Inno (o mesmo arquivo nos dois). A primeira é a atual. Para uma versão nova use: node tools/versao/nova.js",
   "versoes": [
     {
+      "versao": "2.6.2",
+      "data": "03/12/2026",
+      "titulo": "Tela de pacientes moderna mais compacta",
+      "itens": [
+        {
+          "tipo": "melhoria",
+          "texto": "Tela de pacientes moderna reorganizada: campos agrupados em Identificação, Contato, Endereço e Convênio, mais compactos, aproveitando a largura da tela."
+        },
+        {
+          "tipo": "melhoria",
+          "texto": "Em telas largas, a pesquisa fica no cabeçalho do paciente e os botões (Salvar, Novo prontuário, Recibo, Ficha, Histórico) sobem para a barra de cima: quase tudo cabe sem rolar."
+        },
+        {
+          "tipo": "melhoria",
+          "texto": "Tela moderna ajustada para notebook, tablet e celular, sem rolagem para os lados."
+        }
+      ]
+    },
+    {
       "versao": "2.6.1",
       "data": "03/12/2026",
       "titulo": "Escolhas por usuário e tela de pacientes moderna",

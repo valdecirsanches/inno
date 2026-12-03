@@ -134,3 +134,216 @@ html.paciente-moderno .pm-raiz .nav-tabs > li > a[href="#endereco"]::before { co
 html.paciente-moderno .pm-raiz .nav-tabs > li > a[href="#agendamentos"]::before { content: "\f073"; }
 html.paciente-moderno .pm-raiz .nav-tabs > li > a[href="#laudos"]::before { content: "\f0f6"; }
 html.paciente-moderno .pm-raiz .nav-tabs > li > a[href="#outros"]::before { content: "\f141"; }
+
+/* =====================================================================================
+ * 2.6.2: tela compacta e responsiva. Os campos continuam nos mesmos formulários (nada muda
+ * para o Salvar); os invólucros do Bootstrap viram "display: contents" e cada formulário
+ * vira uma grade, com os campos agrupados (Identificação, Contato, Endereço, Convênio).
+ * ===================================================================================== */
+html.paciente-moderno #page-wrapper { overflow-x: hidden; }
+html.paciente-moderno .form-group.ibox-content.pm-raiz { padding: 12px 16px 96px; }
+html.paciente-moderno .pm-raiz .row { margin-left: 0; margin-right: 0; }
+
+/* cabeçalho mais baixo */
+html.paciente-moderno .pm-heroi { padding: 12px 18px; gap: 14px; margin-bottom: 10px; border-radius: 16px; }
+html.paciente-moderno .pm-avatar { flex-basis: 52px; width: 52px; height: 52px; border-radius: 16px; font-size: 19px; }
+html.paciente-moderno .pm-avatar.pm-vazio { font-size: 22px; }
+html.paciente-moderno .pm-nome { font-size: 20px; }
+html.paciente-moderno .pm-chips { margin-top: 5px; gap: 6px; }
+html.paciente-moderno .pm-chip { padding: 2px 9px; font-size: 11.5px; }
+
+/* pesquisa mais baixa */
+html.paciente-moderno .pm-raiz > label[for="pesquisa_str_iniciar"] { margin-bottom: 4px; }
+html.paciente-moderno .pm-raiz > .selectize-control .selectize-input { min-height: 42px; padding: 11px 16px 9px 42px !important; border-radius: 12px; }
+html.paciente-moderno .pm-raiz > .selectize-control::before { top: 12px; left: 16px; }
+
+/* cartões mais justos */
+html.paciente-moderno .pm-raiz > .ibox-title { margin-top: 10px; padding: 12px 18px 2px; border-radius: 16px 16px 0 0; }
+html.paciente-moderno .pm-raiz > .ibox-content { padding: 6px 18px 14px; border-radius: 0 0 16px 16px; }
+html.paciente-moderno .pm-raiz > .ibox-content > .row { display: block; }
+html.paciente-moderno .pm-raiz .ibox.float-e-margins { margin: 10px 0 0; }
+html.paciente-moderno .pm-raiz .tab-content .ibox-content { padding: 10px 0 0; }
+html.paciente-moderno .pm-raiz .nav-tabs { margin: 4px 0 2px 0; padding: 4px; border-radius: 12px; }
+html.paciente-moderno .pm-raiz .nav-tabs > li > a { padding: 6px 13px; font-size: 12.5px; }
+
+/* campos menores */
+html.paciente-moderno .pm-raiz label { font-size: 10.5px; margin-bottom: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+html.paciente-moderno .pm-raiz .form-control { height: 34px; padding: 5px 10px; font-size: 13.5px; border-radius: 9px; }
+html.paciente-moderno .pm-raiz #id_paciente { font-size: 15px; }
+html.paciente-moderno .pm-raiz .input-group-btn .btn,
+html.paciente-moderno .pm-raiz .input-group-addon.btn { height: 34px; padding: 6px 10px; }
+html.paciente-moderno .pm-raiz .selectize-control.single .selectize-input { min-height: 34px; padding: 7px 10px; border-radius: 9px; }
+html.paciente-moderno .pm-raiz textarea.form-control { min-height: 34px; height: 34px; resize: vertical; }
+html.paciente-moderno .pm-raiz #id_obs { height: 74px; }
+
+/* --- grade dos formulários --- */
+html.paciente-moderno #formDadosPaciente,
+html.paciente-moderno #formComplementosPaciente {
+    display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 8px 12px; align-items: end; padding: 0; margin: 0;
+}
+html.paciente-moderno #formComplementosPaciente .row,
+html.paciente-moderno #formComplementosPaciente [class*="col-"]:not(.form-group) { display: contents; }
+html.paciente-moderno #formDadosPaciente > .form-group,
+html.paciente-moderno #formComplementosPaciente .form-group {
+    float: none; width: auto; min-width: 0; padding: 0; margin: 0; grid-column: span var(--s, 3);
+}
+html.paciente-moderno #formComplementosPaciente .form-group .form-group { grid-column: auto; }
+html.paciente-moderno .pm-secao {
+    grid-column: 1 / -1; display: flex; align-items: center; gap: 8px; margin: 6px 0 -2px;
+    font-size: 11px; font-weight: 800; letter-spacing: 1.2px; text-transform: uppercase; color: #0f766e;
+}
+html.paciente-moderno .pm-secao::after { content: ""; flex: 1 1 auto; height: 1px; background: linear-gradient(90deg, #d7e3ee, transparent); }
+html.paciente-moderno .pm-secao i { width: 22px; height: 22px; border-radius: 7px; display: inline-flex; align-items: center; justify-content: center; background: #e6fbf6; font-size: 11px; }
+
+/* ordem e largura (12 colunas) — Identificação */
+html.paciente-moderno #id_paciente_div   { order: 1;  --s: 5; }
+html.paciente-moderno #id_sexo_div       { order: 2;  --s: 2; }
+html.paciente-moderno #id_data_nasc_div  { order: 3;  --s: 2; }
+html.paciente-moderno #id_idade_div      { order: 4;  --s: 1; }
+html.paciente-moderno #id_codigo_div     { order: 5;  --s: 1; }
+html.paciente-moderno #id_id_div         { order: 6;  --s: 1; }
+html.paciente-moderno #id_cpf_div        { order: 7;  --s: 2; }
+html.paciente-moderno #id_rg_div         { order: 8;  --s: 2; }
+html.paciente-moderno #id_profissao_div  { order: 9;  --s: 3; }
+html.paciente-moderno #id_necesp_div     { order: 10; --s: 3; }
+html.paciente-moderno #id_data_cad_div   { order: 11; --s: 2; }
+/* Contato */
+html.paciente-moderno .pm-secao-contato  { order: 20; }
+html.paciente-moderno #id_celular_div    { order: 21; --s: 3; }
+html.paciente-moderno #id_telefone_div   { order: 22; --s: 2; }
+html.paciente-moderno #id_email_div      { order: 23; --s: 4; }
+html.paciente-moderno #id_mae_div        { order: 24; --s: 3; }
+/* Endereço */
+html.paciente-moderno .pm-secao-endereco { order: 30; }
+html.paciente-moderno #id_cep_div        { order: 31; --s: 2; }
+html.paciente-moderno #id_endereco_div   { order: 32; --s: 5; }
+html.paciente-moderno #id_endereco_numero_div { order: 33; --s: 1; }
+html.paciente-moderno #id_complento_div  { order: 34; --s: 4; }
+html.paciente-moderno #id_bairro_div     { order: 35; --s: 4; }
+html.paciente-moderno #id_cidade_div     { order: 36; --s: 4; }
+html.paciente-moderno #id_estado_div     { order: 37; --s: 2; }
+html.paciente-moderno #id_cidade_ibge_div { order: 38; --s: 2; }
+/* Convênio e observações */
+html.paciente-moderno .pm-secao-convenio { order: 40; }
+html.paciente-moderno #id_fk_convenio_div { order: 41; --s: 3; }
+html.paciente-moderno #id_fk_plano_div   { order: 42; --s: 3; }
+html.paciente-moderno #id_carteirinha_div { order: 43; --s: 3; }
+html.paciente-moderno #id_fk_medico_div  { order: 44; --s: 3; }
+html.paciente-moderno #id_reg_conv_div   { order: 45; --s: 3; }
+html.paciente-moderno #id_empresa_div    { order: 46; --s: 3; }
+html.paciente-moderno #id_obs_div        { order: 47; --s: 6; }
+
+/* telas médias (notebook): 6 colunas */
+@media (max-width: 1399px) {
+    html.paciente-moderno #formDadosPaciente,
+    html.paciente-moderno #formComplementosPaciente { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+    /* nome 4 + sexo 1 + nasc. 1 | idade, código, ID, CPF, RG, cadastro | profissão 3 + necessidade 3 */
+    html.paciente-moderno #id_paciente_div { --s: 4; }
+    html.paciente-moderno #id_sexo_div, html.paciente-moderno #id_data_nasc_div,
+    html.paciente-moderno #id_idade_div, html.paciente-moderno #id_codigo_div, html.paciente-moderno #id_id_div,
+    html.paciente-moderno #id_cpf_div, html.paciente-moderno #id_rg_div, html.paciente-moderno #id_data_cad_div { --s: 1; }
+    html.paciente-moderno #id_data_cad_div { order: 8; }
+    html.paciente-moderno #id_profissao_div, html.paciente-moderno #id_necesp_div { --s: 3; }
+    /* celular 1 + telefone 1 + e-mail 2 + mãe 2 */
+    html.paciente-moderno #id_celular_div, html.paciente-moderno #id_telefone_div { --s: 1; }
+    html.paciente-moderno #id_email_div, html.paciente-moderno #id_mae_div { --s: 2; }
+    /* CEP 1 + logradouro 2 + nº 1 + UF 1 + IBGE 1 | bairro 2 + cidade 2 + complemento 2 */
+    html.paciente-moderno #id_cep_div { order: 31; --s: 1; }
+    html.paciente-moderno #id_endereco_div { order: 32; --s: 2; }
+    html.paciente-moderno #id_endereco_numero_div { order: 33; --s: 1; }
+    html.paciente-moderno #id_estado_div { order: 34; --s: 1; }
+    html.paciente-moderno #id_cidade_ibge_div { order: 35; --s: 1; }
+    html.paciente-moderno #id_bairro_div { order: 36; --s: 2; }
+    html.paciente-moderno #id_cidade_div { order: 37; --s: 2; }
+    html.paciente-moderno #id_complento_div { order: 38; --s: 2; }
+    html.paciente-moderno #id_fk_convenio_div, html.paciente-moderno #id_fk_plano_div, html.paciente-moderno #id_carteirinha_div,
+    html.paciente-moderno #id_fk_medico_div, html.paciente-moderno #id_reg_conv_div, html.paciente-moderno #id_empresa_div { --s: 2; }
+    html.paciente-moderno #id_obs_div { --s: 6; }
+}
+/* tablet: 4 colunas */
+@media (max-width: 991px) {
+    html.paciente-moderno #formDadosPaciente,
+    html.paciente-moderno #formComplementosPaciente { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    html.paciente-moderno #formDadosPaciente > .form-group,
+    html.paciente-moderno #formComplementosPaciente .form-group { --s: 2 !important; }
+    /* nome 4 | sexo 2 + nasc. 2 | idade, código, ID, cadastro | CPF 2 + RG 2 | profissão 2 + necessidade 2 */
+    html.paciente-moderno .pm-raiz #id_paciente_div { --s: 4 !important; }
+    html.paciente-moderno .pm-raiz #id_idade_div, html.paciente-moderno .pm-raiz #id_codigo_div,
+    html.paciente-moderno .pm-raiz #id_id_div, html.paciente-moderno .pm-raiz #id_data_cad_div { --s: 1 !important; order: 6; }
+    html.paciente-moderno .pm-raiz #id_cpf_div { order: 7; }
+    html.paciente-moderno .pm-raiz #id_rg_div { order: 8; }
+    /* contato: celular 2 + telefone 2 | e-mail 2 + mãe 2 */
+    /* endereço: CEP 2 + nº 1 + UF 1 | logradouro 4 | bairro 2 + cidade 2 | IBGE 1 + complemento 3 */
+    html.paciente-moderno .pm-raiz #id_cep_div { order: 31; }
+    html.paciente-moderno .pm-raiz #id_endereco_numero_div { order: 32; --s: 1 !important; }
+    html.paciente-moderno .pm-raiz #id_estado_div { order: 33; --s: 1 !important; }
+    html.paciente-moderno .pm-raiz #id_endereco_div { order: 34; --s: 4 !important; }
+    html.paciente-moderno .pm-raiz #id_bairro_div { order: 35; }
+    html.paciente-moderno .pm-raiz #id_cidade_div { order: 36; }
+    html.paciente-moderno .pm-raiz #id_cidade_ibge_div { order: 37; --s: 1 !important; }
+    html.paciente-moderno .pm-raiz #id_complento_div { order: 38; --s: 3 !important; }
+    html.paciente-moderno .pm-raiz #id_obs_div { --s: 4 !important; }
+    html.paciente-moderno .pm-heroi-acoes { display: none; }
+    html.paciente-moderno .header.fixed { left: 10px; right: 10px; bottom: 50px; max-width: none; }
+    html.paciente-moderno .header.fixed .row { flex-wrap: wrap; justify-content: center; }
+    html.paciente-moderno .header.fixed .pull-right { margin-left: 0; flex-wrap: wrap; justify-content: center; }
+}
+/* celular: 2 colunas */
+@media (max-width: 600px) {
+    html.paciente-moderno #formDadosPaciente,
+    html.paciente-moderno #formComplementosPaciente { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    html.paciente-moderno #formDadosPaciente > .form-group,
+    html.paciente-moderno #formComplementosPaciente .form-group { --s: 2 !important; }
+    html.paciente-moderno .pm-raiz #id_sexo_div, html.paciente-moderno .pm-raiz #id_data_nasc_div, html.paciente-moderno .pm-raiz #id_idade_div,
+    html.paciente-moderno .pm-raiz #id_codigo_div, html.paciente-moderno .pm-raiz #id_cpf_div, html.paciente-moderno .pm-raiz #id_rg_div,
+    html.paciente-moderno .pm-raiz #id_celular_div, html.paciente-moderno .pm-raiz #id_telefone_div, html.paciente-moderno .pm-raiz #id_cep_div,
+    html.paciente-moderno .pm-raiz #id_endereco_numero_div, html.paciente-moderno .pm-raiz #id_estado_div, html.paciente-moderno .pm-raiz #id_cidade_ibge_div { --s: 1 !important; }
+    html.paciente-moderno .pm-raiz #id_id_div, html.paciente-moderno .pm-raiz #id_data_cad_div { --s: 1 !important; }
+    html.paciente-moderno .pm-heroi { flex-wrap: wrap; }
+    html.paciente-moderno .header.fixed .btn span { display: none; }
+}
+html.paciente-moderno #formDadosPaciente br,
+html.paciente-moderno #formComplementosPaciente br { display: none; }
+
+/* telas largas: a pesquisa entra no cabeçalho e os botões sobem para a barra de cima
+   (o espaço vazio ao lado do "Log out"), sobrando a altura toda para os dados */
+html.paciente-moderno .wrapper.wrapper-content { padding-top: 0; }
+html.paciente-moderno .pm-raiz { position: relative; }
+@media (min-width: 1200px) {
+    html.paciente-moderno .pm-heroi { padding-right: calc(44% + 24px); min-height: 78px; }
+    html.paciente-moderno .pm-raiz > label[for="pesquisa_str_iniciar"] {
+        position: absolute; top: 14px; right: 34px; width: 42%; margin: 0; z-index: 4; color: rgba(255,255,255,.65); font-size: 10px;
+    }
+    html.paciente-moderno .pm-raiz > .selectize-control { position: absolute; top: 32px; right: 34px; width: 42%; z-index: 5; }
+    html.paciente-moderno .pm-raiz > .selectize-control .selectize-input { min-height: 38px; padding: 9px 14px 7px 40px !important; border: 0; box-shadow: 0 6px 18px rgba(0,0,0,.25); }
+    html.paciente-moderno .pm-raiz > .selectize-control::before { top: 10px; }
+    html.paciente-moderno .pm-heroi-acoes { position: absolute; right: 34px; bottom: 6px; }
+    html.paciente-moderno .pm-heroi-acoes a { font-size: 11px; }
+    html.paciente-moderno .pm-troca-classica { color: #8fe9d9; }
+    html.paciente-moderno .pm-raiz > .ibox-title { margin-top: 6px; }
+
+    html.paciente-moderno .header.fixed {
+        top: 9px; bottom: auto; right: 250px; left: auto; padding: 5px 6px; border-radius: 14px;
+        box-shadow: 0 6px 18px rgba(15, 27, 51, .12); background: rgba(255,255,255,.9); z-index: 1001;
+    }
+    html.paciente-moderno .header.fixed .btn { padding: 6px 12px; font-size: 13px; border-radius: 10px; }
+    html.paciente-moderno .header.fixed #salvaFicha { padding: 6px 18px; }
+    html.paciente-moderno .header.fixed .pull-right { margin-left: 8px; gap: 6px; }
+    html.paciente-moderno .form-group.ibox-content.pm-raiz { padding-bottom: 24px; }
+}
+html.paciente-moderno .pm-raiz .selectize-control.form-control { height: auto; padding: 0; border: 0; background: none; box-shadow: none; }
+html.paciente-moderno .pm-raiz .tab-content .ibox-content { padding-top: 2px; }
+html.paciente-moderno #formComplementosPaciente .pm-secao-contato { margin-top: 0; }
+
+/* abas quebram linha em vez de passar da largura da tela */
+html.paciente-moderno .pm-raiz .nav-tabs { display: inline-flex; flex-wrap: wrap; max-width: 100%; }
+@media (max-width: 600px) {
+    html.paciente-moderno .pm-raiz .nav-tabs { display: flex; }
+    html.paciente-moderno .pm-raiz .nav-tabs > li { flex: 1 1 45%; text-align: center; }
+    html.paciente-moderno .form-group.ibox-content.pm-raiz { padding-left: 8px; padding-right: 8px; }
+    html.paciente-moderno .pm-raiz > .ibox-content, html.paciente-moderno .pm-raiz > .ibox-title { padding-left: 12px; padding-right: 12px; }
+}
+/* os avisos (toastr) descem para não cobrir os botões que ficam na barra de cima */
+@media (min-width: 1200px) {
+    html.paciente-moderno #toast-container.toast-top-right { top: 66px; }
+}

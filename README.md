@@ -392,6 +392,13 @@ acrescenta um cabeçalho com o paciente (iniciais, nome, prontuário, idade, sex
 da ficha: nova, salva ou com alterações não salvas), a pesquisa em destaque, abas em botões e a barra
 de ações flutuante (`static/javascripts/Cadastros/Pacientes/paciente-moderno.js`). A escolha fica no
 usuário (`inno_preferencias`, chave `tela_paciente`). Testes: `node tools/testes/preferencias.js`.
+Desde a 2.6.2 a tela moderna é compacta e responsiva: os invólucros do Bootstrap dentro dos dois
+formulários viram `display: contents` e cada formulário vira uma grade (12 colunas em telas largas,
+6 em notebook, 4 em tablet e 2 no celular), com os campos agrupados em Identificação, Contato,
+Endereço e Convênio e observações (os títulos são `div.pm-secao` acrescentados por JS, fora dos
+campos, então o Salvar manda o mesmo de sempre). Em telas a partir de 1200 px a pesquisa fica dentro
+do cabeçalho do paciente e os botões (Histórico, Novo prontuário, Recibo, Ficha, Salvar) sobem para
+a barra de cima; os avisos de "salvo" descem para não cobri-los. Sem rolagem para os lados.
 
 ## Diferenças em relação ao AppClinic
 
