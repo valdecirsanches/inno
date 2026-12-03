@@ -2,6 +2,21 @@
   "LEIA": "Histórico de versões do AppClinic e do Inno (o mesmo arquivo nos dois). A primeira é a atual. Para uma versão nova use: node tools/versao/nova.js",
   "versoes": [
     {
+      "versao": "2.7.1",
+      "data": "03/12/2026",
+      "titulo": "Botões embaixo e troca de menu no pé do menu",
+      "itens": [
+        {
+          "tipo": "melhoria",
+          "texto": "Tela de pacientes moderna: os botões (Salvar, Novo prontuário, Recibo, Ficha, Histórico) voltaram para a barra flutuante embaixo."
+        },
+        {
+          "tipo": "correcao",
+          "texto": "O botão para passar do menu clássico ao moderno não aparecia; agora fica no pé do menu lateral, nos dois estilos."
+        }
+      ]
+    },
+    {
       "versao": "2.7.0",
       "data": "03/12/2026",
       "titulo": "Prontuário com visual moderno",

@@ -270,3 +270,17 @@ html.menu-moderno #side-menu > li.mm-agenda > .nav-second-level > li.text-center
 }
 html.menu-moderno #side-menu > li.mm-agenda > .nav-second-level > li.text-center { flex-wrap: nowrap; gap: 0; }
 html.menu-moderno .mm-agenda .switchery { margin: 0 2px 0 3px; transform: scale(.82); transform-origin: center; }
+
+/* pé do menu clássico: botão para passar ao moderno (no moderno, o rodapé próprio faz a troca) */
+.mm-pe-classico {
+    position: absolute; left: 0; right: 0; bottom: 0; z-index: 5; padding: 10px 14px;
+    background: linear-gradient(180deg, rgba(47, 64, 80, 0), #2f4050 35%);
+}
+.mm-pe-classico a {
+    display: block; padding: 7px 10px; border-radius: 4px; text-align: center; font-size: 12px; font-weight: 600;
+    color: #a7b1c2; background: rgba(255, 255, 255, .06); border: 1px solid rgba(255, 255, 255, .08);
+}
+.mm-pe-classico a:hover { color: #fff; background: rgba(26, 179, 148, .35); text-decoration: none; }
+html:not(.menu-moderno) #side-menu { padding-bottom: 56px; }
+html.menu-moderno .mm-pe-classico,
+body.mini-navbar .mm-pe-classico { display: none; }

@@ -368,7 +368,7 @@ Agenda" continua só acrescentando o que falta, como no AppClinic. O aviso e a c
 ## Menu lateral moderno (novo no Inno, 2.6.0)
 
 O usuário escolhe o estilo do menu lateral: o **clássico** (padrão, igual ao de sempre) ou o
-**moderno**. A troca fica em "Menu moderno / Menu clássico" no menu do usuário ("Minha conta") e no rodapé do moderno,
+**moderno**. A troca fica no pé do menu lateral: botão "Menu moderno" no clássico (`.mm-pe-classico`, desde a 2.7.1) e "clássico" no rodapé do moderno,
 e é lembrada **por usuário** (desde a 2.6.1, na tabela `inno_preferencias`, criada pelo Inno na
 primeira vez como a `inno_nuvem`; `server/util/preferencias.js`, rota `POST /inno/preferencias/`
 com `chave`/`valor` de uma lista fechada). O `base.html` recebe as escolhas em `user.inno` e aplica
@@ -398,8 +398,9 @@ formulários viram `display: contents` e cada formulário vira uma grade (12 col
 6 em notebook, 4 em tablet e 2 no celular), com os campos agrupados em Identificação, Contato,
 Endereço e Convênio e observações (os títulos são `div.pm-secao` acrescentados por JS, fora dos
 campos, então o Salvar manda o mesmo de sempre). Em telas a partir de 1200 px a pesquisa fica dentro
-do cabeçalho do paciente e os botões (Histórico, Novo prontuário, Recibo, Ficha, Salvar) sobem para
-a barra de cima; os avisos de "salvo" descem para não cobri-los. Sem rolagem para os lados.
+do cabeçalho do paciente; os botões (Histórico, Novo prontuário, Recibo, Ficha, Salvar) ficam na
+barra flutuante de baixo (na 2.6.2 tinham subido para a barra de cima; voltaram na 2.7.1, a pedido
+do dono). Sem rolagem para os lados.
 Desde a 2.6.3, ao entrar na tela de pacientes (clássica ou moderna) o cursor já fica na pesquisa
 (`FocaPesquisa` em `paciente-moderno.js`, que também é o que o item "Iniciar" desta tela chama: a
 função não existia e o clique dava erro).
@@ -414,7 +415,7 @@ tamanho, espaçamento ou posição muda (conferido medindo a posição e o taman
 10 abas, nos dois visuais). O botão de troca fica em posição absoluta, sem empurrar nada
 (`static/javascripts/Prontuario/prontuario-moderno.js`). A escolha fica no usuário
 (`inno_preferencias`, chave `tela_prontuario`). A troca do estilo do menu lateral ficou só no próprio
-menu (em "Minha conta" e no rodapé do moderno); saiu da barra de cima.
+menu, embaixo (2.7.1); saiu da barra de cima e de "Minha conta".
 
 ## Diferenças em relação ao AppClinic
 

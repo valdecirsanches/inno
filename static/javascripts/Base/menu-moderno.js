@@ -96,9 +96,9 @@ var InnoMenu = (function () {
     function alterna() { aplica(moderno() ? 'classico' : 'moderno'); }
 
     $(function () {
-        // a troca fica só no menu lateral: no menu do usuário (os dois estilos) e no rodapé do moderno
-        $('#side-menu .profile-element .dropdown-menu .divider').first()
-            .before('<li><a href="#" class="mm-troca-estilo"><i class="fa fa-magic"></i> <span></span></a></li>');
+        // menu clássico: a troca fica no pé do menu lateral (no moderno, o rodapé dele já tem a troca)
+        $('.navbar-static-side').append('<div class="mm-pe-classico"><a href="#" class="mm-troca-estilo" title="Trocar o estilo do menu lateral">' +
+            '<i class="fa fa-magic"></i> <span></span></a></div>');
         $(document).on('click', '.mm-troca-estilo', function (e) { e.preventDefault(); alterna(); });
         $('.mm-troca-estilo span').text(moderno() ? 'Menu clássico' : 'Menu moderno');
         if (moderno()) { monta(); marcaAtual(); }

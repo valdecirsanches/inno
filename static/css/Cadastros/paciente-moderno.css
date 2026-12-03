@@ -305,8 +305,7 @@ html.paciente-moderno #id_obs_div        { order: 47; --s: 6; }
 html.paciente-moderno #formDadosPaciente br,
 html.paciente-moderno #formComplementosPaciente br { display: none; }
 
-/* telas largas: a pesquisa entra no cabeçalho e os botões sobem para a barra de cima
-   (o espaço vazio ao lado do "Log out"), sobrando a altura toda para os dados */
+/* telas largas: a pesquisa entra no cabeçalho do paciente (os botões ficam na barra flutuante de baixo) */
 html.paciente-moderno .wrapper.wrapper-content { padding-top: 0; }
 html.paciente-moderno .pm-raiz { position: relative; }
 @media (min-width: 1200px) {
@@ -322,14 +321,6 @@ html.paciente-moderno .pm-raiz { position: relative; }
     html.paciente-moderno .pm-troca-classica { color: #8fe9d9; }
     html.paciente-moderno .pm-raiz > .ibox-title { margin-top: 6px; }
 
-    html.paciente-moderno .header.fixed {
-        top: 9px; bottom: auto; right: 250px; left: auto; padding: 5px 6px; border-radius: 14px;
-        box-shadow: 0 6px 18px rgba(15, 27, 51, .12); background: rgba(255,255,255,.9); z-index: 1001;
-    }
-    html.paciente-moderno .header.fixed .btn { padding: 6px 12px; font-size: 13px; border-radius: 10px; }
-    html.paciente-moderno .header.fixed #salvaFicha { padding: 6px 18px; }
-    html.paciente-moderno .header.fixed .pull-right { margin-left: 8px; gap: 6px; }
-    html.paciente-moderno .form-group.ibox-content.pm-raiz { padding-bottom: 24px; }
 }
 html.paciente-moderno .pm-raiz .selectize-control.form-control { height: auto; padding: 0; border: 0; background: none; box-shadow: none; }
 html.paciente-moderno .pm-raiz .tab-content .ibox-content { padding-top: 2px; }
@@ -342,8 +333,4 @@ html.paciente-moderno .pm-raiz .nav-tabs { display: inline-flex; flex-wrap: wrap
     html.paciente-moderno .pm-raiz .nav-tabs > li { flex: 1 1 45%; text-align: center; }
     html.paciente-moderno .form-group.ibox-content.pm-raiz { padding-left: 8px; padding-right: 8px; }
     html.paciente-moderno .pm-raiz > .ibox-content, html.paciente-moderno .pm-raiz > .ibox-title { padding-left: 12px; padding-right: 12px; }
-}
-/* os avisos (toastr) descem para não cobrir os botões que ficam na barra de cima */
-@media (min-width: 1200px) {
-    html.paciente-moderno #toast-container.toast-top-right { top: 66px; }
 }
