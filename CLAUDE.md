@@ -65,6 +65,7 @@ O dono do projeto fala português: responda em português.
   `node tools/testes/pacientes-sobrescritos.js` (recuperação de pacientes gravados por cima) e
   `node tools/testes/central.js` (Central do Dia, tela nova só do Inno) e
   `node tools/testes/horarios-atuais.js` (janela de horários do médico já preenchida) e
+  `node tools/testes/preferencias.js` (escolhas do usuário: menu e tela de pacientes) e
   `node tools/testes/evolution/roda.js ../appclinic ~/venv-dj/bin/python` (Evolution API e WAHA
   pelo `.env`, no AppClinic e no Inno) e `node tools/testes/evolution-reconecta.js`
   (reconexão da Evolution no "Connection Closed"),

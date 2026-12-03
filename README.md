@@ -369,13 +369,29 @@ Agenda" continua só acrescentando o que falta, como no AppClinic. O aviso e a c
 
 O usuário escolhe o estilo do menu lateral: o **clássico** (padrão, igual ao de sempre) ou o
 **moderno**. A troca fica em "Menu moderno / Menu clássico" na barra de cima e no menu do usuário,
-e é lembrada neste navegador (`localStorage` `inno_menu`). O moderno não muda o HTML do menu: só
+e é lembrada **por usuário** (desde a 2.6.1, na tabela `inno_preferencias`, criada pelo Inno na
+primeira vez como a `inno_nuvem`; `server/util/preferencias.js`, rota `POST /inno/preferencias/`
+com `chave`/`valor` de uma lista fechada). O `base.html` recebe as escolhas em `user.inno` e aplica
+a classe antes de desenhar a página (no Django `user.inno` não existe e sai vazio, igual ao Inno sem
+escolha); a escolha antiga só do navegador (`localStorage` `inno_menu`, 2.6.0) é passada uma vez
+para o usuário e apagada. No clássico, nada do moderno aparece (`.mm-extra` escondido). O moderno não muda o HTML do menu: só
 acrescenta, por JavaScript, o cartão do usuário (iniciais, clínica, versão), a busca no menu
 (Ctrl+K, Enter abre o primeiro item, Esc limpa), o título de seção, o destaque da página atual e o
 rodapé com o relógio e a volta ao clássico; o visual vem de `static/css/Base/menu-moderno.css`
 (tudo debaixo de `html.menu-moderno`). Recolhido (botão ☰), vira um trilho de ícones que abre ao
 passar o mouse. Arquivos: `static/css/Base/menu-moderno.css`, `static/javascripts/Base/menu-moderno.js`
 e três linhas no `base.html` (também no do AppClinic, para as telas continuarem iguais na comparação).
+
+## Tela de pacientes moderna (novo no Inno, 2.6.1)
+
+Na tela "Iniciar" (cadastro de pacientes) o usuário escolhe entre a tela **clássica** (padrão) e a
+**moderna** ("Experimentar a tela moderna" ao lado de "Pesquisar paciente"; "Tela clássica" volta).
+É a mesma tela, com os mesmos campos, botões e funções (`iniciar.js` não muda): a moderna só troca o
+visual (`static/css/Cadastros/paciente-moderno.css`, tudo debaixo de `html.paciente-moderno`) e
+acrescenta um cabeçalho com o paciente (iniciais, nome, prontuário, idade, sexo, convênio e o estado
+da ficha: nova, salva ou com alterações não salvas), a pesquisa em destaque, abas em botões e a barra
+de ações flutuante (`static/javascripts/Cadastros/Pacientes/paciente-moderno.js`). A escolha fica no
+usuário (`inno_preferencias`, chave `tela_paciente`). Testes: `node tools/testes/preferencias.js`.
 
 ## Diferenças em relação ao AppClinic
 

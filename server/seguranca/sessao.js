@@ -9,6 +9,7 @@ const config = require('../config');
 const db = require('../db');
 const { hashDaSessao } = require('./senhas');
 const versoes = require('../util/versoes');
+const preferencias = require('../util/preferencias');
 
 const sessao = cookieSession({
   name: 'inno_sessao',
@@ -29,6 +30,7 @@ async function carregaUsuario(id) {
   u.database = config.bancoExibido.nome;
   u.is_authenticated = true;
   u.pk = u.id;
+  u.inno = await preferencias.le(u.id);   // preferências do Inno (menu, tela de pacientes)
   return u;
 }
 

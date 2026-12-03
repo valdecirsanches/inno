@@ -201,5 +201,10 @@ html.menu-moderno body.mini-navbar:not(.body-small) .navbar-static-side:not(:hov
 html.menu-moderno body.mini-navbar:not(.body-small) .navbar-static-side:not(:hover) .mm-rodape-caixa { justify-content: center; padding: 9px 0; }
 html.menu-moderno body.mini-navbar .nav-second-level li a { padding: 7px 10px 7px 20px !important; }
 
+/* no clássico, nada do moderno aparece (o que foi acrescentado fica escondido) */
+html:not(.menu-moderno) .mm-extra,
+html:not(.menu-moderno) .mm-nada { display: none !important; }
+html:not(.menu-moderno) #side-menu li.mm-escondido { display: list-item !important; }
+
 /* troca suave entre os estilos */
 html.mm-trocando .navbar-static-side, html.mm-trocando #side-menu a { transition: all .35s ease; }

@@ -16,6 +16,9 @@
     <link href="/static/css/plugins/select2/select2.css" rel="stylesheet">
     <link href="/static/css/plugins/select2/select2-bootstrap.css" rel="stylesheet">
 
+    <!-- tela moderna (escolha do usuário) -->
+    <link href="/static/css/Cadastros/paciente-moderno.css?{{ user.release }}" rel="stylesheet">
+
 
 {% endblock %}
 
@@ -141,6 +144,9 @@
     <!-- Iniciar -->
     <script src="/static/javascripts/Cadastros/Pacientes/iniciar.js?{{ user.release }}-1" type="application/javascript"></script>
     <script src="/static/javascripts/Cadastros/Pacientes/recibo.js?{{ user.release }}-2" type="application/javascript"></script>
+
+    <!-- tela moderna (escolha do usuário) -->
+    <script src="/static/javascripts/Cadastros/Pacientes/paciente-moderno.js?{{ user.release }}" type="application/javascript"></script>
 
     <!-- Cep -->
     <script src="/static/javascripts/Base/cep.js?{{ user.release }}" type="application/javascript"></script>

@@ -2,6 +2,25 @@
   "LEIA": "Histórico de versões do AppClinic e do Inno (o mesmo arquivo nos dois). A primeira é a atual. Para uma versão nova use: node tools/versao/nova.js",
   "versoes": [
     {
+      "versao": "2.6.1",
+      "data": "03/12/2026",
+      "titulo": "Escolhas por usuário e tela de pacientes moderna",
+      "itens": [
+        {
+          "tipo": "correcao",
+          "texto": "Ao voltar do menu moderno para o clássico, a busca e o cartão do usuário ficavam na tela."
+        },
+        {
+          "tipo": "melhoria",
+          "texto": "O estilo do menu escolhido agora é lembrado por usuário: vale em qualquer computador em que ele entrar."
+        },
+        {
+          "tipo": "novo",
+          "texto": "Tela de pacientes moderna, à escolha de cada usuário (clique em 'Experimentar a tela moderna'): cabeçalho com o paciente e a situação da ficha, pesquisa em destaque e barra de ações flutuante. Mesmos campos e funções da tela de sempre, que continua disponível em 'Tela clássica'."
+        }
+      ]
+    },
+    {
       "versao": "2.6.0",
       "data": "03/12/2026",
       "titulo": "Menu lateral moderno",

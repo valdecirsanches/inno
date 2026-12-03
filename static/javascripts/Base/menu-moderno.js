@@ -9,8 +9,13 @@ var InnoMenu = (function () {
     var CHAVE = 'inno_menu';
     var montado = false;
 
-    function le() { try { return localStorage.getItem(CHAVE) || 'classico'; } catch (e) { return 'classico'; } }
-    function grava(v) { try { localStorage.setItem(CHAVE, v); } catch (e) { } }
+    function le() { return moderno() ? 'moderno' : 'classico'; }
+    // a escolha fica no usuário (servidor); o localStorage antigo (2.6.0) só serve para migrar
+    function grava(v) {
+        $.ajax({ url: '/inno/preferencias/', method: 'POST', data: { chave: 'menu', valor: v } });
+        if (window.__innoPref) { window.__innoPref.menu = v; }
+        try { localStorage.removeItem(CHAVE); } catch (e) { }
+    }
     function moderno() { return document.documentElement.classList.contains('menu-moderno'); }
     function semAcento(s) { return String(s || '').toLowerCase().normalize ? String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '') : String(s || '').toLowerCase(); }
 
@@ -132,6 +137,8 @@ var InnoMenu = (function () {
         $(document).on('click', '.mm-troca-estilo', function (e) { e.preventDefault(); alterna(); });
         $('.mm-troca-estilo span').text(moderno() ? 'Menu clássico' : 'Menu moderno');
         if (moderno()) { monta(); marcaAtual(); }
+        // escolha antiga só deste navegador: passa a ser do usuário
+        if (window.__innoPref && window.__innoPref.menuDoNavegador) { grava(window.__innoPref.menuDoNavegador); }
         $(document).on('keydown', function (e) {
             if ((e.ctrlKey || e.metaKey) && (e.key === 'k' || e.key === 'K') && moderno()) {
                 e.preventDefault();

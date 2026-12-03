@@ -80,6 +80,13 @@ module.exports = function (app) {
 
   // PasswordChangeView: PUT faz o mesmo que POST (ProcessFormView.put)
   app.all('/mudar_senha/', (req, res, next) => (req.method === 'PUT' ? (req.method = 'POST', next()) : next()));
+  // preferências do usuário no Inno (estilo do menu e da tela de pacientes)
+  app.post('/inno/preferencias/', a(async (req, res) => {
+    const chave = String(req.POST.get('chave') || ''), valor = String(req.POST.get('valor') || '');
+    const ok = await require('../util/preferencias').grava(req.user.id, chave, valor);
+    res.status(ok ? 200 : 400).json(ok ? { success: true } : { erro: 'preferência inválida' });
+  }));
+
   app.post('/mudar_senha/', a(async (req, res) => {
     const antiga = req.POST.get('old_password', '');
     const nova1 = req.POST.get('new_password1', '');

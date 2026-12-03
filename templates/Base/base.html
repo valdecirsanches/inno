@@ -45,7 +45,16 @@
     <link href="/static/css/style.css" rel="stylesheet">
     <!-- menu lateral: estilo escolhido pelo usuário (moderno ou clássico), aplicado antes de desenhar a página -->
     <link href="/static/css/Base/menu-moderno.css?{{ user.release }}" rel="stylesheet">
-    <script>try { if (localStorage.getItem('inno_menu') === 'moderno') { document.documentElement.className += ' menu-moderno'; } } catch (e) { }</script>
+    <script>
+    // estilo do menu escolhido pelo usuário (guardado no servidor, vale em qualquer computador)
+    window.__innoPref = { menu: '{{ user.inno.menu }}', tela_paciente: '{{ user.inno.tela_paciente }}' };
+    (function () {
+        var m = window.__innoPref.menu;
+        if (!m) { try { m = localStorage.getItem('inno_menu') || ''; } catch (e) { m = ''; } window.__innoPref.menuDoNavegador = m; }
+        if (m === 'moderno') { document.documentElement.className += ' menu-moderno'; }
+        if (window.__innoPref.tela_paciente === 'moderna') { document.documentElement.className += ' paciente-moderno'; }
+    })();
+    </script>
 
 
 
