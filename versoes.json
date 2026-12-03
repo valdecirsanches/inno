@@ -2,6 +2,25 @@
   "LEIA": "Histórico de versões do AppClinic e do Inno (o mesmo arquivo nos dois). A primeira é a atual. Para uma versão nova use: node tools/versao/nova.js",
   "versoes": [
     {
+      "versao": "2.7.16",
+      "data": "03/12/2026",
+      "titulo": "Atendimento: painel do dia e início e fim da consulta sem confusão",
+      "itens": [
+        {
+          "tipo": "novo",
+          "texto": "Atendimentos (visual moderno): painel do dia com o próximo paciente e o tempo de espera, a sala de espera e o progresso do dia; o botão Iniciar atendimento já aparece no destaque."
+        },
+        {
+          "tipo": "melhoria",
+          "texto": "Encerrar a consulta agora pede confirmação (na lista e no prontuário), espera o prontuário terminar de salvar e avisa se não conseguiu encerrar."
+        },
+        {
+          "tipo": "melhoria",
+          "texto": "Ao iniciar um paciente com outro ainda em atendimento, o sistema pergunta se deve encerrar a consulta anterior."
+        }
+      ]
+    },
+    {
       "versao": "2.7.15",
       "data": "03/12/2026",
       "titulo": "Uso do visual moderno: entradas e saídas",

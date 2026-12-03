@@ -90,6 +90,18 @@
 
 {% block container_corpo %}
     <input type="hidden" id="data" value="{{ data }}">
+    {# visual moderno: painel do dia (listaAtendimento.js preenche com os dados da lista) #}
+    <div class="prm-extra-moderno atd-painel" id="atdPainel">
+        <div class="atd-card atd-proximo atd-vazio" id="atdProximo"></div>
+        <div class="atd-card atd-sala">
+            <div class="atd-rotulo"><i class="fa fa-users"></i> Sala de espera <span class="atd-cont" id="atdEsperaN"></span></div>
+            <ul class="atd-lista" id="atdEspera"></ul>
+        </div>
+        <div class="atd-card atd-progresso">
+            <div class="atd-anel" id="atdAnel"></div>
+            <div class="atd-prog" id="atdProgressoTxt"></div>
+        </div>
+    </div>
     <div class="row">
         <div class="col-lg-12" id="col_agenda">
             <div class="ibox float-e-margins prm-lista-atd" id="panel_atendimento">

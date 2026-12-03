@@ -320,19 +320,54 @@ function IniciaAtendamento(consulta){
 }
 
 
+/* Encerrar a consulta sem confusão (Inno, 2.7.16): confirma com o nome e o tempo, salva antes o
+   campo que estava sendo digitado e espera o prontuário terminar de gravar; avisa se a ficha do
+   paciente tem alterações não salvas e se o encerramento falhar. */
 function EncerraAtendimento(){
-       $.ajax({
-        url: '/agenda/consultas/StatusConsulta',
-        data: {
-            'consulta': $('#id_fk_consulta_atual').val(),
-            'status': 'ATENDIDO'
-        },
-        method: 'GET',
-    }).success(function Ret(data){
-        if (data.success){
-            window.location = window.location.pathname;
-        }
-    });
+    var nome = $.trim($('#nome_cab').text()) || 'este paciente';
+    var tempo = $.trim($('#time-container').text());
+    var esc = function (t) { return $('<div>').text(t).html(); };
+    // o campo em edição grava no "sair do campo": força agora
+    var ativo = document.activeElement;
+    if (ativo && /^(TEXTAREA|INPUT|SELECT)$/.test(ativo.tagName)) { $(ativo).trigger('blur'); }
+    if (typeof Fichas !== 'undefined' && Fichas.suja('pacienteAtendimento')) {
+        swal({ title: 'Cadastro do paciente não salvo',
+            html: 'O cadastro de <b>' + esc(nome) + '</b> tem alterações que ainda não foram salvas.<br>Salve (ou descarte) antes de encerrar a consulta.',
+            type: 'warning', confirmButtonText: 'Abrir o cadastro' }).then(function () { if (typeof Cadastro === 'function') { Cadastro(); } }, function () { });
+        return;
+    }
+    swal({
+        title: 'Encerrar a consulta?',
+        html: '<b>' + esc(nome) + '</b>' + (tempo && tempo !== '00:00' ? '<br>tempo de consulta: <b>' + esc(tempo) + '</b>' : '') +
+              '<br><br>O que foi escrito no prontuário fica salvo e a consulta passa para <b>Atendido</b>.',
+        type: 'question',
+        showCancelButton: true,
+        confirmButtonText: 'Encerrar consulta',
+        cancelButtonText: 'Continuar atendendo',
+        confirmButtonColor: '#ed5565',
+    }).then(function () {
+        var inicio = Date.now();
+        swal({ title: 'Salvando o prontuário…', text: 'Só um instante.', showConfirmButton: false, allowOutsideClick: false });
+        (function espera() {
+            // espera o que ainda está sendo gravado (até 10 s)
+            if ($.active > 0 && Date.now() - inicio < 10000) { setTimeout(espera, 200); return; }
+            $.ajax({
+                url: '/agenda/consultas/StatusConsulta',
+                data: { 'consulta': $('#id_fk_consulta_atual').val(), 'status': 'ATENDIDO' },
+                method: 'GET',
+            }).success(function Ret(data){
+                if (data.success){
+                    try { sessionStorage.setItem('inno_consulta_encerrada', nome); } catch (e) { }
+                    window.location = window.location.pathname;
+                } else {
+                    swal('A consulta NÃO foi encerrada', 'O sistema não confirmou o encerramento. Tente de novo.', 'error');
+                }
+            }).fail(function (xhr) {
+                if (xhr && xhr.status === 401) { return; }   // sessão expirada: o aviso é do baseService
+                swal('A consulta NÃO foi encerrada', 'Houve uma falha de comunicação (' + ((xhr && xhr.status) || 'sem conexão') + '). O que foi escrito continua salvo; tente encerrar de novo.', 'error');
+            });
+        })();
+    }, function () { });
 }
 
 function ImprimeProntuario() {

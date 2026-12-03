@@ -489,6 +489,26 @@ selecionada e da área da prescrição ficam as originais, na Agenda, na lista d
 no prontuário. O moderno muda só tamanho, espaço e cantos (e o menu e o cabeçalho da página).
 Ao mexer no visual moderno, confira as cores das duas versões com `getComputedStyle`.
 
+## Início e fim da consulta sem confusão e painel do dia (2.7.16)
+
+Nos dois visuais (a favor do usuário; está em "Diferenças em relação ao AppClinic"):
+- **Iniciar Atendimento** (lista e painel) com outro paciente ainda "em atendimento": pergunta se
+  encerra aquele antes ("Encerrar Fulano e iniciar"), ou deixa iniciar sem encerrar (link).
+- **Encerrar** na lista: confirmação com o nome; aviso de sucesso; se o servidor não confirmar ou
+  a conexão falhar, avisa que a consulta NÃO foi encerrada (antes, nada aparecia).
+- **Encerrar Consulta** no prontuário: confirmação com o nome e o tempo de consulta; antes de
+  encerrar, faz o campo em edição gravar (blur) e espera os pedidos em andamento (`$.active`, até
+  10 s); se o cadastro do paciente tem alterações não salvas (Fichas `pacienteAtendimento`), pede
+  para salvar antes; erro avisa que não encerrou. Na volta à lista, aviso "Consulta de Fulano
+  encerrada" (`sessionStorage`).
+
+No visual moderno, a lista ganha o **painel do dia** (`#atdPainel`, `prm-extra-moderno`, preenchido
+por `PainelDoDia` com os dados de `TabelaMedico`): próximo paciente (o primeiro AGUARDANDO por
+chegada, com o tempo de espera ao vivo e o botão "Iniciar atendimento", que faz o mesmo que o da
+linha), sala de espera (até 6, tempo em verde/âmbar/vermelho com 20 e 40 min) e progresso do dia
+(atendidos sobre agendados + encaixes + balcão, e quem está em atendimento). Os botões da linha
+ganham ícones e o "Encerrar" fica mais afastado do "Continuar"; as cores são as de sempre.
+
 ## Uso do visual moderno e histórico de entradas e saídas (2.7.15, só do Inno)
 
 `server/util/uso-visual.js` + `templates/Inno/uso-visual.html`, página `/inno/visual/` (dados em
@@ -539,6 +559,10 @@ branco, com margem e 4x maior (448x488) para não ficar borrada. A `neuro100.png
 impressos e no campo `logo` do `agenda_texto`.
 
 ## Diferenças em relação ao AppClinic
+
+- **Iniciar e encerrar consulta (2.7.16):** o Inno confirma antes de encerrar (lista e prontuário),
+  avisa se não encerrou, espera o prontuário gravar antes de encerrar e pergunta ao iniciar um
+  paciente quando outro ainda está em atendimento. O AppClinic encerra com um clique, sem aviso.
 
 O Inno reproduz até os erros do AppClinic, porque as telas contam com eles. As exceções, todas a favor do usuário:
 
