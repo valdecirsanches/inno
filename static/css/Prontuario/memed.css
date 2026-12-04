@@ -298,9 +298,6 @@ html.prontuario-moderno .memed-corrige .modal-header {
 html.prontuario-moderno .memed-corrige .modal-header .close { color: #fff; opacity: .7; text-shadow: none; }
 html.prontuario-moderno .memed-corrige .modal-icon { color: #5eead4; }
 html.prontuario-moderno .memed-corrige .memed-corrige-sub { color: #c6d2e3; }
-html.prontuario-moderno .memed-corrige .btn-primary {
-    background: linear-gradient(135deg, #14b8a6, #0d9488); border-color: transparent; box-shadow: 0 6px 16px rgba(13, 148, 136, .3);
-}
 
 .memed-atd .memed-estado {
     margin-top: 10px;

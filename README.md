@@ -489,6 +489,16 @@ selecionada e da área da prescrição ficam as originais, na Agenda, na lista d
 no prontuário. O moderno muda só tamanho, espaço e cantos (e o menu e o cabeçalho da página).
 Ao mexer no visual moderno, confira as cores das duas versões com `getComputedStyle`.
 
+## Botões transparentes no visual moderno (2.7.19, decisão do dono)
+
+Em `Base/menu-moderno.css`, todos os `.btn` do visual moderno ficam transparentes: borda, texto e
+um fundo leve (8%) na cor do botão no clássico (`--b`: primary #1ab394, success #1c84c6, info
+#23c6c8, warning #f8ac59, danger #ed5565, default, white); ao passar o mouse ou focar, enchem com
+a cor cheia e sobem 1 px; no clique, afundam. Em fundo escuro (`.page-heading`, destaque do
+próximo paciente, cabeçalho de janela) o texto fica branco sobre o vidro da cor. Os estilos
+antigos que pintavam botões por conta própria (barra da tela Iniciar, janela da Memed, topo do
+prontuário) passaram a usar este. É a exceção, pedida pelo dono, à regra das cores (CLAUDE.md).
+
 ## Data da agenda no título (2.7.18)
 
 Nos dois visuais, a data da agenda aberta fica na mesma linha do título "Agenda de Consultas"

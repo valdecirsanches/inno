@@ -116,18 +116,10 @@ html.paciente-moderno .header.fixed {
 }
 html.paciente-moderno .header.fixed .row { margin: 0; display: flex; align-items: center; gap: 8px; }
 html.paciente-moderno .header.fixed .pull-right { float: none !important; display: flex; gap: 8px; margin-left: 18px; }
-html.paciente-moderno .header.fixed .btn {
-    border-radius: 12px; padding: 9px 16px; font-weight: 600; border: 0; margin: 0;
-    background: #eef2f7; color: #1f2d3d; box-shadow: none; transition: transform .12s, box-shadow .12s, background .12s;
-}
-html.paciente-moderno .header.fixed .btn:hover { background: #e2e8f0; transform: translateY(-1px); }
+/* botões da barra: o estilo transparente de Base/menu-moderno.css (2.7.19), só o tamanho aqui */
+html.paciente-moderno .header.fixed .btn { border-radius: 12px; padding: 8px 16px; margin: 0; }
 html.paciente-moderno .header.fixed .btn.disabled { opacity: .45; }
-html.paciente-moderno .header.fixed #salvaFicha {
-    color: #fff; background: linear-gradient(135deg, #14b8a6, #0ea5e9); box-shadow: 0 8px 20px rgba(14, 165, 233, .35); padding: 9px 22px;
-}
-html.paciente-moderno .header.fixed #salvaFicha:hover { filter: brightness(1.05); }
-html.paciente-moderno .header.fixed #novaFicha { color: #0f766e; background: #e6fbf6; }
-html.paciente-moderno .header.fixed #salvaFicha kbd { background: rgba(255,255,255,.25); border: 0; font-size: 10px; margin-left: 6px; box-shadow: none; }
+html.paciente-moderno .header.fixed #salvaFicha kbd { background: rgba(26,179,148,.15); color: inherit; border: 0; font-size: 10px; margin-left: 6px; box-shadow: none; }
 html.paciente-moderno body.mini-navbar .header.fixed { max-width: calc(100% - 130px); }
 html.paciente-moderno .pm-raiz .nav-tabs > li > a::before { font-family: FontAwesome; margin-right: 7px; font-weight: normal; }
 html.paciente-moderno .pm-raiz .nav-tabs > li > a[href="#endereco"]::before { content: "\f041"; }

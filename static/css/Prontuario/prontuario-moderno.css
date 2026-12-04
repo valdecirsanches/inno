@@ -43,10 +43,7 @@ html.prontuario-moderno .page-heading .breadcrumb > li strong { color: #ffffff; 
 html.prontuario-moderno .page-heading .breadcrumb > li + li::before { color: rgba(198, 210, 227, .45); }
 html.prontuario-moderno #time-container { color: #7dd3fc; text-shadow: 0 0 18px rgba(125, 211, 252, .45); }
 html.prontuario-moderno #EncerraAtendimento { border-radius: 10px; }
-html.prontuario-moderno .page-heading .btn-default,
-html.prontuario-moderno .page-heading .btn-white {
-    background: rgba(255,255,255,.12); color: #fff; border-color: rgba(255,255,255,.25); border-radius: 10px;
-}
+/* botões do topo: o estilo transparente de Base/menu-moderno.css (2.7.19) */
 
 /* ---------- cartões ---------- */
 html.prontuario-moderno .wrapper-content .ibox-content,
