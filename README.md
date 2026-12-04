@@ -489,6 +489,13 @@ selecionada e da área da prescrição ficam as originais, na Agenda, na lista d
 no prontuário. O moderno muda só tamanho, espaço e cantos (e o menu e o cabeçalho da página).
 Ao mexer no visual moderno, confira as cores das duas versões com `getComputedStyle`.
 
+## Data da agenda no título (2.7.18)
+
+Nos dois visuais, a data da agenda aberta fica na mesma linha do título "Agenda de Consultas"
+(`#titDataTopo`, em `Agenda/Consultas/Consultas.html` dos dois repositórios): dia da semana,
+data e a etiqueta "hoje" quando for o dia atual. Preenchida por `AgendaDataTopo()` junto com a
+data do rodapé (`#titData`); no moderno vira uma pílula clara sobre o cabeçalho escuro.
+
 ## Início e fim da consulta sem confusão e painel do dia (2.7.16)
 
 Nos dois visuais (a favor do usuário; está em "Diferenças em relação ao AppClinic"):

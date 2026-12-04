@@ -331,6 +331,7 @@ var $Medico = $("#medico").selectize({
         // inicial fica com o $(window).load, que já tem a data certa
         if (!dateData || isNaN(dateData.getTime())) { return; }
         $('#titData').html(strzero(dateData.getDate(),2)+'/'+(dateData.getMonth()+1)+'/'+dateData.getFullYear());
+        AgendaDataTopo(dateData);
         AutoAgenda(dateData, value);
         DDHLivres(dateData);
         AtualizaTabela();
@@ -373,6 +374,7 @@ var $dataAgenda = $('#datepicker_agenda').datepicker({
     var id = Medico.getValue();
     var dateData = new Date(myDate.date);
     $('#titData').html(strzero(dateData.getDate(),2)+'/'+(dateData.getMonth()+1)+'/'+dateData.getFullYear());
+    AgendaDataTopo(dateData);
     DDHLivres(dateData);
     AutoAgenda(dateData, id);
     AtualizaTabela();
@@ -1668,3 +1670,15 @@ function FormatoConvenio(value, row, index){
         '@keyframes consultaDestaque { 0%,100% { box-shadow: none; } 50% { background: #fff3cd !important; box-shadow: inset 0 0 0 2px #f8ac59; } }'
     ).appendTo('head');
 })();
+
+
+/* Data da agenda no topo, na mesma linha do título "Agenda de Consultas" (os dois visuais) */
+function AgendaDataTopo(d) {
+    try {
+        var dias = ['domingo', 'segunda', 'terça', 'quarta', 'quinta', 'sexta', 'sábado'];
+        var hoje = new Date(), ehHoje = d.toDateString() === hoje.toDateString();
+        $('#titDataTopo').html('<i class="fa fa-calendar"></i> ' + dias[d.getDay()] + ', ' +
+            strzero(d.getDate(), 2) + '/' + strzero(d.getMonth() + 1, 2) + '/' + d.getFullYear() +
+            (ehHoje ? ' <small class="agm-hoje">hoje</small>' : ''));
+    } catch (e) { }
+}

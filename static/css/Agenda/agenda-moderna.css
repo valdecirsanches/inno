@@ -186,3 +186,13 @@ html.menu-moderno #tabelaConsultas a.status:hover { transform: rotate(-20deg) sc
 /* célula da lixeira: os espaços depois do botão quebravam a linha em duas */
 html.menu-moderno #tabelaConsultas td:has(> div > a.hr_exclui) { font-size: 0 !important; white-space: nowrap; }
 html.menu-moderno #tabelaConsultas a.hr_exclui { font-size: 13px; }
+
+/* data da agenda ao lado do título (2.7.18) */
+#titDataTopo .fa { font-size: .85em; margin-right: 3px; }
+#titDataTopo .agm-hoje { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .5px; padding: 1px 7px; border-radius: 999px; background: #1ab394; color: #fff; vertical-align: 3px; }
+html.menu-moderno #titDataTopo {
+    margin-left: 14px !important; padding: 4px 14px; border-radius: 999px; font-size: 16px !important; font-weight: 700 !important;
+    color: #fff !important; background: rgba(255, 255, 255, .1); border: 1px solid rgba(255, 255, 255, .18); vertical-align: 2px;
+}
+html.menu-moderno #titDataTopo .fa { color: #5eead4; }
+html.menu-moderno #titDataTopo .agm-hoje { background: #14b8a6; }
