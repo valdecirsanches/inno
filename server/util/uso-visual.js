@@ -52,6 +52,9 @@ function garanteTabelas() {
           t.string('navegador', 40);
         });
       }
+      // sessões "fantasma" da 2.7.15 (entrada aproximada, nenhum uso, sem Logout): apaga
+      await db.knex(SESSOES).where({ entrada_aproximada: true }).whereNull('saida')
+        .whereRaw('?? = ??', ['entrada', 'ultimo']).del().catch(() => {});
     })().catch((e) => { pronta = null; throw e; });
   }
   return pronta;
@@ -132,7 +135,9 @@ function middleware(req, res, next) {
       const antes = agora.get(u.id);
       const carimbo = db.agora().slice(0, 19);
       agora.set(u.id, { quando: Date.now(), carimbo, visual, url: ehTela ? url : ((antes && antes.url) || ''), ip: ipDe(req) });
-      if (!req.session.sid) req.session.sid = novoSid();   // sessão de antes desta versão
+      // sessão de antes do registro: um identificador fixo por usuário e dia (a tela faz vários
+      // pedidos ao mesmo tempo e um sid sorteado em cada um abria várias sessões "fantasma")
+      if (!req.session.sid) req.session.sid = `aprox-${u.id}-${carimbo.slice(0, 10)}`;
       const sid = req.session.sid;
       let p = pendente.get(sid);
       if (!p) { p = { sid, id: u.id, visual, ultimo: carimbo, pedidos: 0, gravado: 0, ip: ipDe(req), navegador: navegadorDe(req) }; pendente.set(sid, p); }

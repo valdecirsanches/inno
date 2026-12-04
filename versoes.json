@@ -2,6 +2,21 @@
   "LEIA": "Histórico de versões do AppClinic e do Inno (o mesmo arquivo nos dois). A primeira é a atual. Para uma versão nova use: node tools/versao/nova.js",
   "versoes": [
     {
+      "versao": "2.7.17",
+      "data": "04/12/2026",
+      "titulo": "Uso do visual moderno ao vivo",
+      "itens": [
+        {
+          "tipo": "melhoria",
+          "texto": "A página Uso do visual moderno se atualiza sozinha a cada 10 segundos, sem piscar."
+        },
+        {
+          "tipo": "correcao",
+          "texto": "O histórico de entradas e saídas mostrava várias entradas repetidas de 0 minuto para quem já estava conectado na atualização; foram removidas e não se repetem."
+        }
+      ]
+    },
+    {
       "versao": "2.7.16",
       "data": "03/12/2026",
       "titulo": "Atendimento: painel do dia e início e fim da consulta sem confusão",

@@ -523,6 +523,11 @@ trocas de visual.
   primeiro acesso, marcadas como "aprox.".
 - `inno_visual_trocas`: cada troca clássico <-> moderno (gravada por `preferencias.grava`).
 - As tabelas são criadas sozinhas; falha no registro nunca atrapalha o usuário.
+- A página se atualiza sozinha a cada 10 s, em silêncio (só redesenha se algo mudou; ponto "ao
+  vivo" com a hora da última leitura; atualiza também ao voltar para a aba). (2.7.17)
+- Sessão aberta antes do registro: `sid` fixo `aprox-<usuário>-<dia>` (na 2.7.15 cada pedido
+  simultâneo sorteava um e abria sessões "fantasma" de 0 min); as fantasmas já gravadas
+  (aproximadas, sem uso e sem Logout) são apagadas ao abrir as tabelas.
 - Teste: `node tools/testes/uso-visual.js`.
 
 ## Janela do paciente da Agenda e do atendimento no visual moderno (2.7.13)

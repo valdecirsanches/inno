@@ -27,6 +27,10 @@
         .uv-saida { font-size: 11.5px; font-weight: 700; } .uv-saida.logout { color: #51637a; } .uv-saida.sem_uso { color: #b45309; } .uv-saida.conectado { color: #16a34a; }
         .uv-aprox { color: #94a3b8; font-size: 11px; }
         .uv-pc { color: #6b7a8c; font-size: 12px; }
+        .uv-vivo { display: inline-flex; align-items: center; gap: 6px; color: #16a34a !important; font-weight: 600; }
+        .uv-vivo::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: #22c55e; animation: uvPulso 2s infinite; }
+        .uv-vivo.uv-parado { color: #b45309 !important; } .uv-vivo.uv-parado::before { background: #f59e0b; animation: none; }
+        @keyframes uvPulso { 0%, 100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, .5); } 60% { box-shadow: 0 0 0 6px rgba(34, 197, 94, 0); } }
     </style>
 {% endblock %}
 
@@ -47,7 +51,7 @@
     </div>
 
     <div class="uv-bloco">
-        <h3>Situação de cada usuário <small id="uvAtualizado"></small></h3>
+        <h3>Situação de cada usuário <small id="uvAtualizado" class="uv-vivo"><span>ao vivo</span></small></h3>
         <table><thead><tr><th>Usuário</th><th>Visual escolhido</th><th>Desde</th><th>Agora</th><th>Tela atual</th><th>Último acesso</th></tr></thead>
             <tbody id="uvSituacao"></tbody></table>
     </div>
@@ -81,11 +85,22 @@
             return isNaN(m) ? '' : (m >= 60 ? Math.floor(m / 60) + ' h ' + ('0' + (m % 60)).slice(-2) + ' min' : m + ' min');
         };
         var vazio = function (n, t) { return '<tr><td colspan="' + n + '" class="uv-vazio">' + t + '</td></tr>'; };
-        function carrega() {
-            $.getJSON('/inno/visual/dados/', { dias: $('#uvDias').val() }).done(function (d) {
+        // atualização automática e silenciosa: a cada 10 s, sem aviso, sem mexer na rolagem e só
+        // redesenhando quando algo mudou
+        var anterior = '', buscando = false;
+        function carrega(forca) {
+            if (buscando) { return; }
+            buscando = true;
+            $.ajax({ url: '/inno/visual/dados/', data: { dias: $('#uvDias').val() }, dataType: 'json', global: false }).always(function () { buscando = false; })
+            .fail(function () { $('#uvAtualizado').addClass('uv-parado').attr('title', 'sem conexão: tentando de novo'); })
+            .done(function (d) {
+                var hora = br(d.agora).slice(11);
+                $('#uvAtualizado').removeClass('uv-parado').attr('title', 'atualiza sozinho a cada 10 s; última: ' + hora).find('span').text('ao vivo · ' + hora);
+                var chave = JSON.stringify([d.resumo, d.situacao, d.sessoes, d.trocas, $('#uvVisual').val()]);
+                if (!forca && chave === anterior) { return; }
+                anterior = chave;
                 $('#uvModerno').text(d.resumo.moderno); $('#uvClassico').text(d.resumo.classico);
                 $('#uvOnline').text(d.resumo.online); $('#uvOnlineMod').text(d.resumo.online_moderno);
-                $('#uvAtualizado').text('atualizado em ' + br(d.agora) + ' (a cada 30 s)');
                 $('#uvSituacao').html(d.situacao.length ? d.situacao.map(function (s) {
                     return '<tr><td>' + quem(s.nome, s.login) + '</td><td>' + tag(s.visual) + '</td><td>' + esc(br(s.desde)) + '</td>' +
                         '<td>' + (s.online ? '<span class="uv-on">usando</span> ' + tag(s.agora_visual) : '<span class="uv-off">fora</span>') + '</td>' +
@@ -107,9 +122,10 @@
                 }).join('') : vazio(5, 'Nenhuma troca anotada ainda (o registro começou nesta versão; o "Desde" acima mostra a última troca de cada um).'));
             });
         }
-        $('#uvDias, #uvVisual').on('change', carrega);
-        carrega();
-        setInterval(function () { if (!document.hidden) { carrega(); } }, 30000);
+        $('#uvDias, #uvVisual').on('change', function () { carrega(true); });
+        carrega(true);
+        setInterval(function () { if (!document.hidden) { carrega(); } }, 10000);
+        document.addEventListener('visibilitychange', function () { if (!document.hidden) { carrega(); } });
     })();
     </script>
 {% endblock %}
