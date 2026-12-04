@@ -14,6 +14,8 @@ module.exports = {
   passos: function* () {
     yield ['GET', '/login/'];
     yield ['POST', '/login/', { corpo: { username: 'u', password: 's' } }];
+    // pesquisa de paciente com as palavras do nome fora de ordem (2.7.20)
+    for (const pac of ['ana souza', 'souza ana', 'paula ana de', 'ana xyz']) yield ['GET', `/cadastros/paciente/LocalizaPaciente/?pac=${encodeURIComponent(pac)}`];
     const rotas = fs.readFileSync(process.env.ROTAS || '/tmp/django.txt', 'utf8').trim().split('\n')
       .map((l) => l.split('  [')[0].replace(/<[^>]+>/g, '1').replace(/\^|\$/g, ''))
       .filter((p) => !/^\/(admin|static|media)\//.test(p) && !/^\/(login|logout)/.test(p));

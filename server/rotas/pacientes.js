@@ -93,8 +93,13 @@ module.exports = function (app) {
       db.likeNumero(q, db.coluna(P, 'codigo'), `%${escapaLike(pac)}%`);
       q.orderBy(db.coluna(P, 'codigo'));
     } else {
+      // nome com as palavras em qualquer ordem e posição: "diego sanches" acha "Diego João Sanches"
+      // (cada palavra tem de estar no nome; com uma palavra só, é a pesquisa de sempre)
+      const palavras = String(pac).trim().split(/\s+/).filter(Boolean);
       q.where((w) => {
-        db.like(w, db.coluna(P, 'paciente'), `%${escapaLike(pac)}%`);
+        w.where((nome) => {
+          for (const pal of (palavras.length ? palavras : [pac])) db.like(nome, db.coluna(P, 'paciente'), `%${escapaLike(pal)}%`);
+        });
         db.like(w, db.coluna(P, 'cpf'), `${escapaLike(pac)}%`, { ou: true });
       });
       q.orderBy(db.coluna(P, 'paciente'));

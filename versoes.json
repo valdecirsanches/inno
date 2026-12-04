@@ -2,6 +2,17 @@
   "LEIA": "Histórico de versões do AppClinic e do Inno (o mesmo arquivo nos dois). A primeira é a atual. Para uma versão nova use: node tools/versao/nova.js",
   "versoes": [
     {
+      "versao": "2.7.20",
+      "data": "04/12/2026",
+      "titulo": "Pesquisa de paciente mais esperta",
+      "itens": [
+        {
+          "tipo": "melhoria",
+          "texto": "Pesquisa de paciente: as palavras do nome podem vir em qualquer ordem e pular nomes do meio; diego sanches acha Diego João Sanches (no Iniciar, no Histórico e na Agenda)."
+        }
+      ]
+    },
+    {
       "versao": "2.7.19",
       "data": "04/12/2026",
       "titulo": "Botões no estilo moderno",

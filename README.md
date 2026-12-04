@@ -489,6 +489,14 @@ selecionada e da área da prescrição ficam as originais, na Agenda, na lista d
 no prontuário. O moderno muda só tamanho, espaço e cantos (e o menu e o cabeçalho da página).
 Ao mexer no visual moderno, confira as cores das duas versões com `getComputedStyle`.
 
+## Pesquisa de paciente com as palavras em qualquer ordem (2.7.20)
+
+`LocalizaPaciente` (Iniciar, Histórico e Agenda), no Inno e no AppClinic (`Cadastros/Pacientes/ajax.py`):
+com mais de uma palavra, cada palavra tem de estar no nome, em qualquer ordem e posição
+("diego sanches" acha "Diego João Sanches"; "sanches diego" também). Uma palavra só, código e
+CPF continuam como antes. Teste: `node tools/testes/pesquisa-paciente.js`; o `roteiro.js` da
+comparação tem 4 pesquisas assim.
+
 ## Botões transparentes no visual moderno (2.7.19, decisão do dono)
 
 Em `Base/menu-moderno.css`, todos os `.btn` do visual moderno ficam transparentes: borda, texto e
