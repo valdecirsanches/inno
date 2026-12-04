@@ -560,6 +560,9 @@ trocas de visual.
   para quem está no AppClinic (sessão sem saída com acesso nos últimos 6 min). Antes, quem
   entrava pelo AppClinic não aparecia em lugar nenhum. As tabelas são criadas pelo Inno; sem elas
   o AppClinic não grava nada.
+- **Diagnóstico (2.7.22):** os erros do registro não são mais engolidos em silêncio: vão para o
+  log do servidor (`[uso-visual] ...`) e para o quadro "Funcionamento do registro" da página
+  (processo, logins, gravações, logouts, sessões de hoje no banco e os 20 últimos erros).
 - Teste: `node tools/testes/uso-visual.js` e `node tools/testes/uso-appclinic.js ../appclinic ~/venv-dj/bin/python`.
 
 ## Janela do paciente da Agenda e do atendimento no visual moderno (2.7.13)

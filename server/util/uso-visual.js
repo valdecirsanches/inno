@@ -21,6 +21,17 @@ const INATIVO_MS = 30 * 60 * 1000;   // sem uso por 30 min: saiu (fechou o naveg
 const GRAVA_A_CADA_MS = 60 * 1000;
 const ONLINE_MS = 5 * 60 * 1000;
 
+// diagnóstico do registro (mostrado na página /inno/visual/ e no log do servidor)
+const diag = { processo: process.pid, inicio: null, gravacoes: 0, logins: 0, saidas: 0, erros: [] };
+function anotaErro(onde, e, extra) {
+  const msg = `${onde}: ${(e && (e.sqlMessage || e.message)) || e}`.slice(0, 300);
+  diag.erros.unshift({ quando: require('../db').agora().slice(0, 19), msg, extra: extra || '' });
+  if (diag.erros.length > 20) diag.erros.length = 20;
+  console.warn('[uso-visual] ' + msg + (extra ? ' (' + extra + ')' : ''));
+}
+
+try { diag.inicio = require('../db').agora().slice(0, 19); } catch (e) { diag.inicio = new Date().toISOString().slice(0, 19); }
+
 let pronta = null;
 function garanteTabelas() {
   if (!pronta) {
@@ -60,7 +71,7 @@ function garanteTabelas() {
       // sessões "fantasma" da 2.7.15 (entrada aproximada, nenhum uso, sem Logout): apaga
       await db.knex(SESSOES).where({ entrada_aproximada: true }).whereNull('saida')
         .whereRaw('?? = ??', ['entrada', 'ultimo']).del().catch(() => {});
-    })().catch((e) => { pronta = null; throw e; });
+    })().catch((e) => { pronta = null; anotaErro('criar as tabelas', e); throw e; });
   }
   return pronta;
 }
@@ -74,7 +85,7 @@ async function registraTroca(req, anterior, novo) {
     if (!req.user || !req.user.id || anterior === novo) return;
     await garanteTabelas();
     await db.knex(TROCAS).insert({ id_usuario: req.user.id, visual: novo, anterior: anterior || 'classico', quando: db.agora().slice(0, 19), ip: ipDe(req) });
-  } catch (e) { /* não atrapalha a troca */ }
+  } catch (e) { anotaErro('anotar troca de visual', e); /* não atrapalha a troca */ }
 }
 
 // último acesso de cada usuário (memória) e o que ainda falta gravar de cada sessão
@@ -90,6 +101,9 @@ function navegadorDe(req) {
 const novoSid = () => require('crypto').randomBytes(12).toString('hex');
 
 async function grava(p, entrada) {
+  try { await gravaSemDiag(p, entrada); diag.gravacoes++; } catch (e) { anotaErro('gravar sessão', e, `usuário ${p.id}`); throw e; }
+}
+async function gravaSemDiag(p, entrada) {
   await garanteTabelas();
   const n = await db.knex(SESSOES).where('sid', p.sid)
     .update({ ultimo: p.ultimo, visual: p.visual, pedidos: db.knex.raw('pedidos + ?', [p.pedidos]) });
@@ -111,7 +125,8 @@ async function abreSessao(req, u) {
     const p = { sid, id: u.id, visual, ultimo: carimbo, pedidos: 1, gravado: 0, ip: ipDe(req), navegador: navegadorDe(req) };
     pendente.set(sid, p);
     await grava(p, carimbo);
-  } catch (e) { /* não atrapalha o login */ }
+    diag.logins++;
+  } catch (e) { anotaErro('abrir sessão no login', e, `usuário ${u && u.id}`); /* não atrapalha o login */ }
 }
 
 /** Logout: fecha a sessão (chamada antes do sai()) */
@@ -126,7 +141,8 @@ async function fechaSessao(req) {
     await garanteTabelas();
     const carimbo = db.agora().slice(0, 19);
     await db.knex(SESSOES).where('sid', sid).update({ saida: carimbo, ultimo: carimbo, como_saiu: 'logout' });
-  } catch (e) { /* não atrapalha a saída */ }
+    diag.saidas++;
+  } catch (e) { anotaErro('fechar sessão no logout', e); /* não atrapalha a saída */ }
 }
 
 /** middleware: anota o acesso de quem está logado (depois do carregamento do usuário) */
@@ -149,7 +165,7 @@ function middleware(req, res, next) {
       p.ultimo = carimbo; p.visual = visual; p.pedidos += 1;
       if (Date.now() - p.gravado >= GRAVA_A_CADA_MS) grava(p).catch(() => {});
     }
-  } catch (e) { /* nunca atrapalha */ }
+  } catch (e) { anotaErro('anotar acesso', e); /* nunca atrapalha */ }
   next();
 }
 // o que ficou sem gravar (a cada minuto e ao desligar); sessões paradas saem da memória
@@ -202,7 +218,11 @@ async function relatorio(dias) {
   }).filter((s) => s.ativo || s.online || s.visual === 'moderno')
     .sort((a, b) => (b.online - a.online) || (a.visual === b.visual ? a.nome.localeCompare(b.nome) : (a.visual === 'moderno' ? -1 : 1)));
 
+  const hojeIni = db.agora().slice(0, 10) + ' 00:00:00';
+  const [{ n: sessoesHoje }] = await db.knex(SESSOES).where('ultimo', '>=', hojeIni).count({ n: '*' });
   return {
+    registro: { processo: diag.processo, desde: diag.inicio, gravacoes: diag.gravacoes, logins: diag.logins, saidas: diag.saidas,
+      sessoes_abertas_na_memoria: pendente.size, sessoes_hoje_no_banco: Number(sessoesHoje), erros: diag.erros },
     agora: db.agora().slice(0, 19),
     resumo: {
       moderno: situacao.filter((s) => s.visual === 'moderno').length,

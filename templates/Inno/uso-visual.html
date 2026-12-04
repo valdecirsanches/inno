@@ -27,6 +27,7 @@
         .uv-saida { font-size: 11.5px; font-weight: 700; } .uv-saida.logout { color: #51637a; } .uv-saida.sem_uso { color: #b45309; } .uv-saida.conectado { color: #16a34a; }
         .uv-aprox { color: #94a3b8; font-size: 11px; }
         .uv-pc { color: #6b7a8c; font-size: 12px; }
+        .uv-erro { margin-top: 6px; padding: 6px 10px; border-radius: 8px; background: #fef2f2; color: #991b1b; font-size: 12px; font-family: monospace; }
         .uv-tag.uv-sis-inno { background: #eef2ff; color: #3730a3; } .uv-tag.uv-sis-app { background: #fff7ed; color: #9a3412; }
         .uv-vivo { display: inline-flex; align-items: center; gap: 6px; color: #16a34a !important; font-weight: 600; }
         .uv-vivo::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: #22c55e; animation: uvPulso 2s infinite; }
@@ -63,6 +64,12 @@
             <select id="uvVisual" class="uv-filtro" style="margin-right:8px"><option value="">todos os visuais</option><option value="moderno">só visual moderno</option><option value="classico">só visual clássico</option></select></h3>
         <table><thead><tr><th>Usuário</th><th>Entrada</th><th>Saída</th><th>Como saiu</th><th>Tempo</th><th>Sistema</th><th>Visual</th><th>Computador</th></tr></thead>
             <tbody id="uvSessoes"></tbody></table>
+    </div>
+
+    <div class="uv-bloco" id="uvRegistro">
+        <h3>Funcionamento do registro <small>para conferir se as entradas estão sendo anotadas</small></h3>
+        <div id="uvRegistroTxt" class="uv-pc"></div>
+        <div id="uvRegistroErros"></div>
     </div>
 
     <div class="uv-bloco">
@@ -120,6 +127,14 @@
                         '<td>' + duracao(x.entrada, x.saida || d.agora) + '</td><td>' + sis(x.sistema) + '</td><td>' + vis + '</td>' +
                         '<td class="uv-pc">' + esc(x.navegador || '') + (x.ip ? '<br>' + esc(x.ip) : '') + '</td></tr>';
                 }).join('') : vazio(8, 'Nenhuma entrada anotada neste período (o registro começou na versão 2.7.15; o do AppClinic, na 2.7.21).'));
+                var g = d.registro || {};
+                $('#uvRegistroTxt').html('Processo do servidor <b>' + esc(g.processo) + '</b> (no ar desde ' + esc(br(g.desde)) + '): ' +
+                    '<b>' + esc(g.logins) + '</b> logins anotados, <b>' + esc(g.gravacoes) + '</b> gravações, <b>' + esc(g.saidas) + '</b> logouts; ' +
+                    '<b>' + esc(g.sessoes_hoje_no_banco) + '</b> sessões com acesso hoje no banco; ' +
+                    (g.erros && g.erros.length ? '<b style="color:#b91c1c">' + g.erros.length + ' erro(s)</b>' : '<b style="color:#16a34a">nenhum erro</b>') + '.');
+                $('#uvRegistroErros').html((g.erros || []).map(function (e) {
+                    return '<div class="uv-erro">' + esc(br(e.quando)) + ' · ' + esc(e.msg) + (e.extra ? ' <small>(' + esc(e.extra) + ')</small>' : '') + '</div>';
+                }).join(''));
                 $('#uvTrocas').html(d.trocas.length ? d.trocas.map(function (x) {
                     return '<tr><td>' + esc(br(x.quando)) + '</td><td>' + quem(x.usuario, x.login) + '</td><td>' + tag(x.de) + '</td><td>' + tag(x.para) + '</td><td>' + esc(x.ip) + '</td></tr>';
                 }).join('') : vazio(5, 'Nenhuma troca anotada ainda (o registro começou nesta versão; o "Desde" acima mostra a última troca de cada um).'));

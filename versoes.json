@@ -2,6 +2,17 @@
   "LEIA": "Histórico de versões do AppClinic e do Inno (o mesmo arquivo nos dois). A primeira é a atual. Para uma versão nova use: node tools/versao/nova.js",
   "versoes": [
     {
+      "versao": "2.7.22",
+      "data": "04/12/2026",
+      "titulo": "Uso do visual moderno: diagnóstico do registro",
+      "itens": [
+        {
+          "tipo": "melhoria",
+          "texto": "A página Uso do visual moderno mostra se as entradas estão sendo anotadas e, se houver falha, a mensagem do erro."
+        }
+      ]
+    },
+    {
       "versao": "2.7.21",
       "data": "04/12/2026",
       "titulo": "Entradas e saídas também pelo AppClinic",
