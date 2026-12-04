@@ -553,7 +553,14 @@ trocas de visual.
 - Sessão aberta antes do registro: `sid` fixo `aprox-<usuário>-<dia>` (na 2.7.15 cada pedido
   simultâneo sorteava um e abria sessões "fantasma" de 0 min); as fantasmas já gravadas
   (aproximadas, sem uso e sem Logout) são apagadas ao abrir as tabelas.
-- Teste: `node tools/testes/uso-visual.js`.
+- **AppClinic também (2.7.21):** `appClinic/uso_sessoes.py` (middleware + sinais de login/logout
+  do Django) grava nas mesmas `inno_sessoes`, com `sistema = 'AppClinic'` (visual sempre clássico),
+  último acesso no máximo 1 vez por minuto. A página mostra a coluna Sistema (Inno/AppClinic),
+  o "Último login" de cada usuário (`last_login`, gravado pelos dois sistemas) e "usando" também
+  para quem está no AppClinic (sessão sem saída com acesso nos últimos 6 min). Antes, quem
+  entrava pelo AppClinic não aparecia em lugar nenhum. As tabelas são criadas pelo Inno; sem elas
+  o AppClinic não grava nada.
+- Teste: `node tools/testes/uso-visual.js` e `node tools/testes/uso-appclinic.js ../appclinic ~/venv-dj/bin/python`.
 
 ## Janela do paciente da Agenda e do atendimento no visual moderno (2.7.13)
 

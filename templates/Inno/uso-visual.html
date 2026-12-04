@@ -27,6 +27,7 @@
         .uv-saida { font-size: 11.5px; font-weight: 700; } .uv-saida.logout { color: #51637a; } .uv-saida.sem_uso { color: #b45309; } .uv-saida.conectado { color: #16a34a; }
         .uv-aprox { color: #94a3b8; font-size: 11px; }
         .uv-pc { color: #6b7a8c; font-size: 12px; }
+        .uv-tag.uv-sis-inno { background: #eef2ff; color: #3730a3; } .uv-tag.uv-sis-app { background: #fff7ed; color: #9a3412; }
         .uv-vivo { display: inline-flex; align-items: center; gap: 6px; color: #16a34a !important; font-weight: 600; }
         .uv-vivo::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: #22c55e; animation: uvPulso 2s infinite; }
         .uv-vivo.uv-parado { color: #b45309 !important; } .uv-vivo.uv-parado::before { background: #f59e0b; animation: none; }
@@ -52,7 +53,7 @@
 
     <div class="uv-bloco">
         <h3>Situação de cada usuário <small id="uvAtualizado" class="uv-vivo"><span>ao vivo</span></small></h3>
-        <table><thead><tr><th>Usuário</th><th>Visual escolhido</th><th>Desde</th><th>Agora</th><th>Tela atual</th><th>Último acesso</th></tr></thead>
+        <table><thead><tr><th>Usuário</th><th>Visual escolhido</th><th>Desde</th><th>Agora</th><th>Tela atual</th><th>Último acesso</th><th>Último login</th></tr></thead>
             <tbody id="uvSituacao"></tbody></table>
     </div>
 
@@ -60,7 +61,7 @@
         <h3>Histórico de entradas e saídas <small>cada login, com o visual usado</small>
             <select id="uvDias" class="uv-filtro"><option value="1">hoje</option><option value="7" selected>7 dias</option><option value="30">30 dias</option><option value="90">90 dias</option></select>
             <select id="uvVisual" class="uv-filtro" style="margin-right:8px"><option value="">todos os visuais</option><option value="moderno">só visual moderno</option><option value="classico">só visual clássico</option></select></h3>
-        <table><thead><tr><th>Usuário</th><th>Entrada</th><th>Saída</th><th>Como saiu</th><th>Tempo</th><th>Visual</th><th>Computador</th></tr></thead>
+        <table><thead><tr><th>Usuário</th><th>Entrada</th><th>Saída</th><th>Como saiu</th><th>Tempo</th><th>Sistema</th><th>Visual</th><th>Computador</th></tr></thead>
             <tbody id="uvSessoes"></tbody></table>
     </div>
 
@@ -78,6 +79,7 @@
     (function () {
         var esc = function (t) { return $('<i>').text(t === null || t === undefined ? '' : t).html(); };
         var br = function (t) { t = String(t || ''); return t.length >= 16 ? t.slice(8, 10) + '/' + t.slice(5, 7) + '/' + t.slice(0, 4) + ' ' + t.slice(11, 16) : (t.length >= 10 ? t.slice(8, 10) + '/' + t.slice(5, 7) + '/' + t.slice(0, 4) : t); };
+        var sis = function (v) { return '<span class="uv-tag ' + (v === 'AppClinic' ? 'uv-sis-app' : 'uv-sis-inno') + '">' + esc(v || 'Inno') + '</span>'; };
         var tag = function (v) { return v ? '<span class="uv-tag ' + v + '">' + (v === 'moderno' ? 'Moderno' : 'Clássico') + '</span>' : ''; };
         var quem = function (n, l) { return esc(n) + (l && l !== n ? '<span class="uv-login">' + esc(l) + '</span>' : ''); };
         var duracao = function (a, b) {
@@ -103,9 +105,10 @@
                 $('#uvOnline').text(d.resumo.online); $('#uvOnlineMod').text(d.resumo.online_moderno);
                 $('#uvSituacao').html(d.situacao.length ? d.situacao.map(function (s) {
                     return '<tr><td>' + quem(s.nome, s.login) + '</td><td>' + tag(s.visual) + '</td><td>' + esc(br(s.desde)) + '</td>' +
-                        '<td>' + (s.online ? '<span class="uv-on">usando</span> ' + tag(s.agora_visual) : '<span class="uv-off">fora</span>') + '</td>' +
-                        '<td>' + esc(s.agora_tela) + '</td><td>' + esc(br(s.ultimo_acesso)) + '</td></tr>';
-                }).join('') : vazio(6, 'Nenhum usuário.'));
+                        '<td>' + (s.online ? '<span class="uv-on">usando</span> ' + (s.agora_sistema === 'AppClinic' ? sis('AppClinic') : tag(s.agora_visual)) : '<span class="uv-off">fora</span>') + '</td>' +
+                        '<td>' + esc(s.agora_tela) + '</td><td>' + esc(br(s.ultimo_acesso)) + (s.ultimo_acesso && s.ultimo_sistema === 'AppClinic' ? ' ' + sis('AppClinic') : '') + '</td>' +
+                        '<td>' + esc(br(s.ultimo_login)) + '</td></tr>';
+                }).join('') : vazio(7, 'Nenhum usuário.'));
                 var filtro = $('#uvVisual').val();
                 var ss = d.sessoes.filter(function (x) { return !filtro || x.visual === filtro || x.visual_entrada === filtro; });
                 $('#uvSessoes').html(ss.length ? ss.map(function (x) {
@@ -114,9 +117,9 @@
                     return '<tr><td>' + quem(x.usuario, x.login) + '</td>' +
                         '<td>' + esc(br(x.entrada)) + (x.entrada_aproximada ? ' <span class="uv-aprox" title="sessão aberta antes do registro começar: hora do primeiro acesso anotado">(aprox.)</span>' : '') + '</td>' +
                         '<td>' + esc(x.saida ? br(x.saida) : '—') + '</td><td><span class="uv-saida ' + x.situacao + '">' + como + '</span></td>' +
-                        '<td>' + duracao(x.entrada, x.saida || d.agora) + '</td><td>' + vis + '</td>' +
+                        '<td>' + duracao(x.entrada, x.saida || d.agora) + '</td><td>' + sis(x.sistema) + '</td><td>' + vis + '</td>' +
                         '<td class="uv-pc">' + esc(x.navegador || '') + (x.ip ? '<br>' + esc(x.ip) : '') + '</td></tr>';
-                }).join('') : vazio(7, 'Nenhuma entrada anotada neste período (o registro começou na versão 2.7.15).'));
+                }).join('') : vazio(8, 'Nenhuma entrada anotada neste período (o registro começou na versão 2.7.15; o do AppClinic, na 2.7.21).'));
                 $('#uvTrocas').html(d.trocas.length ? d.trocas.map(function (x) {
                     return '<tr><td>' + esc(br(x.quando)) + '</td><td>' + quem(x.usuario, x.login) + '</td><td>' + tag(x.de) + '</td><td>' + tag(x.para) + '</td><td>' + esc(x.ip) + '</td></tr>';
                 }).join('') : vazio(5, 'Nenhuma troca anotada ainda (o registro começou nesta versão; o "Desde" acima mostra a última troca de cada um).'));

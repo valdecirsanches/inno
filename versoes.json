@@ -2,6 +2,21 @@
   "LEIA": "Histórico de versões do AppClinic e do Inno (o mesmo arquivo nos dois). A primeira é a atual. Para uma versão nova use: node tools/versao/nova.js",
   "versoes": [
     {
+      "versao": "2.7.21",
+      "data": "04/12/2026",
+      "titulo": "Entradas e saídas também pelo AppClinic",
+      "itens": [
+        {
+          "tipo": "correcao",
+          "texto": "Quem entrava pelo sistema antigo (AppClinic) não aparecia no histórico de entradas e saídas; agora aparece, marcado como AppClinic."
+        },
+        {
+          "tipo": "melhoria",
+          "texto": "Uso do visual moderno: novas colunas Sistema (Inno ou AppClinic) e Último login, e quem está no AppClinic também aparece como usando agora."
+        }
+      ]
+    },
+    {
       "versao": "2.7.20",
       "data": "04/12/2026",
       "titulo": "Pesquisa de paciente mais esperta",

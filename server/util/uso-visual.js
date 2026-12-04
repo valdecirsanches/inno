@@ -50,7 +50,12 @@ function garanteTabelas() {
           t.integer('pedidos').notNullable().defaultTo(0);
           t.string('ip', 64);
           t.string('navegador', 40);
+          t.string('sistema', 20);
         });
+      }
+      // 2.7.21: de qual sistema veio a sessão (Inno ou AppClinic, que grava na mesma tabela)
+      if (!(await db.knex.schema.hasColumn(SESSOES, 'sistema'))) {
+        await db.knex.schema.alterTable(SESSOES, (t) => { t.string('sistema', 20); });
       }
       // sessões "fantasma" da 2.7.15 (entrada aproximada, nenhum uso, sem Logout): apaga
       await db.knex(SESSOES).where({ entrada_aproximada: true }).whereNull('saida')
@@ -90,7 +95,7 @@ async function grava(p, entrada) {
     .update({ ultimo: p.ultimo, visual: p.visual, pedidos: db.knex.raw('pedidos + ?', [p.pedidos]) });
   if (!n) {
     await db.knex(SESSOES).insert({ sid: p.sid, id_usuario: p.id, visual_entrada: p.visual, visual: p.visual,
-      entrada: entrada || p.ultimo, entrada_aproximada: !entrada, ultimo: p.ultimo, pedidos: p.pedidos, ip: p.ip, navegador: p.navegador });
+      entrada: entrada || p.ultimo, entrada_aproximada: !entrada, ultimo: p.ultimo, pedidos: p.pedidos, ip: p.ip, navegador: p.navegador, sistema: 'Inno' });
   }
   p.pedidos = 0; p.gravado = Date.now();
 }
@@ -164,7 +169,7 @@ async function relatorio(dias) {
   await garanteTabelas();
   descarrega();
   const U = 'TbUsuario', cu = (at) => db.coluna(U, at);
-  const usuarios = db.linhas(U, await db.tabela(U).select(cu('id'), cu('login'), cu('first_name'), cu('last_name'), cu('is_active')));
+  const usuarios = db.linhas(U, await db.tabela(U).select(cu('id'), cu('login'), cu('first_name'), cu('last_name'), cu('is_active'), cu('last_login')));
   const nome = new Map(usuarios.map((u) => [u.id, { login: u.login, nome: [u.first_name, u.last_name].filter(Boolean).join(' ').trim() || u.login, ativo: u.is_active }]));
   const prefs = await db.knex('inno_preferencias').where('chave', 'menu').catch(() => []);
   const pref = new Map(prefs.map((p) => [p.id_usuario, p]));
@@ -172,19 +177,27 @@ async function relatorio(dias) {
   const desde = new Date(Date.parse(hoje + 'T12:00:00Z') - (dias - 1) * 86400000).toISOString().slice(0, 10);
   const sessoes = await db.knex(SESSOES).where('ultimo', '>=', desde + ' 00:00:00').orderBy('entrada', 'desc').limit(1000);
   const trocas = await db.knex(TROCAS).orderBy('quando', 'desc').limit(300);
-  const ult = new Map();
-  for (const d of sessoes) { const k = d.id_usuario; if (!ult.has(k) || String(d.ultimo) > String(ult.get(k))) ult.set(k, d.ultimo); }
+  const ult = new Map();     // id -> a sessão com o acesso mais recente
+  for (const d of sessoes) { const k = d.id_usuario; if (!ult.has(k) || String(d.ultimo) > String(ult.get(k).ultimo)) ult.set(k, d); }
+  const agoraTxt = db.agora().slice(0, 19).replace(' ', 'T');
+  const recente = (txt, ms) => !!txt && Date.parse(String(txt).slice(0, 19).replace(' ', 'T')) >= Date.parse(agoraTxt) - ms;
   const texto = (v) => (v === null || v === undefined ? '' : String(v).slice(0, 19).replace('T', ' '));   // datas vêm como texto (dateStrings)
   const rotulo = (id) => nome.get(id) || { login: `#${id}`, nome: `usuário ${id}`, ativo: false };
 
   const situacao = usuarios.map((u) => {
-    const p = pref.get(u.id), mem = agora.get(u.id);
-    const online = !!(mem && Date.now() - mem.quando < ONLINE_MS);
+    const p = pref.get(u.id), mem = agora.get(u.id), s = ult.get(u.id);
+    const noInno = !!(mem && Date.now() - mem.quando < ONLINE_MS);
+    // no AppClinic (ou em outro servidor do Inno): sessão aberta com acesso nos últimos 5 min (gravado de minuto em minuto)
+    const noBanco = !noInno && !!(s && !s.saida && recente(s.ultimo, ONLINE_MS + GRAVA_A_CADA_MS));
+    const online = noInno || noBanco;
+    const ultimoAcesso = mem && (!s || mem.carimbo >= texto(s.ultimo)) ? mem.carimbo : (s ? texto(s.ultimo) : '');
     return {
       id: u.id, login: u.login, nome: rotulo(u.id).nome, ativo: !!u.is_active,
       visual: p && p.valor === 'moderno' ? 'moderno' : 'classico', desde: p ? texto(p.alterado_em) : '',
-      online, agora_visual: online ? mem.visual : '', agora_tela: online ? mem.url : '',
-      ultimo_acesso: mem ? mem.carimbo : texto(ult.get(u.id)),
+      online, agora_visual: noInno ? mem.visual : (noBanco ? s.visual : ''), agora_tela: noInno ? mem.url : '',
+      agora_sistema: noInno ? 'Inno' : (noBanco ? (s.sistema || 'Inno') : ''),
+      ultimo_acesso: ultimoAcesso, ultimo_sistema: s ? (s.sistema || 'Inno') : (mem ? 'Inno' : ''),
+      ultimo_login: texto(u.last_login),
     };
   }).filter((s) => s.ativo || s.online || s.visual === 'moderno')
     .sort((a, b) => (b.online - a.online) || (a.visual === b.visual ? a.nome.localeCompare(b.nome) : (a.visual === 'moderno' ? -1 : 1)));
@@ -203,7 +216,7 @@ async function relatorio(dias) {
       const ultimo = texto(x.ultimo);
       const parada = Date.parse(ultimo.replace(' ', 'T')) < Date.parse(db.agora().slice(0, 19).replace(' ', 'T')) - INATIVO_MS;
       const situacao = x.saida ? 'logout' : (parada ? 'sem_uso' : 'conectado');
-      return { usuario: rotulo(x.id_usuario).nome, login: rotulo(x.id_usuario).login, visual_entrada: x.visual_entrada, visual: x.visual,
+      return { usuario: rotulo(x.id_usuario).nome, login: rotulo(x.id_usuario).login, visual_entrada: x.visual_entrada, visual: x.visual, sistema: x.sistema || 'Inno',
         entrada: texto(x.entrada), entrada_aproximada: !!x.entrada_aproximada,
         saida: x.saida ? texto(x.saida) : (parada ? ultimo : ''), situacao, pedidos: x.pedidos, ip: x.ip, navegador: x.navegador };
     }),
