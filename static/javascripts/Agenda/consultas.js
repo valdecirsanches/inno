@@ -1691,17 +1691,19 @@ function FormatoConvenio(value, row, index){
     ).appendTo('head');
 })();
 
-/* Botão "Voltar ao paciente" (veio da ficha do paciente): volta à ficha, com o paciente e a aba
+/* Botão "Voltar ao paciente" (veio da ficha do paciente), na barra de baixo: volta à ficha, com o paciente e a aba
    Agendamentos abertos (Iniciar) ou à página anterior (Histórico) */
 (function () {
     var pac = getUrlParameter('volta_paciente');
     if (!pac) { return; }
     var de = getUrlParameter('volta') || '/cadastros/paciente/';
     var ehIniciar = /^\/cadastros\/paciente\/?$/.test(de);
-    var $b = $('<a class="btn btn-white btn-sm agm-voltar" href="#"><i class="fa fa-arrow-left"></i> <span>Voltar ao paciente</span></a>');
+    var $b = $('<a class="btn btn-white agm-voltar" href="#"><i class="fa fa-arrow-left"></i> <span>Voltar ao paciente</span></a>');
     $b.attr('href', ehIniciar ? de + '?paciente=' + encodeURIComponent(pac) + '&aba=agendamentos' : '#');
     if (!ehIniciar) { $b.on('click', function (e) { e.preventDefault(); history.back(); }); }
-    $('#titDataTopo').after($b);
+    // na barra de baixo, junto dos outros botões: sempre à vista (2.7.24)
+    var $barra = $('.header.fixed .pull-right').first();
+    if ($barra.length) { $barra.prepend($b, ' '); } else { $('#titDataTopo').after($b); }
 })();
 
 /* Data da agenda no topo, na mesma linha do título "Agenda de Consultas" (os dois visuais) */
