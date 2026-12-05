@@ -15,6 +15,13 @@ function serializaPaciente() {
 $(window).load(function() {
     ChangeIdPaciente();
     ChangeIdRecibo();
+    // voltando da Agenda (botão "Voltar ao paciente"): abre esse paciente e a aba Agendamentos
+    var volta = getUrlParameter('paciente'), aba = getUrlParameter('aba');
+    if (volta) {
+        CarregaPaciente(volta, function () { if (aba) { $('a[data-toggle="tab"][href="#' + aba + '"]').tab('show'); } }, true);
+        try { history.replaceState(null, '', window.location.pathname); } catch (e) { }
+        return;
+    }
     Fichas.ofereceRascunho('paciente', RecuperaRascunhoPaciente, function () { CarregaPaciente(''); });
 });
 
@@ -608,7 +615,8 @@ window.EventoConsulta = {
 };
 
 $tablePacienteConsulta.on('dbl-click-row.bs.table', function (e, row) {
-    get('/agenda/consultas/', {'id_medico': row.id_med, 'data': row.dt},'get');
+    // leva a consulta (para a agenda destacá-la, mesmo num período desligado) e o paciente (botão Voltar)
+    get('/agenda/consultas/', {'id_medico': row.id_med, 'data': row.dt, 'consulta': row.id, 'volta_paciente': row.paciente, 'volta': window.location.pathname}, 'get');
 });
 /* Fim BootstrapTable Consulta */
 

@@ -454,6 +454,7 @@ html.menu-moderno .btn-xs, html.menu-moderno .btn-sm { border-radius: 8px; borde
 /* em fundo escuro: o mesmo vidro, com texto claro */
 html.menu-moderno .page-heading .btn:not(.navbar-minimalize),
 html.menu-moderno .atd-proximo .btn,
+html.menu-moderno .pa-proxima .btn,
 html.menu-moderno .modal-header .btn {
     color: #fff; background: rgba(var(--b), .28); border-color: rgba(var(--b), .75); backdrop-filter: blur(6px);
 }

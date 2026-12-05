@@ -196,3 +196,7 @@ html.menu-moderno #titDataTopo {
 }
 html.menu-moderno #titDataTopo .fa { color: #5eead4; }
 html.menu-moderno #titDataTopo .agm-hoje { background: #14b8a6; }
+
+/* botão "Voltar ao paciente" ao lado da data (2.7.23) */
+.agm-voltar { margin-left: 14px; vertical-align: 3px; border-radius: 8px; font-weight: 600; }
+html.menu-moderno .page-heading .agm-voltar { color: #fff; }

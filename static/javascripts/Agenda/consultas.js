@@ -1642,35 +1642,67 @@ function FormatoConvenio(value, row, index){
 }
 
 
-/* Vindo da Central do Dia: /agenda/consultas/?data=...&id_medico=...&consulta=ID[&acao=whatsapp]
-   Quando a agenda termina de montar, rola até a consulta, destaca a linha e, com acao=whatsapp,
-   abre a janela de confirmação pelo WhatsApp dessa consulta. Sem ?consulta= não faz nada. */
+/* Vindo da Central do Dia ou da ficha do paciente: /agenda/consultas/?data=...&id_medico=...&consulta=ID
+   [&acao=whatsapp][&volta_paciente=ID&volta=/caminho/]. Quando a agenda termina de montar, rola até a
+   consulta e destaca a linha; se ela está num período desligado (chaves A, B, C), liga esse período,
+   senão a linha ficaria escondida e a agenda pareceria não ser a do paciente. Com acao=whatsapp, abre
+   a confirmação pelo WhatsApp. Sem ?consulta= não faz nada. */
 (function () {
     var alvo = getUrlParameter('consulta');
     if (!alvo) { return; }
-    var acao = getUrlParameter('acao'), feito = false;
-    $('#tabelaConsultas').on('post-body.bs.table', function () {
+    var acao = getUrlParameter('acao'), feito = false, avisou = false, inicio = Date.now();
+    function posiciona() {
         if (feito) { return; }
+        var row = $('#tabelaConsultas').bootstrapTable('getRowByUniqueId', alvo);
+        if (!row) {
+            // a agenda carrega algumas vezes ao abrir (médico, data); avisa só se não aparecer em 8 s
+            if (!avisou && Date.now() - inicio > 8000) { avisou = true; feito = true; toastr.warning('A consulta não está nesta agenda (pode ter sido remarcada ou excluída).', 'Agenda'); }
+            return;
+        }
+        var chave = $('#id_' + row.periodo);
+        if (row.periodo && chave.length && !chave.is(':checked')) {
+            var sw = window['switchery_' + row.periodo];
+            chave.prop('checked', true);
+            if (sw && sw.setPosition) { sw.setPosition(); }
+            toastr.info('O período ' + row.periodo + ' estava escondido e foi ligado para mostrar a consulta.', 'Agenda');
+            chave.trigger('change');   // redesenha a tabela; a linha aparece em seguida
+            return;
+        }
         var $tr = $('#tabelaConsultas tbody tr[data-uniqueid="' + alvo + '"]');
-        if (!$tr.length) { return; }
+        if (!$tr.length || !$tr.is(':visible')) { return; }
         feito = true;
+        clearInterval(relogio);
         setTimeout(function () {
-            var topo = $tr.offset().top - Math.max(120, $(window).height() / 3);
-            $('html, body, #page-wrapper').animate({ scrollTop: topo }, 400);
-            $tr.addClass('consulta-destacada');
-            setTimeout(function () { $tr.removeClass('consulta-destacada'); }, 6000);
-            if (acao === 'whatsapp' && typeof EnviaWhatsApp === 'function') {
-                var row = $('#tabelaConsultas').bootstrapTable('getRowByUniqueId', alvo);
-                if (row) { EnviaWhatsApp(row); }
-            }
+            var $tr2 = $('#tabelaConsultas tbody tr[data-uniqueid="' + alvo + '"]');
+            var topo = $tr2.offset().top - Math.max(120, $(window).height() / 3);
+            $('html, body').animate({ scrollTop: Math.max(0, topo) }, 400);
+            $tr2.addClass('consulta-destacada');
+            setTimeout(function () { $('#tabelaConsultas tr.consulta-destacada').removeClass('consulta-destacada'); }, 6000);
+            var nome = $.trim($tr2.find('a.pac').first().text());
+            if (nome) { $('.agm-voltar span').text('Voltar a ' + nome.split(/\s+/).slice(0, 2).join(' ')); }
+            if (acao === 'whatsapp' && typeof EnviaWhatsApp === 'function') { EnviaWhatsApp(row); }
         }, 300);
-    });
+    }
+    $('#tabelaConsultas').on('post-body.bs.table', posiciona);
+    var relogio = setInterval(function () { posiciona(); if (feito || Date.now() - inicio > 15000) { clearInterval(relogio); } }, 400);
     $('<style>').text(
         '#tabelaConsultas tr.consulta-destacada > td { animation: consultaDestaque 1.5s ease-in-out 4; }' +
         '@keyframes consultaDestaque { 0%,100% { box-shadow: none; } 50% { background: #fff3cd !important; box-shadow: inset 0 0 0 2px #f8ac59; } }'
     ).appendTo('head');
 })();
 
+/* Botão "Voltar ao paciente" (veio da ficha do paciente): volta à ficha, com o paciente e a aba
+   Agendamentos abertos (Iniciar) ou à página anterior (Histórico) */
+(function () {
+    var pac = getUrlParameter('volta_paciente');
+    if (!pac) { return; }
+    var de = getUrlParameter('volta') || '/cadastros/paciente/';
+    var ehIniciar = /^\/cadastros\/paciente\/?$/.test(de);
+    var $b = $('<a class="btn btn-white btn-sm agm-voltar" href="#"><i class="fa fa-arrow-left"></i> <span>Voltar ao paciente</span></a>');
+    $b.attr('href', ehIniciar ? de + '?paciente=' + encodeURIComponent(pac) + '&aba=agendamentos' : '#');
+    if (!ehIniciar) { $b.on('click', function (e) { e.preventDefault(); history.back(); }); }
+    $('#titDataTopo').after($b);
+})();
 
 /* Data da agenda no topo, na mesma linha do título "Agenda de Consultas" (os dois visuais) */
 function AgendaDataTopo(d) {

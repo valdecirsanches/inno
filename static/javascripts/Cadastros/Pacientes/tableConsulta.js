@@ -97,6 +97,7 @@ window.PacienteConsultaEvents = {
 
 
 $tablePacienteConsulta.on('dbl-click-row.bs.table', function (e, row) {
-    get('/agenda/consultas/', {'id_medico': row.id_med, 'data': row.dt}, 'get');
+    // leva a consulta (para a agenda destacá-la, mesmo num período desligado) e o paciente (botão Voltar)
+    get('/agenda/consultas/', {'id_medico': row.id_med, 'data': row.dt, 'consulta': row.id, 'volta_paciente': row.paciente, 'volta': window.location.pathname}, 'get');
 });
 /* Fim BootstrapTable Consulta */

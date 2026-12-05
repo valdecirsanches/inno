@@ -507,6 +507,20 @@ próximo paciente, cabeçalho de janela) o texto fica branco sobre o vidro da co
 antigos que pintavam botões por conta própria (barra da tela Iniciar, janela da Memed, topo do
 prontuário) passaram a usar este. É a exceção, pedida pelo dono, à regra das cores (CLAUDE.md).
 
+## Da ficha do paciente para a Agenda e de volta; aba Agendamentos moderna (2.7.23)
+
+- O duplo clique numa consulta da aba Agendamentos (Iniciar e Histórico) leva também
+  `consulta=<id>`, `volta_paciente=<id>` e `volta=<página>`. Na Agenda, a consulta é procurada
+  até 15 s depois de abrir: se está num período desligado (chaves A, B, C), o período é ligado
+  (com aviso); depois a tela rola até a linha e a destaca. Antes, a linha ficava escondida e a
+  agenda parecia não ser a do paciente. Se não estiver na agenda, avisa.
+- Botão "Voltar a Fulano" ao lado da data: volta à Iniciar com `?paciente=<id>&aba=agendamentos`
+  (a tela abre esse paciente e a aba) ou, vindo do Histórico, à página anterior.
+- Visual moderno, aba Agendamentos (`paciente-moderno.js`/`.css`, `.mf-extra`): cartão da próxima
+  consulta (dia da semana, "hoje/amanhã/em X dias", médico, procedimento, situação e "Ver na
+  agenda") e os números do paciente (consultas, próximas, atendidas, faltas); consultas futuras
+  em negrito. A tabela e as cores dela são as de sempre.
+
 ## Data da agenda no título (2.7.18)
 
 Nos dois visuais, a data da agenda aberta fica na mesma linha do título "Agenda de Consultas"

@@ -2,6 +2,25 @@
   "LEIA": "Histórico de versões do AppClinic e do Inno (o mesmo arquivo nos dois). A primeira é a atual. Para uma versão nova use: node tools/versao/nova.js",
   "versoes": [
     {
+      "versao": "2.7.23",
+      "data": "05/12/2026",
+      "titulo": "Da ficha do paciente para a agenda e de volta",
+      "itens": [
+        {
+          "tipo": "correcao",
+          "texto": "Ao abrir uma consulta da aba Agendamentos na agenda, ela às vezes não aparecia (estava num período desligado); agora o período é ligado, a agenda rola até a consulta e a destaca."
+        },
+        {
+          "tipo": "novo",
+          "texto": "Na agenda aberta pela ficha do paciente, o botão Voltar leva de volta ao paciente, já na aba Agendamentos."
+        },
+        {
+          "tipo": "novo",
+          "texto": "Aba Agendamentos no visual moderno: cartão da próxima consulta com o botão Ver na agenda e os números do paciente (consultas, próximas, atendidas e faltas)."
+        }
+      ]
+    },
+    {
       "versao": "2.7.22",
       "data": "04/12/2026",
       "titulo": "Uso do visual moderno: diagnóstico do registro",

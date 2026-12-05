@@ -80,3 +80,63 @@ $(window).load(function () {
     setTimeout(FocaPesquisa, 300);
     setTimeout(FocaPesquisa, 1200);   // depois de carregar o último paciente aberto
 });
+
+/* Aba Agendamentos no visual moderno (2.7.23): cartão da próxima consulta (com "Ver na agenda",
+   que faz o mesmo que o duplo clique na linha) e os números do paciente. A tabela e as cores
+   dela continuam as de sempre; no clássico nada disso aparece (.mf-extra). */
+(function () {
+    'use strict';
+    var $tab = $('#tabelaConsultasPaciente');
+    if (!$tab.length) { return; }
+    var $painel = $('<div class="pa-painel mf-extra"><div class="pa-proxima"></div><div class="pa-numeros"></div></div>' +
+        '<div class="pa-dica mf-extra"><i class="fa fa-hand-pointer-o"></i> Clique duas vezes numa consulta para abri-la na agenda.</div>');
+    $tab.closest('.ibox-content').prepend($painel);
+    var esc = function (t) { return $('<div>').text(t === null || t === undefined ? '' : t).html(); };
+    var dias = ['domingo', 'segunda', 'terça', 'quarta', 'quinta', 'sexta', 'sábado'];
+    function dataDe(r) { var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(r.dt || ''); return m ? new Date(+m[1], +m[2] - 1, +m[3]) : null; }
+    function quando(d) {
+        var hoje = new Date(); hoje.setHours(0, 0, 0, 0);
+        var n = Math.round((d - hoje) / 86400000);
+        return n === 0 ? 'hoje' : n === 1 ? 'amanhã' : n > 1 ? 'em ' + n + ' dias' : (n === -1 ? 'ontem' : 'há ' + (-n) + ' dias');
+    }
+    function abreNaAgenda(r) {
+        get('/agenda/consultas/', {'id_medico': r.id_med, 'data': r.dt, 'consulta': r.id, 'volta_paciente': r.paciente, 'volta': window.location.pathname}, 'get');
+    }
+    function desenha() {
+        var linhas = $tab.bootstrapTable('getData') || [];
+        var hoje = new Date(); hoje.setHours(0, 0, 0, 0);
+        var futuras = linhas.filter(function (r) { var d = dataDe(r); return d && d >= hoje && r.status !== 'FALTOU' && r.status !== 'ATENDIDO'; })
+            .sort(function (a, b) { return (a.dt + a.hr).localeCompare(b.dt + b.hr); });
+        var atendidas = linhas.filter(function (r) { return r.status === 'ATENDIDO'; }).length;
+        var faltas = linhas.filter(function (r) { return r.status === 'FALTOU'; }).length;
+        var p = futuras[0], $p = $painel.find('.pa-proxima');
+        if (p) {
+            var d = dataDe(p), q = quando(d);
+            $p.removeClass('pa-vazia').html(
+                '<div class="pa-rotulo"><i class="fa fa-calendar-check-o"></i> Próxima consulta</div>' +
+                '<div class="pa-quando"><b>' + esc(dias[d.getDay()]) + ', ' + esc(p.dte) + '</b> às <b>' + esc(p.hr) + '</b>' +
+                    ' <span class="pa-falta ' + (q === 'hoje' ? 'pa-hoje' : '') + '">' + esc(q) + '</span></div>' +
+                '<div class="pa-info"><span><i class="fa fa-user-md"></i> ' + esc(p.med) + '</span>' +
+                    (p.procedimento ? '<span><i class="fa fa-stethoscope"></i> ' + esc(p.procedimento) + '</span>' : '') +
+                    (p.status ? '<span><i class="fa fa-info-circle"></i> ' + esc(p.status) + '</span>' : '') + '</div>' +
+                '<button type="button" class="btn btn-primary btn-sm pa-ir"><i class="fa fa-arrow-right"></i> Ver na agenda</button>');
+            $p.find('.pa-ir').on('click', function () { abreNaAgenda(p); });
+        } else {
+            $p.addClass('pa-vazia').html('<div class="pa-rotulo"><i class="fa fa-calendar-o"></i> Próxima consulta</div>' +
+                '<div class="pa-quando pa-nenhuma">Nenhuma consulta marcada daqui para a frente.</div>');
+        }
+        $painel.find('.pa-numeros').html(
+            '<div><b>' + linhas.length + '</b><span>consultas</span></div>' +
+            '<div><b>' + futuras.length + '</b><span>próximas</span></div>' +
+            '<div><b>' + atendidas + '</b><span>atendidas</span></div>' +
+            '<div class="' + (faltas ? 'pa-tem-falta' : '') + '"><b>' + faltas + '</b><span>faltas</span></div>');
+        // consultas daqui para a frente em destaque na tabela
+        $tab.find('tbody tr[data-uniqueid]').each(function () {
+            var r = $tab.bootstrapTable('getRowByUniqueId', $(this).data('uniqueid'));
+            var d = r && dataDe(r);
+            $(this).toggleClass('pa-futura', !!(d && d >= hoje));
+        });
+    }
+    $tab.on('load-success.bs.table post-body.bs.table', desenha);
+    desenha();
+})();
