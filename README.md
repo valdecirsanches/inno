@@ -512,7 +512,8 @@ prontuário) passaram a usar este. É a exceção, pedida pelo dono, à regra da
 - O duplo clique numa consulta da aba Agendamentos (Iniciar e Histórico) leva também
   `consulta=<id>`, `volta_paciente=<id>` e `volta=<página>`. Na Agenda, a consulta é procurada
   até 15 s depois de abrir: se está num período desligado (chaves A, B, C), o período é ligado
-  (com aviso); depois a tela rola até a linha e a destaca. Antes, a linha ficava escondida e a
+  (com aviso); depois a tela rola até a linha e a destaca: contorno laranja grosso, pisca 3 vezes
+  ao chegar e fica até o primeiro clique ou tecla (sobrevive às atualizações da agenda) (2.7.25). Antes, a linha ficava escondida e a
   agenda parecia não ser a do paciente. Se não estiver na agenda, avisa.
 - Botão "Voltar a Fulano" na barra de baixo, junto dos outros botões, sempre à vista (2.7.24; na
   2.7.23 ficava ao lado da data): volta à Iniciar com `?paciente=<id>&aba=agendamentos`

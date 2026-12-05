@@ -1650,7 +1650,18 @@ function FormatoConvenio(value, row, index){
 (function () {
     var alvo = getUrlParameter('consulta');
     if (!alvo) { return; }
-    var acao = getUrlParameter('acao'), feito = false, avisou = false, inicio = Date.now();
+    var acao = getUrlParameter('acao'), feito = false, avisou = false, inicio = Date.now(), destacada = false;
+    // destaque fixo até o primeiro clique ou tecla (sobrevive às atualizações da agenda, que redesenham as linhas)
+    function marca(pulsa) {
+        var $l = $('#tabelaConsultas tbody tr[data-uniqueid="' + alvo + '"]');
+        $l.addClass('consulta-destacada');
+        if (pulsa) { $l.addClass('consulta-pulsa'); setTimeout(function () { $l.removeClass('consulta-pulsa'); }, 3600); }
+    }
+    function tiraDestaque() {
+        destacada = false;
+        $('#tabelaConsultas tr.consulta-destacada').removeClass('consulta-destacada consulta-pulsa');
+        $(document).off('.destaqueConsulta');
+    }
     function posiciona() {
         if (feito) { return; }
         var row = $('#tabelaConsultas').bootstrapTable('getRowByUniqueId', alvo);
@@ -1676,18 +1687,25 @@ function FormatoConvenio(value, row, index){
             var $tr2 = $('#tabelaConsultas tbody tr[data-uniqueid="' + alvo + '"]');
             var topo = $tr2.offset().top - Math.max(120, $(window).height() / 3);
             $('html, body').animate({ scrollTop: Math.max(0, topo) }, 400);
-            $tr2.addClass('consulta-destacada');
-            setTimeout(function () { $('#tabelaConsultas tr.consulta-destacada').removeClass('consulta-destacada'); }, 6000);
+            destacada = true;
+            marca(true);
+            // fica até clicar ou apertar uma tecla (a partir de 1 s, para o próprio clique que trouxe até aqui não contar)
+            setTimeout(function () { if (destacada) { $(document).on('mousedown.destaqueConsulta keydown.destaqueConsulta', tiraDestaque); } }, 1000);
             var nome = $.trim($tr2.find('a.pac').first().text());
             if (nome) { $('.agm-voltar span').text('Voltar a ' + nome.split(/\s+/).slice(0, 2).join(' ')); }
             if (acao === 'whatsapp' && typeof EnviaWhatsApp === 'function') { EnviaWhatsApp(row); }
         }, 300);
     }
-    $('#tabelaConsultas').on('post-body.bs.table', posiciona);
+    $('#tabelaConsultas').on('post-body.bs.table', function () { if (destacada) { marca(false); } else { posiciona(); } });
     var relogio = setInterval(function () { posiciona(); if (feito || Date.now() - inicio > 15000) { clearInterval(relogio); } }, 400);
     $('<style>').text(
-        '#tabelaConsultas tr.consulta-destacada > td { animation: consultaDestaque 1.5s ease-in-out 4; }' +
-        '@keyframes consultaDestaque { 0%,100% { box-shadow: none; } 50% { background: #fff3cd !important; box-shadow: inset 0 0 0 2px #f8ac59; } }'
+        // contorno laranja grosso com brilho (a cor da linha continua a dela); pisca 3 vezes ao chegar
+        '#tabelaConsultas tbody tr.consulta-destacada > td { box-shadow: inset 0 3px 0 #f97316, inset 0 -3px 0 #f97316 !important; font-weight: 700; }' +
+        '#tabelaConsultas tbody tr.consulta-destacada > td:first-child { box-shadow: inset 4px 0 0 #f97316, inset 0 3px 0 #f97316, inset 0 -3px 0 #f97316 !important; }' +
+        '#tabelaConsultas tbody tr.consulta-destacada > td:last-child { box-shadow: inset -4px 0 0 #f97316, inset 0 3px 0 #f97316, inset 0 -3px 0 #f97316 !important; }' +
+        '#tabelaConsultas tbody tr.consulta-destacada { position: relative; z-index: 2; filter: drop-shadow(0 0 10px rgba(249, 115, 22, .55)); }' +
+        '#tabelaConsultas tbody tr.consulta-pulsa > td { animation: consultaPulsa 1.2s ease-in-out 3; }' +
+        '@keyframes consultaPulsa { 0%,100% { background-color: inherit; } 50% { background-color: #ffedd5 !important; } }'
     ).appendTo('head');
 })();
 
