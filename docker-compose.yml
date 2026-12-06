@@ -1,12 +1,12 @@
-# Inno e AppClinic em Docker. O MySQL continua no servidor (fora do Docker).
+# Inno em Docker. O MySQL continua no servidor (fora do Docker).
 #
 #   primeira vez e toda atualização:  ./atualiza.sh
-#   ver os logs:                       docker compose logs -f inno      (ou appclinic)
+#   ver os logs:                       docker compose logs -f inno
 #   parar / ligar:                     docker compose stop  /  docker compose up -d
 #
-# network_mode: host = os containers usam a rede do próprio servidor: o MySQL (127.0.0.1 / socket),
-# a nuvem (127.0.0.1:5190) e as portas (Inno: PORTA do .env; AppClinic: 8001) ficam como antes,
-# sem mudar os .env nem o nginx.
+# network_mode: host = o container usa a rede do próprio servidor: o MySQL (127.0.0.1),
+# a nuvem (127.0.0.1:5190) e a porta (PORTA do .env) ficam como antes, sem mudar o .env
+# nem o túnel do cloudflared.
 name: inno
 
 x-logs: &logs
@@ -33,26 +33,3 @@ services:
       retries: 3
     logging: *logs
 
-  appclinic:
-    build: ${APPCLINIC_DIR:-../appclinic}
-    image: inno-appclinic:atual
-    container_name: appclinic
-    network_mode: host
-    restart: unless-stopped
-    env_file:
-      - path: ${APPCLINIC_DIR:-../appclinic}/.env
-        required: false
-    environment:
-      APPCLINIC_PORTA: ${APPCLINIC_PORTA:-8001}
-    volumes:
-      # o banco do AppClinic é "localhost" = o socket do MySQL do servidor
-      - ${MYSQL_SOCKET_DIR:-/run/mysqld}:/run/mysqld
-      - ${APPCLINIC_DIR:-../appclinic}/media:/app/media
-      - ${APPCLINIC_DIR:-../appclinic}/logs:/app/logs
-    healthcheck:
-      test: ["CMD-SHELL", "curl -fsS -o /dev/null http://127.0.0.1:$${APPCLINIC_PORTA:-8001}/login/ || exit 1"]
-      interval: 30s
-      timeout: 10s
-      start_period: 40s
-      retries: 3
-    logging: *logs
