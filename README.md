@@ -520,6 +520,25 @@ selecionada e da área da prescrição ficam as originais, na Agenda, na lista d
 no prontuário. O moderno muda só tamanho, espaço e cantos (e o menu e o cabeçalho da página).
 Ao mexer no visual moderno, confira as cores das duas versões com `getComputedStyle`.
 
+## Pesquisa de paciente sem acento e pelo som (2.7.28, só do Inno)
+
+O banco compara letra por letra: "sônia" (como o reconhecimento de voz escreve) não achava
+"SONIA", e "Cananda" (a voz entendeu errado) não achava "Canança". Agora, quando a pesquisa
+exata do nome não acha ninguém, `/cadastros/paciente/LocalizaPaciente/` procura
+(`server/util/fonetica.js`):
+
+1. sem acento ("sônia" acha "SONIA");
+2. pelo som em português: c/k/qu, ç/s/z, ph/f, th/t, y/i, w/v, h mudo, l/u e m/n no fim da
+   sílaba, e/i e o/u no fim ("Kananca" e "Canança"; "Tais" e "Thaís"; "Rafael" e "Raphael");
+3. por nomes parecidos, com uma letra de diferença no som ("Cananda" acha "Canança"), do mais
+   parecido para o menos.
+
+Cada palavra pesquisada tem de combinar com uma palavra do nome, em qualquer ordem; "da", "de",
+"do", "das" e "dos" não contam. Quando a pesquisa exata acha alguém, nada muda. Os achados vêm
+com `"fonetica": true`: a caixa de pesquisa os mostra mesmo sem as letras digitadas no nome e
+avisa "Nomes parecidos". Os nomes ficam na memória por 3 minutos e são relidos quando um
+paciente é gravado ou excluído. Teste: `node tools/testes/pesquisa-paciente.js`.
+
 ## Pesquisa de paciente com as palavras em qualquer ordem (2.7.20)
 
 `LocalizaPaciente` (Iniciar, Histórico e Agenda), no Inno e no AppClinic (`Cadastros/Pacientes/ajax.py`):
@@ -661,6 +680,9 @@ branco, com margem e 4x maior (448x488) para não ficar borrada. A `neuro100.png
 impressos e no campo `logo` do `agenda_texto`.
 
 ## Diferenças em relação ao AppClinic
+
+- **Pesquisa de paciente sem acento e pelo som (2.7.28):** quando o AppClinic devolveria a lista
+  vazia, o Inno devolve os nomes parecidos, com `"fonetica": true`. Veja a seção acima.
 
 - **Iniciar e encerrar consulta (2.7.16):** o Inno confirma antes de encerrar (lista e prontuário),
   avisa se não encerrou, espera o prontuário gravar antes de encerrar e pergunta ao iniciar um

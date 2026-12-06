@@ -47,6 +47,12 @@ var $selecionaPesquisa = $('#pesquisa_str_iniciar').selectize({
     searchField: ['paciente', 'codigo', 'cpf', 'nasc'],
     options: [],
     create: false,
+    // os achados pelo som ("Cananda" -> Canança) aparecem mesmo sem as letras pesquisadas no nome
+    score: function (search) {
+        var padrao = this.getScoreFunction(search);
+        // na ordem do servidor: do mais parecido para o menos
+        return function (item) { return item.fonetica ? 1 - (item.$order || 0) / 100000 : padrao(item); };
+    },
     render: {
         option: function(item, escape) {
             return  '<div class="media-body">' +
@@ -74,6 +80,9 @@ var $selecionaPesquisa = $('#pesquisa_str_iniciar').selectize({
                         toastr.error('Não foi encontrado o prontuário em nossa base de dados', 'Prontuário não encontrado!');
                         callback();
                     } else {
+                        if (data[0] && data[0].fonetica) {
+                            toastr.info('Nenhum nome igual a "' + query + '". Mostrando os nomes parecidos (sem acento e pelo som).', 'Nomes parecidos');
+                        }
                         callback(data);
                     }
                 });

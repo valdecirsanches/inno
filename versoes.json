@@ -2,6 +2,21 @@
   "LEIA": "Histórico de versões do AppClinic e do Inno (o mesmo arquivo nos dois). A primeira é a atual. Para uma versão nova use: node tools/versao/nova.js",
   "versoes": [
     {
+      "versao": "2.7.28",
+      "data": "06/12/2026",
+      "titulo": "Pesquisa de paciente sem acento e pelo som",
+      "itens": [
+        {
+          "tipo": "novo",
+          "texto": "Pesquisa de paciente sem acento: \"sônia\" acha SONIA"
+        },
+        {
+          "tipo": "novo",
+          "texto": "Quando o nome exato não é encontrado, mostra os nomes parecidos pelo som (ex.: \"Cananda\" ou \"Kananca\" acham Canança), ótimo para a pesquisa por voz"
+        }
+      ]
+    },
+    {
       "versao": "2.7.27",
       "data": "06/12/2026",
       "titulo": "Foto do contato no envio do WhatsApp",

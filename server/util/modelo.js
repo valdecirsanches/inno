@@ -272,6 +272,7 @@ async function insereComId(nomeModelo, colunas) {
  */
 async function salva(req, nomeModelo, obj, { somenteCampos = null, pkNaoVolta = null, extrasLog = null } = {}) {
   const m = db.modelo(nomeModelo);
+  if (nomeModelo === 'TbPacientes') require('./fonetica').esquece();   // a pesquisa pelo som relê os nomes
   // pk IntegerField comum (sem AutoField): o Django não lê o id que o banco gerou
   if (pkNaoVolta === null) pkNaoVolta = !['AutoField', 'BigAutoField'].includes(m._porAtributo[m.pk].tipo) && (obj[m.pk] === null || obj[m.pk] === undefined);
   const pk = obj[m.pk];
@@ -440,6 +441,7 @@ async function apagaOuExplica(q) {
 
 async function exclui(req, nomeModelo, obj) {
   const m = db.modelo(nomeModelo);
+  if (nomeModelo === 'TbPacientes') require('./fonetica').esquece();   // a pesquisa pelo som relê os nomes
   // (anexo: antes o log falhava com "FieldFile is not JSON serializable" e a exclusão não
   // acontecia, a imagem continuava no prontuário; corrigido também no AppClinic, logs/signals.py)
   await trataDependentes(req, nomeModelo, [obj[m.pk]]);
@@ -455,6 +457,7 @@ async function exclui(req, nomeModelo, obj) {
 /** queryset.delete(): apaga tudo e registra os logs do maior para o menor id (como o Collector do Django) */
 async function excluiLista(req, nomeModelo, objs) {
   const m = db.modelo(nomeModelo);
+  if (nomeModelo === 'TbPacientes') require('./fonetica').esquece();   // a pesquisa pelo som relê os nomes
   const ordenados = objs.slice().sort((x, y) => Number(x[m.pk]) - Number(y[m.pk])).reverse();
   if (!ordenados.length) return;
   await trataDependentes(req, nomeModelo, ordenados.map((o) => o[m.pk]));

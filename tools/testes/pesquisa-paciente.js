@@ -5,7 +5,7 @@ const base = require('./base');
     const r = sq.prepare('SELECT * FROM paciente LIMIT 1').get();
     const cols = Object.keys(r).filter((c) => c !== 'id');
     const ins = sq.prepare(`INSERT INTO paciente (${cols.join(',')}) VALUES (${cols.map(() => '?').join(',')})`);
-    for (const [nome, cod, cpf] of [['Diego Joao Sanches', 9001, '111.222.333-44'], ['Maria Diego Sanches', 9002, '555.666.777-88'], ['Diego Silva', 9003, '']]) {
+    for (const [nome, cod, cpf] of [['Diego Joao Sanches', 9001, '111.222.333-44'], ['Maria Diego Sanches', 9002, '555.666.777-88'], ['Diego Silva', 9003, ''], ['MARIA CANANÇA SILVA', 9004, ''], ['SONIA REGINA', 9005, ''], ['ANA CANADA', 9006, ''], ['THAIS DE SOUZA', 9007, '']]) {
       ins.run(...cols.map((c) => (c === 'paciente' ? nome : c === 'codigo' ? cod : c === 'cpf' ? cpf : r[c])));
     }
   } });
@@ -32,6 +32,32 @@ const base = require('./base');
       if (!(await acha('sanches')).includes('Maria Diego Sanches')) throw new Error('uma palavra');
       if (!(await acha('9001')).includes('Diego Joao Sanches')) throw new Error('código');
       if (!(await acha('111.222')).includes('Diego Joao Sanches')) throw new Error('cpf');
+    });
+    // sem acento e pelo som (2.7.28, só do Inno): só quando a pesquisa exata não acha ninguém
+    const achaTudo = async (pac) => (await (await t.vai('/cadastros/paciente/LocalizaPaciente/?pac=' + encodeURIComponent(pac))).json());
+    await t.confere('"sônia" (com acento, como o reconhecimento de voz escreve) acha "SONIA REGINA"', async () => {
+      const r = await achaTudo('sônia');
+      if (!r.some((p) => p.paciente === 'SONIA REGINA' && p.fonetica === true)) throw new Error(JSON.stringify(r));
+    });
+    await t.confere('"Cananda" (a voz entendeu errado) acha "MARIA CANANÇA SILVA"', async () => {
+      const r = (await achaTudo('Cananda')).map((p) => p.paciente);
+      if (!r.includes('MARIA CANANÇA SILVA')) throw new Error(JSON.stringify(r));
+    });
+    await t.confere('"kananca" acha "MARIA CANANÇA SILVA" e não o "ANA CANADA"', async () => {
+      const r = (await achaTudo('kananca')).map((p) => p.paciente);
+      if (JSON.stringify(r) !== JSON.stringify(['MARIA CANANÇA SILVA'])) throw new Error(JSON.stringify(r));
+    });
+    await t.confere('"souza tais" acha "THAIS DE SOUZA" (som e palavras em qualquer ordem)', async () => {
+      const r = (await achaTudo('souza tais')).map((p) => p.paciente);
+      if (JSON.stringify(r) !== JSON.stringify(['THAIS DE SOUZA'])) throw new Error(JSON.stringify(r));
+    });
+    await t.confere('quando a pesquisa exata acha, é ela que vale (sem a marca "fonetica")', async () => {
+      const r = await achaTudo('diego sanches');
+      if (!r.length || r.some((p) => p.fonetica)) throw new Error(JSON.stringify(r));
+    });
+    await t.confere('nome que não parece com nenhum continua sem resultado', async () => {
+      const r = await achaTudo('xptoqwz');
+      if (r.length) throw new Error(JSON.stringify(r));
     });
     await t.fim();
   } catch (e) { await t.fim(e); }

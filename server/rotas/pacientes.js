@@ -7,6 +7,7 @@
  */
 const config = require('../config');
 const db = require('../db');
+const fonetica = require('../util/fonetica');
 const QueryDict = require('../util/querydict');
 const { render } = require('../templates');
 const { json } = require('../util/http');
@@ -104,7 +105,19 @@ module.exports = function (app) {
       });
       q.orderBy(db.coluna(P, 'paciente'));
     }
-    const lista = db.linhas(P, await q.limit(500));
+    let lista = db.linhas(P, await q.limit(500));
+    // nada pelo nome exato: procura sem acento e pelo som ("sônia" -> SONIA; "Cananda" -> Canança).
+    // Só do Inno (veja "Diferenças em relação ao AppClinic" no README)
+    let pelaFonetica = false;
+    if (!lista.length && !/^\d+$/.test(pac) && String(pac).trim().length >= 3) {
+      const achados = await fonetica.procura(pac, async () => db.tabela(P).select(`${db.modelo(P).tabela}.id as id`, `${db.coluna(P, 'paciente')} as paciente`));
+      if (achados.length) {
+        const ids = achados.map((x) => x.id);
+        const porId = new Map(db.linhas(P, await db.tabela(P).select(`${db.modelo(P).tabela}.*`).whereIn(`${db.modelo(P).tabela}.id`, ids)).map((p) => [p.id, p]));
+        lista = ids.map((id) => porId.get(id)).filter(Boolean);
+        pelaFonetica = true;
+      }
+    }
     const clinicas = {};
     const pacs = [];
     for (const p of lista) {
@@ -112,7 +125,9 @@ module.exports = function (app) {
       const cl = clinicas[p.fk_clinica_id];
       // paciente sem clínica (ou com clínica apagada): a pesquisa inteira dava erro
       const [nasc, id] = nascEIdade(p.data_nasc);
-      pacs.push({ id: p.id, paciente: p.paciente, codigo: p.codigo, nasc, idade: id, clinica: cl ? cl.nome : '', cpf: p.cpf });
+      const item = { id: p.id, paciente: p.paciente, codigo: p.codigo, nasc, idade: id, clinica: cl ? cl.nome : '', cpf: p.cpf };
+      if (pelaFonetica) item.fonetica = true;   // a tela mostra mesmo sem as letras pesquisadas no nome
+      pacs.push(item);
     }
     json(res, pacs);
   }));
