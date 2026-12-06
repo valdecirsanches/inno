@@ -189,17 +189,42 @@ class WhatsAppService {
     }
   }
 
+  /** os números a testar para a foto: primeiro o que o WhatsApp diz ser o certo (com ou sem o 9) */
+  async _ids_foto(phone) {
+    const ids = WhatsAppService.format_id(phone);
+    if (!ids.length) return ids;
+    let real = null;
+    try { const [ok, cid] = await this._check_exists(ids[0].replace('@c.us', '')); if (ok === true && pyBool(cid)) real = cid; } catch (e) { /* segue com as variações */ }
+    const lista = real ? [real, ...ids] : ids;
+    const vistos = new Set();
+    return lista.filter((c) => { const k = String(c).replace(/\D/g, ''); if (vistos.has(k)) return false; vistos.add(k); return true; });
+  }
+
+  /** baixa a foto pelo servidor e devolve como data: (o link do WhatsApp expira e o navegador pode bloquear) */
+  static async _embute_foto(url) {
+    if (!/^https?:\/\//i.test(String(url || ''))) return url;
+    try {
+      const r = await requests.get(url, { timeout: 6 });
+      const ct = String(r.headers.get('content-type', '')).toLowerCase().split(';')[0].trim();
+      if (r.ok && ct.startsWith('image/') && r.content && r.content.length && r.content.length < 3 * 1024 * 1024) {
+        return `data:${ct};base64,${r.content.toString('base64')}`;
+      }
+    } catch (e) { /* fica com o link */ }
+    return url;
+  }
+
   async get_photo(phone) {
     const evo = await this._evo();
     const host = `${this.host} ( ${pyStrValor(this.session)} )`;
+    const ids = await this._ids_foto(phone);
     if (evo) {
-      for (const cid of WhatsAppService.format_id(phone)) {
+      for (const cid of ids) {
         const url = await evo.foto(cid);
-        if (url) return { success: true, url, chatId: cid, host };
+        if (url) return { success: true, url: await WhatsAppService._embute_foto(url), chatId: cid, host };
       }
       return { success: false, error: 'Foto nao encontrada', host };
     }
-    for (const cid of WhatsAppService.format_id(phone)) {
+    for (const cid of ids) {
       for (const refresh of ['false', 'true']) {
         try {
           const r = await requests.get(`${this.api_base}/contacts/profile-picture`, {
@@ -211,12 +236,12 @@ class WhatsAppService {
             const data = r.json();
             let url = null;
             for (const k of ['url', 'profilePictureURL', 'profilePicUrl', 'picture', 'imgUrl']) { url = pyGet(data, k); if (pyBool(url)) break; }
-            if (pyBool(url)) return { success: true, url, chatId: cid, host };
+            if (pyBool(url)) return { success: true, url: await WhatsAppService._embute_foto(url), chatId: cid, host };
           } else if (ct.includes('image')) {
             return { success: true, url: `data:${ct};base64,${r.content.toString('base64')}`, chatId: cid, host };
           } else {
             const texto = r.text.trim();
-            if (texto.startsWith('http')) return { success: true, url: texto, chatId: cid, host };
+            if (texto.startsWith('http')) return { success: true, url: await WhatsAppService._embute_foto(texto), chatId: cid, host };
           }
         } catch (e) { continue; }
       }

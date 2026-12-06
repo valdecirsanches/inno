@@ -2,6 +2,21 @@
   "LEIA": "Histórico de versões do AppClinic e do Inno (o mesmo arquivo nos dois). A primeira é a atual. Para uma versão nova use: node tools/versao/nova.js",
   "versoes": [
     {
+      "versao": "2.7.27",
+      "data": "06/12/2026",
+      "titulo": "Foto do contato no envio do WhatsApp",
+      "itens": [
+        {
+          "tipo": "melhoria",
+          "texto": "A janela de envio do WhatsApp na Agenda passa a trazer a foto do paciente (Evolution API e WAHA), achando o número certo mesmo nos números antigos sem o 9"
+        },
+        {
+          "tipo": "novo",
+          "texto": "Clique na foto para ampliar; clique de novo, no fundo ou Esc para voltar"
+        }
+      ]
+    },
+    {
       "versao": "2.7.26",
       "data": "06/12/2026",
       "titulo": "Inno em Docker, com atualizador",

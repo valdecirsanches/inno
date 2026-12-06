@@ -637,6 +637,21 @@ de pacientes abre; o resto é a pesquisa de sempre. Pontuação do fim é tirada
 em partes ("10 01") vira "1001". Brave e navegadores sem o serviço recebem o aviso com o Chrome,
 o Edge ou o Windows + H, como no ditado do prontuário.
 
+## Foto do contato no envio do WhatsApp (2.7.27)
+
+A janela de envio da Agenda mostra a foto do paciente no WhatsApp, com Evolution API ou WAHA
+(mesma mudança no AppClinic, em `WhatsApp/services.py` e `WhatsApp/evolution.py`):
+
+- pergunta primeiro ao WhatsApp qual é o número certo (números antigos, registrados sem o 9) e
+  só depois tenta as variações com e sem o 9;
+- na Evolution, se `fetchProfilePictureUrl` não traz a foto, usa a dos contatos guardados
+  (`findContacts`, `profilePicUrl`);
+- o servidor baixa a foto e a devolve embutida (`data:image/...`), porque o link do WhatsApp
+  expira e o navegador pode bloqueá-lo; se não conseguir baixar, devolve o link como antes.
+
+Clicar na foto a amplia no meio da tela; clicar de novo, no fundo ou apertar Esc a devolve ao
+lugar. Sem foto (contato que esconde a foto), o clique não faz nada.
+
 ## Logo do WhatsApp com fundo branco (2.7.10)
 
 A `neuro100.png` tem fundo transparente (70% da imagem, com os pixels transparentes em preto) e o

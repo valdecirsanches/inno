@@ -256,9 +256,17 @@ class Evolution {
 
   async foto(numero) {
     let st, d;
-    try { [st, d] = await this.chama('POST', `/chat/fetchProfilePictureUrl/${this.inst}`, { number: digitos(numero) }, 10); } catch (e) { return null; }
-    if (st >= 400 || !ehObj(d)) return null;
-    return d.profilePictureUrl || d.profilePicUrl || d.url || null;
+    try { [st, d] = await this.chama('POST', `/chat/fetchProfilePictureUrl/${this.inst}`, { number: digitos(numero) }, 10); } catch (e) { st = 0; d = null; }
+    if (st && st < 400 && ehObj(d)) {
+      const url = d.profilePictureUrl || d.profilePicUrl || d.url || null;
+      if (url) return url;
+    }
+    // a Evolution guarda a foto dos contatos que já conversaram: usa a de lá quando a busca direta não traz
+    try { [st, d] = await this.chama('POST', `/chat/findContacts/${this.inst}`, { where: { remoteJid: `${digitos(numero)}@s.whatsapp.net` } }, 8); } catch (e) { return null; }
+    if (st >= 400) return null;
+    const lista = Array.isArray(d) ? d : (ehObj(d) && Array.isArray(d.data) ? d.data : []);
+    for (const c of lista) if (ehObj(c) && (c.profilePicUrl || c.profilePictureUrl)) return c.profilePicUrl || c.profilePictureUrl;
+    return null;
   }
 
   /** o mesmo pedido que iria para o WAHA (sendText, sendImage, sendFile, sendVoice), na Evolution */

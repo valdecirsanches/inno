@@ -72,6 +72,14 @@ async function roteiro(base, arq, { admin = ['diego', 'teste123'], comum = ['med
   r = J(await n.pede('POST', '/api/whatsapp/info/', { corpo: { celular: '11988887777' }, ajax: true }));
   ok(r.success === true && r.url === 'https://pps.whatsapp.net/foto.jpg', 'foto do contato pela Evolution', r);
 
+  // número antigo (sem o 9) com a foto só nos contatos guardados: acha pelo número certo e vem embutida
+  r = J(await n.pede('POST', '/api/whatsapp/info/', { corpo: { celular: '11977775555' }, ajax: true }));
+  ok(r.success === true && /^data:image\/png;base64,/.test(r.url || '') && r.chatId === '551177775555@s.whatsapp.net',
+    'foto pelo número certo (sem o 9), dos contatos guardados, embutida', { ...r, url: String(r.url).slice(0, 40) });
+  lg = await evoLog();
+  const fotos = lg.filter((x) => x.p === '/chat/fetchProfilePictureUrl/clin1');
+  ok(fotos.length && fotos[fotos.length - 1].corpo.number === '551177775555', 'pede a foto do número que o WhatsApp informou', fotos.map((x) => x.corpo));
+
   r = J(await n.pede('POST', '/api/whatsapp/EnviaWhatsApp/', { corpo: { id_consulta: String(consultas[0]), celular: '(11) 98888-7777' }, ajax: true }));
   ok(r.success === true, 'confirmação de consulta enviada', r);
   lg = await evoLog();

@@ -196,6 +196,49 @@ function ReadQRCode() {
 }
 
 
+/**
+ * Amplia a foto do contato no meio da tela (a partir da miniatura) e volta ao clicar de novo,
+ * no fundo escuro ou com Esc. Sem foto, não faz nada.
+ */
+function ampliaFotoWa(img) {
+    if (!img || img.getAttribute('data-sem-foto') === '1' || /default-user/.test(img.getAttribute('src') || '')) return;
+    if (document.getElementById('wa-foto-ampliada')) return;
+    const r = img.getBoundingClientRect();
+    const tam = Math.round(Math.min(window.innerWidth * 0.85, window.innerHeight * 0.8, 560));
+    const fundo = document.createElement('div');
+    fundo.id = 'wa-foto-ampliada';
+    fundo.title = 'Clique para voltar';
+    fundo.style.cssText = 'position:fixed;inset:0;z-index:20000;background:rgba(0,0,0,0);transition:background .3s;cursor:zoom-out;';
+    const g = document.createElement('img');
+    g.src = img.src;
+    g.referrerPolicy = 'no-referrer';
+    g.style.cssText = 'position:fixed;left:' + r.left + 'px;top:' + r.top + 'px;width:' + r.width + 'px;height:' + r.height + 'px;' +
+        'border-radius:50%;object-fit:cover;box-shadow:0 20px 80px rgba(0,0,0,.6);transition:all .35s cubic-bezier(.2,.8,.2,1);';
+    fundo.appendChild(g);
+    document.body.appendChild(fundo);
+    requestAnimationFrame(function () {
+        requestAnimationFrame(function () {
+            fundo.style.background = 'rgba(0,0,0,.75)';
+            Object.assign(g.style, { left: ((window.innerWidth - tam) / 2) + 'px', top: ((window.innerHeight - tam) / 2) + 'px',
+                width: tam + 'px', height: tam + 'px', borderRadius: '14px' });
+        });
+    });
+    const fecha = function (ev) {
+        if (ev && ev.type === 'keydown') {
+            if (ev.key !== 'Escape') return;
+            ev.stopPropagation(); ev.preventDefault();   // o Esc fecha só a foto, não a janela
+        }
+        document.removeEventListener('keydown', fecha, true);
+        const v = img.isConnected ? img.getBoundingClientRect() : null;
+        if (v && v.width) Object.assign(g.style, { left: v.left + 'px', top: v.top + 'px', width: v.width + 'px', height: v.height + 'px', borderRadius: '50%' });
+        else g.style.opacity = '0';
+        fundo.style.background = 'rgba(0,0,0,0)';
+        setTimeout(function () { fundo.remove(); }, 360);
+    };
+    fundo.onclick = fecha;
+    document.addEventListener('keydown', fecha, true);
+}
+
 function buscaFotoRealtime(seletor, cel) {
     // 1. Limpeza do número
     if (!cel) return;
@@ -216,7 +259,7 @@ function buscaFotoRealtime(seletor, cel) {
         
         if (res.success && res.url && res.url !== "None") { 
             $img.attr('referrerpolicy', 'no-referrer');
-            $img.attr('src', res.url);
+            $img.attr('src', res.url).removeAttr('data-sem-foto').attr('title', 'Clique para ampliar').css('cursor', 'zoom-in');
             
             // Troca o texto pelo ícone do WhatsApp
             $('#status_realtime')
@@ -235,7 +278,7 @@ function buscaFotoRealtime(seletor, cel) {
             // FALHA: Usa o seletor para colocar o SVG cinza
             let svgDefault = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Ccircle cx='40' cy='40' r='40' fill='%23cccccc'/%3E%3Ctext x='50%25' y='55%25' font-family='sans-serif' font-size='10' fill='%23666666' text-anchor='middle'%3ESem Foto%3C/text%3E%3C/svg%3E";
             
-            $img.attr('src', svgDefault);
+            $img.attr('src', svgDefault).attr('data-sem-foto', '1').removeAttr('title').css('cursor', 'default');
             $('#status_realtime').text('Sem Foto').css('background', '#888');
             $('#ponto-status').css('background', '#888');
         }

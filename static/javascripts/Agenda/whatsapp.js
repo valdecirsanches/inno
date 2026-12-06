@@ -85,22 +85,8 @@ async function EnviaWhatsApp(row) {
                 buscaFotoRealtime('#foto_contato_realtime', row.cel || data.celular);
 
                 // 2. LÓGICA DE ESTICAR A FOTO (ZOOM)
-                if (foto) {
-                    foto.onclick = function() {
-                        const ativo = this.classList.toggle('foto-zoom-ativa-wa');
-                        if (ativo) {
-                            const rect = this.getBoundingClientRect();
-                            const moveX = (window.innerWidth / 2) - (rect.left + rect.width / 2);
-                            const moveY = (window.innerHeight / 2) - (rect.top + rect.height / 2);
-                            this.style.transform = `translate(${moveX}px, ${moveY}px) scale(7)`;
-                            overlay.style.display = 'block';
-                        } else {
-                            this.style.transform = `translate(0, 0) scale(1)`;
-                            overlay.style.display = 'none';
-                        }
-                    };
-                    overlay.onclick = () => foto.click();
-                }
+                // clicar na foto amplia; clicar de novo (ou Esc) volta
+                if (foto) foto.onclick = () => ampliaFotoWa(foto);
 
                 // 3. MONITORAMENTO DO QR CODE
                 const ajustarLayout = (html) => {
@@ -451,22 +437,8 @@ async function Restaura(row) {
             // ... (Restante das funções de Zoom e Clique permanecem as mesmas)
             const foto = modal.querySelector('#foto-paciente-zoom');
             const overlay = modal.querySelector('#zoom_overlay_bg');
-            if (foto) {
-                foto.onclick = function() {
-                    const estaAtivo = this.classList.toggle('foto-zoom-ativa');
-                    if (estaAtivo) {
-                        const rect = this.getBoundingClientRect();
-                        const moveX = (window.innerWidth / 2) - (rect.left + rect.width / 2);
-                        const moveY = (window.innerHeight / 2) - (rect.top + rect.height / 2);
-                        this.style.transform = `translate(${moveX}px, ${moveY}px) scale(7)`;
-                        overlay.style.display = 'block';
-                    } else {
-                        this.style.transform = `translate(0, 0) scale(1)`;
-                        overlay.style.display = 'none';
-                    }
-                };
-            }
-            overlay.onclick = () => foto.click();
+            // clicar na foto amplia; clicar de novo (ou Esc) volta
+            if (foto) foto.onclick = () => ampliaFotoWa(foto);
 
             const executar = async (acao) => {
                 clearInterval(checkStatus);
