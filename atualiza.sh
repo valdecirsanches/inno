@@ -67,7 +67,7 @@ for par in "$PORTA_INNO:inno" "$PORTA_APP:appclinic"; do
   if porta_ocupada_fora "$porta" "$nome"; then
     vermelho "A porta $porta já está em uso por um programa fora do Docker (o $nome de antes?)."
     command -v ss >/dev/null && ss -ltnp "sport = :$porta" 2>/dev/null | tail -n +2 || true
-    amarelo "Pare o serviço antigo antes (ex.: pm2 stop <nome> && pm2 save, ou sudo systemctl disable --now <serviço>) e rode de novo."
+    amarelo "Pare o serviço antigo antes (kill <pid> do processo acima, ou sudo systemctl disable --now <serviço> se for do systemd; o cloudflared não precisa parar) e rode de novo."
     exit 1
   fi
 done

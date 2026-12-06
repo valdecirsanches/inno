@@ -47,9 +47,13 @@ Os dois repositórios ficam lado a lado (`~/apps/inno` e `~/apps/appclinic`, por
 ```bash
 cd ~/apps/inno
 cp .env.exemplo .env              # se ainda não tiver; PORTA=8002 e os dados do MySQL
-pm2 stop inno appclinic; pm2 save # pare o que roda hoje fora do Docker (pm2, systemd, gunicorn...)
+sudo ss -ltnp | grep -E ':(8001|8002) '   # quem usa as portas hoje (pare esses processos)
 ./atualiza.sh
 ```
+
+O **cloudflared não muda**: o túnel continua apontando para `localhost:8001` e `localhost:8002`,
+que agora são os containers. Só o Inno e o AppClinic que rodam hoje fora do Docker precisam
+parar (o `ss` acima mostra o processo; se for serviço do systemd: `sudo systemctl disable --now <nome>`).
 
 **Atualizar** (sempre o mesmo comando): `./atualiza.sh`. Ele:
 
