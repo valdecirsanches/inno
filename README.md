@@ -28,6 +28,46 @@ pm2 start server/index.js --name inno
 pm2 save
 ```
 
+## Rodando em Docker (Inno e AppClinic juntos)
+
+Os dois sistemas rodam em containers. O **MySQL continua no servidor (host)**, assim como a nuvem
+de arquivos (porta 5190). Os containers usam a rede do próprio servidor (`network_mode: host`),
+então `127.0.0.1` dentro deles é o servidor: o Inno acha o MySQL em `DB_HOST=127.0.0.1` e o
+AppClinic pelo socket `/run/mysqld` (o `HOST: localhost` do `settings.py`). Nada muda no banco.
+
+| Container | Porta | De onde vem a configuração |
+|---|---|---|
+| `inno` | `PORTA` do `.env` do Inno (8002) | `inno/.env` |
+| `appclinic` | 8001 (`APPCLINIC_PORTA`) | `settings.py` e `appclinic/.env` (se houver) |
+
+Os dois repositórios ficam lado a lado (`~/apps/inno` e `~/apps/appclinic`, por exemplo).
+
+**Primeira instalação** (com Docker e o plugin `docker compose` instalados):
+
+```bash
+cd ~/apps/inno
+cp .env.exemplo .env              # se ainda não tiver; PORTA=8002 e os dados do MySQL
+pm2 stop inno appclinic; pm2 save # pare o que roda hoje fora do Docker (pm2, systemd, gunicorn...)
+./atualiza.sh
+```
+
+**Atualizar** (sempre o mesmo comando): `./atualiza.sh`. Ele:
+
+1. confere Docker, `.env`, a pasta do AppClinic e se as portas não estão ocupadas por outro programa;
+2. faz `git pull` nos dois repositórios (para se houver arquivo alterado à mão, sem mexer em nada);
+3. guarda as imagens atuais como `:anterior`, constrói as novas e recria os dois containers;
+4. espera os dois responderem em `/login/` (até 90 s cada);
+5. **se algum não subir**, mostra o log, volta o código (`git reset` para os commits de antes) e as
+   imagens anteriores e sobe a versão que estava funcionando.
+
+Outras opções: `./atualiza.sh --status` (situação e últimos logs), `--sem-git` (só reconstrói),
+`--base` (baixa de novo as imagens base do Node e do Python). Logs: `docker compose logs -f inno`
+ou `appclinic`. Os containers voltam sozinhos quando o servidor reinicia (`restart: unless-stopped`).
+
+Variáveis opcionais: `APPCLINIC_DIR` (padrão `../appclinic`), `APPCLINIC_PORTA` (8001),
+`MYSQL_SOCKET_DIR` (padrão `/run/mysqld`). Ajustes só deste servidor vão em
+`docker-compose.override.yml`, que fica fora do Git.
+
 ## Configuração (.env)
 
 | Variável | Para quê |

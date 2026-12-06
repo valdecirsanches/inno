@@ -1,0 +1,9 @@
+# não vão para a imagem: segredos, dependências da máquina e arquivos de trabalho
+.env
+.env.*
+!.env.exemplo
+node_modules
+logs
+.git
+*.log
+media

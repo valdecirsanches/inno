@@ -2,6 +2,26 @@
   "LEIA": "Histórico de versões do AppClinic e do Inno (o mesmo arquivo nos dois). A primeira é a atual. Para uma versão nova use: node tools/versao/nova.js",
   "versoes": [
     {
+      "versao": "2.7.26",
+      "data": "06/12/2026",
+      "titulo": "Inno e AppClinic em Docker, com atualizador",
+      "itens": [
+        {
+          "tipo": "novo",
+          "texto": "Os dois sistemas rodam em containers Docker (o MySQL e a nuvem continuam no servidor); docker-compose.yml no Inno e Dockerfile nos dois"
+        },
+        {
+          "tipo": "novo",
+          "texto": "atualiza.sh: um comando baixa as atualizações dos dois sistemas, reconstrói, reinicia e confere se subiram; se algum não subir, volta sozinho à versão anterior"
+        },
+        {
+          "tipo": "correcao",
+          "texto": "Imagem do AppClinic com o idioma pt_BR (sem ele o settings.py não inicia)"
+        }
+      ],
+      "silenciosa": true
+    },
+    {
       "versao": "2.7.25",
       "data": "05/12/2026",
       "titulo": "Consulta procurada em destaque na agenda",

@@ -9,3 +9,5 @@ __pycache__/
 *.pyc
 .DS_Store
 tools/impressos/out/
+# ajustes do docker compose só deste servidor
+docker-compose.override.yml
