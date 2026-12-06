@@ -47,11 +47,16 @@ var $selecionaPesquisa = $('#pesquisa_str_iniciar').selectize({
     searchField: ['paciente', 'codigo', 'cpf', 'nasc'],
     options: [],
     create: false,
-    // os achados pelo som ("Cananda" -> Canança) aparecem mesmo sem as letras pesquisadas no nome
+    // A lista já vem filtrada do servidor, que ignora acentos e acha pelo som. Aqui a caixa filtra
+    // de novo: sem acento no texto ("Sônia" acha "SONIA") e o que o servidor achou para este mesmo
+    // texto sempre aparece ("Cananda" -> Canança), do mais parecido para o menos.
     score: function (search) {
-        var padrao = this.getScoreFunction(search);
-        // na ordem do servidor: do mais parecido para o menos
-        return function (item) { return item.fonetica ? 1 - (item.$order || 0) / 100000 : padrao(item); };
+        var semAcento = String(search || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+        var padrao = this.getScoreFunction(semAcento);
+        return function (item) {
+            if (item._busca === search) { return Math.max(padrao(item), 1 - (item._pos || 0) / 100000); }
+            return padrao(item);
+        };
     },
     render: {
         option: function(item, escape) {
@@ -64,6 +69,7 @@ var $selecionaPesquisa = $('#pesquisa_str_iniciar').selectize({
         }
     },
     load: function(query, callback) {
+        var sz = this;
         timer_select && clearTimeout(timer_select)
         timer_select = setTimeout(function() {
             if (request_select) {
@@ -80,6 +86,12 @@ var $selecionaPesquisa = $('#pesquisa_str_iniciar').selectize({
                         toastr.error('Não foi encontrado o prontuário em nossa base de dados', 'Prontuário não encontrado!');
                         callback();
                     } else {
+                        // marca o que veio para este texto (também nos pacientes que já estavam na lista)
+                        data.forEach(function (d, i) {
+                            d._busca = query; d._pos = i;
+                            var o = sz.options[String(d.id)];
+                            if (o) { o._busca = query; o._pos = i; }
+                        });
                         if (data[0] && data[0].fonetica) {
                             toastr.info('Nenhum nome igual a "' + query + '". Mostrando os nomes parecidos (sem acento e pelo som).', 'Nomes parecidos');
                         }

@@ -536,7 +536,9 @@ exata do nome não acha ninguém, `/cadastros/paciente/LocalizaPaciente/` procur
 Cada palavra pesquisada tem de combinar com uma palavra do nome, em qualquer ordem; "da", "de",
 "do", "das" e "dos" não contam. Quando a pesquisa exata acha alguém, nada muda. Os achados vêm
 com `"fonetica": true`: a caixa de pesquisa os mostra mesmo sem as letras digitadas no nome e
-avisa "Nomes parecidos". Os nomes ficam na memória por 3 minutos e são relidos quando um
+avisa "Nomes parecidos". A caixa de pesquisa também passou a ignorar acentos ao filtrar a lista
+(2.7.29): no MySQL, que já ignora acentos, o servidor achava "SONIA" para "Sônia", mas a caixa
+escondia o resultado porque comparava o texto com acento. Os nomes ficam na memória por 3 minutos e são relidos quando um
 paciente é gravado ou excluído. Teste: `node tools/testes/pesquisa-paciente.js`.
 
 ## Pesquisa de paciente com as palavras em qualquer ordem (2.7.20)
