@@ -2,6 +2,25 @@
   "LEIA": "Histórico de versões do AppClinic e do Inno (o mesmo arquivo nos dois). A primeira é a atual. Para uma versão nova use: node tools/versao/nova.js",
   "versoes": [
     {
+      "versao": "2.7.30",
+      "data": "08/12/2026",
+      "titulo": "Histórico de entradas por dia e correção na Agenda",
+      "itens": [
+        {
+          "tipo": "correcao",
+          "texto": "O histórico de entradas e saídas (Uso do visual) não mostrava quem trabalhou o dia todo sem fazer login de novo (sessão aberta em outro dia): agora cada dia de uso tem a sua linha, marcada \"já conectado\""
+        },
+        {
+          "tipo": "correcao",
+          "texto": "Agenda aberta pela aba Agendamentos do paciente: erro \"reading 'top'\" quando a tabela se atualizava enquanto procurava a consulta"
+        },
+        {
+          "tipo": "melhoria",
+          "texto": "O aviso de tela que não carregou mostra o arquivo e a linha do erro, para o suporte"
+        }
+      ]
+    },
+    {
       "versao": "2.7.29",
       "data": "06/12/2026",
       "titulo": "Pesquisa por voz com acento",

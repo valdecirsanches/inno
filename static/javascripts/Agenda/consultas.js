@@ -1685,6 +1685,8 @@ function FormatoConvenio(value, row, index){
         clearInterval(relogio);
         setTimeout(function () {
             var $tr2 = $('#tabelaConsultas tbody tr[data-uniqueid="' + alvo + '"]');
+            // a tabela pode ter sido redesenhada (atualização automática) nesse meio-tempo: tenta de novo
+            if (!$tr2.length || !$tr2.offset()) { feito = false; return; }
             var topo = $tr2.offset().top - Math.max(120, $(window).height() / 3);
             $('html, body').animate({ scrollTop: Math.max(0, topo) }, 400);
             destacada = true;

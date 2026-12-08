@@ -320,7 +320,7 @@ function TestaWebhookWhatsapp() {
         ReadClinica(row);
         setTimeout(function () {
             var $s = $('.clinica-secao-whatsapp');
-            if (!$s.length) { return; }
+            if (!$s.length || !$s.offset()) { return; }
             $('html, body').animate({ scrollTop: Math.max(0, $s.offset().top - 90) }, 300);
             $s.addClass('clinica-secao-destaque');
             setTimeout(function () { $s.removeClass('clinica-secao-destaque'); }, 2500);

@@ -633,6 +633,12 @@ trocas de visual.
   (processo, logins, gravações, logouts, sessões de hoje no banco e os 20 últimos erros).
 - Teste: `node tools/testes/uso-visual.js` e `node tools/testes/uso-appclinic.js ../appclinic ~/venv-dj/bin/python`.
 
+**Uma linha por dia de uso (2.7.30).** A sessão dura 14 dias contados do último uso, e quem nunca
+clica em Sair (comum nos consultórios) ficava com uma linha só, com a entrada de dias atrás: o
+trabalho do dia não aparecia no histórico. Agora, no primeiro acesso de cada dia, a sessão ganha
+a linha do dia (`sid@AAAA-MM-DD`), com a entrada nesse acesso e a marca "(já conectado)"; a linha
+do dia anterior fica com a saída no último acesso daquele dia.
+
 ## Janela do paciente da Agenda e do atendimento no visual moderno (2.7.13)
 
 A janela `#modalCadastrar` ("Cadastra Novo Paciente", na Agenda e no atendimento) ganha no

@@ -50,6 +50,24 @@ const base = require('./base');
       const s = d.sessoes.find((x) => x.ip === '10.0.0.9');
       if (!s || s.situacao !== 'sem_uso' || s.saida !== quarentaMin) throw new Error(JSON.stringify(s));
     });
+    await t.confere('quem não sai e continua no dia seguinte ganha a linha do dia (entrada = 1º acesso, "já conectado")', async () => {
+      const db = require('../../server/db');
+      const original = db.agora;
+      const amanha = new Date(Date.now() + 86400000);
+      const dia = `${amanha.getFullYear()}-${String(amanha.getMonth() + 1).padStart(2, '0')}-${String(amanha.getDate()).padStart(2, '0')}`;
+      db.agora = () => original().replace(/^\d{4}-\d{2}-\d{2}/, dia);
+      try {
+        await tela('/agenda/consultas/'); await tela('/cadastros/paciente/');
+        await new Promise((ok) => setTimeout(ok, 200));
+        const d = await (await t.vai('/inno/visual/dados/?dias=7')).json();
+        const doDia = d.sessoes.filter((x) => x.entrada.startsWith(dia));
+        if (doDia.length !== 1 || !doDia[0].entrada_aproximada || doDia[0].situacao !== 'conectado') throw new Error(JSON.stringify(d.sessoes));
+        const login = d.sessoes.find((x) => !x.entrada.startsWith(dia) && !x.entrada_aproximada && x.ip !== '10.0.0.9');
+        if (!login) throw new Error('a linha do login sumiu: ' + JSON.stringify(d.sessoes));
+        const ids = t.sq.prepare("SELECT sid FROM inno_sessoes WHERE sid LIKE ?").all('%@' + dia).length;
+        if (ids !== 1) throw new Error('sid do dia: ' + ids);
+      } finally { db.agora = original; }
+    });
     await t.confere('página abre para o administrador', async () => {
       const h = await tela('/inno/visual/');
       if (!h.includes('Uso do visual moderno') || !h.includes('uvSituacao')) throw new Error(h.slice(0, 300));

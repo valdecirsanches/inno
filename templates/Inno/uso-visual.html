@@ -122,7 +122,7 @@
                     var como = { logout: 'Logout', sem_uso: 'fechou sem sair (30 min sem uso)', conectado: 'ainda conectado' }[x.situacao];
                     var vis = tag(x.visual_entrada) + (x.visual && x.visual !== x.visual_entrada ? ' → ' + tag(x.visual) : '');
                     return '<tr><td>' + quem(x.usuario, x.login) + '</td>' +
-                        '<td>' + esc(br(x.entrada)) + (x.entrada_aproximada ? ' <span class="uv-aprox" title="sessão aberta antes do registro começar: hora do primeiro acesso anotado">(aprox.)</span>' : '') + '</td>' +
+                        '<td>' + esc(br(x.entrada)) + (x.entrada_aproximada ? ' <span class="uv-aprox" title="já estava conectado (sem novo login): hora do primeiro acesso do dia">(já conectado)</span>' : '') + '</td>' +
                         '<td>' + esc(x.saida ? br(x.saida) : '—') + '</td><td><span class="uv-saida ' + x.situacao + '">' + como + '</span></td>' +
                         '<td>' + duracao(x.entrada, x.saida || d.agora) + '</td><td>' + sis(x.sistema) + '</td><td>' + vis + '</td>' +
                         '<td class="uv-pc">' + esc(x.navegador || '') + (x.ip ? '<br>' + esc(x.ip) : '') + '</td></tr>';

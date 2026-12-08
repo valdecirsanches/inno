@@ -70,6 +70,7 @@ function garanteTabelas() {
       }
       // sessões "fantasma" da 2.7.15 (entrada aproximada, nenhum uso, sem Logout): apaga
       await db.knex(SESSOES).where({ entrada_aproximada: true }).whereNull('saida')
+        .where('sid', 'like', 'aprox-%').where('sid', 'not like', '%@%')
         .whereRaw('?? = ??', ['entrada', 'ultimo']).del().catch(() => {});
     })().catch((e) => { pronta = null; anotaErro('criar as tabelas', e); throw e; });
   }
@@ -100,6 +101,18 @@ function navegadorDe(req) {
 }
 const novoSid = () => require('crypto').randomBytes(12).toString('hex');
 
+/**
+ * Uma linha por dia de uso (2.7.30): a sessão dura 14 dias contados do último uso, e quem nunca
+ * clica em Sair ficava com uma linha só, com a entrada de dias atrás, e o trabalho de hoje não
+ * aparecia no histórico. No dia do login a linha é a do login (sid); nos outros dias é
+ * "sid@AAAA-MM-DD", com a entrada no primeiro acesso do dia.
+ */
+function chaveDoDia(req, carimbo) {
+  const dia = carimbo.slice(0, 10);
+  if (!req.session.sdia) req.session.sdia = dia;
+  return req.session.sdia === dia ? req.session.sid : `${req.session.sid}@${dia}`;
+}
+
 async function grava(p, entrada) {
   try { await gravaSemDiag(p, entrada); diag.gravacoes++; } catch (e) { anotaErro('gravar sessão', e, `usuário ${p.id}`); throw e; }
 }
@@ -120,6 +133,7 @@ async function abreSessao(req, u) {
     if (!req.session || !u) return;
     const sid = novoSid();
     req.session.sid = sid;
+    req.session.sdia = db.agora().slice(0, 10);
     const visual = ((await require('./preferencias').le(u.id)).menu === 'moderno') ? 'moderno' : 'classico';
     const carimbo = db.agora().slice(0, 19);
     const p = { sid, id: u.id, visual, ultimo: carimbo, pedidos: 1, gravado: 0, ip: ipDe(req), navegador: navegadorDe(req) };
@@ -132,8 +146,8 @@ async function abreSessao(req, u) {
 /** Logout: fecha a sessão (chamada antes do sai()) */
 async function fechaSessao(req) {
   try {
-    const sid = req.session && req.session.sid;
-    if (!sid) return;
+    if (!req.session || !req.session.sid) return;
+    const sid = chaveDoDia(req, db.agora().slice(0, 19));
     const p = pendente.get(sid);
     if (p && p.pedidos) await grava(p);
     pendente.delete(sid);
@@ -159,7 +173,7 @@ function middleware(req, res, next) {
       // sessão de antes do registro: um identificador fixo por usuário e dia (a tela faz vários
       // pedidos ao mesmo tempo e um sid sorteado em cada um abria várias sessões "fantasma")
       if (!req.session.sid) req.session.sid = `aprox-${u.id}-${carimbo.slice(0, 10)}`;
-      const sid = req.session.sid;
+      const sid = chaveDoDia(req, carimbo);
       let p = pendente.get(sid);
       if (!p) { p = { sid, id: u.id, visual, ultimo: carimbo, pedidos: 0, gravado: 0, ip: ipDe(req), navegador: navegadorDe(req) }; pendente.set(sid, p); }
       p.ultimo = carimbo; p.visual = visual; p.pedidos += 1;

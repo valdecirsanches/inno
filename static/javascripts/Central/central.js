@@ -409,7 +409,8 @@
     $(document).on('click', '.cen-kpi[data-filtro]', function () {
         var f = $(this).data('filtro');
         $('#cenAbas a[data-filtro="' + f + '"]').trigger('click');
-        $('html, body').animate({ scrollTop: $('#cenLinha').offset().top - 120 }, 300);
+        var $l = $('#cenLinha');
+        if ($l.length && $l.offset()) { $('html, body').animate({ scrollTop: $l.offset().top - 120 }, 300); }
     });
     $('#cenMedico').on('change', function () { $('#cenMedico').blur(); carrega(); });
     $('#cenModoPainel').on('click', function () {

@@ -23,7 +23,8 @@
                 d.id = 'inno-falha-tela';
                 d.style.cssText = 'position:fixed;top:0;left:0;right:0;z-index:100000;background:#ed5565;color:#fff;padding:10px 16px;font:14px sans-serif;text-align:center;box-shadow:0 2px 6px rgba(0,0,0,.3)';
                 d.innerHTML = 'Esta tela não carregou por completo e pode não salvar. Aperte <b>Ctrl+F5</b> para recarregar. ' +
-                    'Se continuar, avise o suporte. <small style="opacity:.8">(' + String(e.message || '').replace(/</g, '&lt;') + ')</small>';
+                    'Se continuar, avise o suporte. <small style="opacity:.8">(' + String(e.message || '').replace(/</g, '&lt;') +
+                    ' em ' + String(e.filename).split('/static/javascripts/')[1].split('?')[0].replace(/</g, '&lt;') + ':' + (e.lineno || '?') + ')</small>';
                 document.body.appendChild(d);
             };
             if (document.body) { poe(); } else { document.addEventListener('DOMContentLoaded', poe); }
