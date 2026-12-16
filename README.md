@@ -732,6 +732,14 @@ O Inno reproduz até os erros do AppClinic, porque as telas contam com eles. As 
   o recibo novo usa o paciente da ficha (antes lia o campo ID do próprio recibo); erro de
   validação na tela de pacientes volta a marcar os campos (a tela esperava `erro === true`).
   Teste: `node tools/testes/paciente-sobrepoe.js`.
+- "Gerenciar logs" (`/logs/painel/`, 2.7.33): o AppClinic monta o log inteiro numa página só
+  (com o volume de hoje, o navegador travava). O Inno aplica os filtros que a tela já tinha e
+  o Django ignorava (usuário, data de início e de fim; a lista de usuários agora vem preenchida),
+  abre nos últimos 7 dias e mostra no máximo 1000 registros, os mais recentes, com um aviso
+  quando há mais (e o atalho para a Auditoria). Busca pela chave (`id`), porque `created_at`
+  não tem índice, e ordena por `created_at` como o Django. Com 300 mil registros no MySQL:
+  53 ms. Na comparação, `GET /logs/painel/` aparece diferente por isso.
+  Teste: `node tools/testes/logs-painel.js`.
 - Troca da pessoa de um prontuário (2.7.32): o nome de um paciente já cadastrado não vira o de
   outra pessoa sem confirmação. Se o nome novo não tem nenhuma palavra em comum com o antigo
   (sem acento, sem "da/de/dos", palavras de 3 letras ou mais), o `SalvaPaciente` não grava e

@@ -77,6 +77,7 @@ O dono do projeto fala português: responda em português.
   `node tools/testes/uso-appclinic.js ../appclinic ~/venv-dj/bin/python` (entradas e saídas pelo AppClinic) e
   `node tools/testes/pesquisa-paciente.js` (pesquisa com as palavras do nome em qualquer ordem) e
   `node tools/testes/auditoria.js` (auditoria de tudo o que os usuários gravam, antes e depois) e
+  `node tools/testes/logs-painel.js` (Gerenciar logs com muito volume: período, limite e filtros) e
   `node tools/testes/evolution/roda.js ../appclinic ~/venv-dj/bin/python` (Evolution API e WAHA
   pelo `.env`, no AppClinic e no Inno) e `node tools/testes/evolution-reconecta.js`
   (reconexão da Evolution no "Connection Closed"),
@@ -89,7 +90,8 @@ O dono do projeto fala português: responda em português.
 - **Comparação com o AppClinic de verdade** (o teste mais importante): `tools/comparacao/`
   sobe o Django original e o Inno no mesmo banco de teste e compara respostas e tabelas
   passo a passo (veja `tools/comparacao/LEIAME.md`). Rode os três roteiros depois de
-  qualquer mudança; hoje todos dão iguais, fora as diferenças documentadas no README.
+  qualquer mudança; hoje todos dão iguais, fora as diferenças documentadas no README
+  (`POST /login/` e `GET /logs/painel/` no roteiro.js).
   Mexeu em imagens/anexos: rode também o `roteiro-extras.js` (com uma nuvem e `NUVEM_URL`).
 - Impressos (PDF): `tools/impressos/` roda os `reports.py` originais e compara página a página
   (veja `tools/impressos/LEIAME.md`). Rode de novo ao mexer em `server/util/pdf.js`.
