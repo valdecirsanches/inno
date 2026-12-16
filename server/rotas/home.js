@@ -83,6 +83,7 @@ module.exports = function (app) {
   app.all('/mudar_senha/', (req, res, next) => (req.method === 'PUT' ? (req.method = 'POST', next()) : next()));
   // preferências do usuário no Inno (estilo do menu e da tela de pacientes)
   require('../util/lentidao').rota(app);
+  require('../util/auditoria').rotas(app);   // auditoria de tudo o que os usuários gravam (administradores)
   require('../util/uso-visual').rotas(app);   // quem usa o visual moderno (administradores)   // lista dos pedidos lentos (administradores)
   app.post('/inno/preferencias/', a(async (req, res) => {
     const chave = String(req.POST.get('chave') || ''), valor = String(req.POST.get('valor') || '');

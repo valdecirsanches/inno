@@ -520,6 +520,29 @@ selecionada e da área da prescrição ficam as originais, na Agenda, na lista d
 no prontuário. O moderno muda só tamanho, espaço e cantos (e o menu e o cabeçalho da página).
 Ao mexer no visual moderno, confira as cores das duas versões com `getComputedStyle`.
 
+## Auditoria: tudo o que os usuários gravam, com antes e depois (2.7.31, só do Inno)
+
+Toda gravação feita durante um pedido de usuário (INSERT, UPDATE ou DELETE em qualquer tabela,
+pelo `modelo.salva` ou direto pelo knex) vai para a tabela `inno_auditoria`
+(`server/util/auditoria.js`, que envolve o executor de consultas do knex):
+
+- data/hora, usuário (id e login), IP, tela (método e endereço), tabela, operação e id do registro;
+- **antes**: as linhas atingidas, lidas com o mesmo WHERE antes de alterar ou excluir;
+- **depois**: as linhas como ficaram (na inclusão, a linha gravada); e a lista dos campos alterados;
+- uma linha de auditoria por registro atingido (até 500 por comando; o total fica anotado).
+
+O registro vai na mesma conexão/transação da gravação: se ela for desfeita, a auditoria também.
+Falha na auditoria nunca impede a gravação (fica no log do servidor). Senhas, tokens e chaves
+aparecem como `***` (a lista de alterados mostra se mudaram). Não entram as tabelas que mudam
+sozinhas a cada acesso (`inno_sessoes`, `inno_visual_trocas`, `django_session`) nem o log antigo
+(`tb_usuarios_log`). Scripts de manutenção (fora de um pedido) não são auditados.
+
+Página `/inno/auditoria/` (só administradores; atalho "Auditoria (antes e depois)" no menu do
+usuário, nos dois visuais): filtros por período, usuário, tabela, operação, id do registro e texto
+nos dados; cada linha abre os campos antes e depois, com "só os alterados", "Histórico deste
+registro" e "Baixar JSON". Também abre já filtrada: `/inno/auditoria/?tabela=paciente&registro=49758`.
+Testes: `node tools/testes/auditoria.js`.
+
 ## Pesquisa de paciente sem acento e pelo som (2.7.28, só do Inno)
 
 O banco compara letra por letra: "sônia" (como o reconhecimento de voz escreve) não achava

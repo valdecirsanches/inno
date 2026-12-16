@@ -2,6 +2,21 @@
   "LEIA": "Histórico de versões do AppClinic e do Inno (o mesmo arquivo nos dois). A primeira é a atual. Para uma versão nova use: node tools/versao/nova.js",
   "versoes": [
     {
+      "versao": "2.7.31",
+      "data": "16/12/2026",
+      "titulo": "Auditoria com antes e depois",
+      "itens": [
+        {
+          "tipo": "novo",
+          "texto": "Auditoria de tudo o que os usuários gravam, alteram ou excluem: data/hora, usuário, tela, tabela, registro e os dados antes e depois (JSON)"
+        },
+        {
+          "tipo": "novo",
+          "texto": "Página Auditoria (administradores, no menu do usuário): filtros por período, usuário, tabela, registro e texto; campos alterados lado a lado, histórico do registro e download do JSON"
+        }
+      ]
+    },
+    {
       "versao": "2.7.30",
       "data": "08/12/2026",
       "titulo": "Histórico de entradas por dia e correção na Agenda",

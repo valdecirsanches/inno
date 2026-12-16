@@ -1,0 +1,161 @@
+{% extends "Base/base.html" %}
+{# Só do Inno: auditoria de tudo o que os usuários gravam, com os dados antes e depois (administradores) #}
+
+{% block head %}
+    {{ super() }}
+    <style>
+        .au { padding-bottom: 40px; clear: both; width: 100%; display: block; }
+        .au-bloco { background: #fff; border-radius: 14px; padding: 14px 18px; margin-bottom: 16px; box-shadow: 0 6px 20px rgba(15, 27, 51, .07); }
+        .au-filtros { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end; }
+        .au-filtros label { display: flex; flex-direction: column; font-size: 10.5px; font-weight: 700; letter-spacing: .5px; text-transform: uppercase; color: #6b7a8c; gap: 3px; margin: 0; }
+        .au-filtros input, .au-filtros select { height: 32px; border: 1px solid #d8dee8; border-radius: 8px; padding: 0 8px; font-size: 13px; font-weight: 400; text-transform: none; letter-spacing: 0; color: #1f2d3d; min-width: 120px; }
+        .au-filtros .au-largo { min-width: 220px; }
+        .au-resumo { margin: 10px 0 0; color: #6b7a8c; font-size: 12.5px; }
+        .au table { width: 100%; font-size: 12.5px; }
+        .au th { font-size: 10.5px; text-transform: uppercase; letter-spacing: .5px; color: #6b7a8c; padding: 6px 8px; border-bottom: 2px solid #eef2f6; white-space: nowrap; }
+        .au td { padding: 6px 8px; border-bottom: 1px solid #f1f4f8; vertical-align: top; }
+        .au tbody tr { cursor: pointer; } .au tbody tr:hover td { background: #f7fafc; }
+        .au-op { display: inline-block; padding: 1px 9px; border-radius: 999px; font-size: 11px; font-weight: 700; white-space: nowrap; }
+        .au-op.insert { background: #e6fbf0; color: #15803d; } .au-op.update { background: #eef2ff; color: #3730a3; } .au-op.delete { background: #fef2f2; color: #b91c1c; }
+        .au-reg { color: #12305a; font-weight: 600; } .au-reg small { display: block; color: #6b7a8c; font-weight: 400; }
+        .au-mud { font-size: 12px; line-height: 1.45; } .au-mud b { color: #51637a; font-weight: 600; }
+        .au-de { color: #b91c1c; text-decoration: line-through; } .au-para { color: #15803d; }
+        .au-tela { color: #8a97a8; font-size: 11.5px; word-break: break-all; }
+        .au-vazio { color: #94a3b8; padding: 14px 0; }
+        .au-pag { margin-top: 10px; display: flex; gap: 8px; align-items: center; justify-content: flex-end; font-size: 12.5px; color: #6b7a8c; }
+        .au-fundo { position: fixed; inset: 0; z-index: 3000; background: rgba(15, 27, 51, .55); display: flex; align-items: flex-start; justify-content: center; padding: 40px 16px; overflow: auto; }
+        .au-janela { background: #fff; border-radius: 14px; width: 100%; max-width: 1100px; padding: 18px 22px; box-shadow: 0 24px 80px rgba(0, 0, 0, .35); }
+        .au-janela h3 { margin: 0 0 4px; font-size: 17px; color: #12305a; } .au-janela .au-sub { color: #6b7a8c; font-size: 12.5px; margin-bottom: 12px; }
+        .au-janela table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+        .au-janela th { font-size: 10.5px; text-transform: uppercase; letter-spacing: .5px; color: #6b7a8c; padding: 6px 10px; border-bottom: 2px solid #eef2f6; text-align: left; }
+        .au-janela th:first-child { width: 200px; }
+        .au-janela td { padding: 5px 10px; border-bottom: 1px solid #f1f4f8; vertical-align: top; }
+        .au-janela table td { font-family: monospace; font-size: 12px; white-space: pre-wrap; word-break: break-word; max-width: 420px; }
+        .au-janela tr.au-mudou td { background: #fffbeb; } .au-janela tr.au-mudou td:first-child { font-weight: 700; color: #92400e; }
+        .au-janela tbody tr { cursor: default; }
+        .au-acoes { display: flex; gap: 8px; justify-content: flex-end; margin-top: 12px; }
+        .au-so { font-size: 12px; color: #51637a; margin-left: 10px; font-weight: 400; }
+    </style>
+{% endblock %}
+
+{% block container_cabecalho %}
+    <div class="col-lg-10"><h2>Auditoria</h2>
+        <ol class="breadcrumb"><li>Tudo o que foi gravado, alterado ou excluído pelos usuários, com os dados antes e depois</li></ol></div>
+{% endblock %}
+
+{% block cabecalho_botoes %}{% endblock %}
+
+{% block container_corpo %}
+<div class="au">
+    <div class="au-bloco">
+        <form class="au-filtros" id="auFiltros" autocomplete="off">
+            <label>De <input type="date" name="de" id="auDe"></label>
+            <label>Até <input type="date" name="ate" id="auAte"></label>
+            <label>Usuário <input type="text" name="usuario" placeholder="login ou id"></label>
+            <label>Tabela <select name="tabela" id="auTabela" class="au-largo"><option value="">todas</option></select></label>
+            <label>Operação <select name="operacao"><option value="">todas</option><option value="insert">Inclusão</option><option value="update">Alteração</option><option value="delete">Exclusão</option></select></label>
+            <label>Registro (id) <input type="text" name="registro" placeholder="ex.: 49758" style="min-width:100px"></label>
+            <label>Texto nos dados <input type="text" name="texto" class="au-largo" placeholder="ex.: nome, CPF, código"></label>
+            <button type="submit" class="btn btn-primary btn-sm"><i class="fa fa-search"></i> Pesquisar</button>
+        </form>
+        <div class="au-resumo" id="auResumo"></div>
+    </div>
+
+    <div class="au-bloco">
+        <table><thead><tr><th>Data/hora</th><th>Usuário</th><th>Operação</th><th>Tabela</th><th>Registro</th><th>O que mudou</th><th>Tela</th></tr></thead>
+            <tbody id="auLista"></tbody></table>
+        <div class="au-pag" id="auPag"></div>
+    </div>
+</div>
+{% endblock %}
+
+{% block js %}
+    {{ super() }}
+    <script>
+    (function () {
+        var NOME_OP = { insert: 'Inclusão', update: 'Alteração', delete: 'Exclusão' };
+        var pagina = 1;
+        function esc(t) { return $('<div>').text(t == null ? '' : String(t)).html(); }
+        function br(q) { var m = /^(\d{4})-(\d{2})-(\d{2})[ T](\d{2}:\d{2}:\d{2})/.exec(q || ''); return m ? m[3] + '/' + m[2] + '/' + m[1] + ' ' + m[4] : (q || ''); }
+        function val(v) { if (v === null || v === undefined) { return '∅'; } var t = typeof v === 'object' ? JSON.stringify(v) : String(v); return t.length > 60 ? t.slice(0, 60) + '…' : (t === '' ? '(vazio)' : t); }
+        function iso(d) { return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
+        var hoje = new Date(); var semana = new Date(Date.now() - 6 * 86400000);
+        $('#auDe').val(iso(semana)); $('#auAte').val(iso(hoje));
+        // vindo de outra tela: /inno/auditoria/?tabela=paciente&registro=49758
+        (location.search.slice(1).split('&')).forEach(function (p) {
+            var kv = p.split('='); if (!kv[0]) { return; }
+            var $c = $('#auFiltros [name="' + kv[0] + '"]'); if ($c.length) { $c.val(decodeURIComponent((kv[1] || '').replace(/\+/g, ' '))); if (kv[0] === 'registro') { $('#auDe').val(''); } }
+        });
+
+        function carrega() {
+            var dados = $('#auFiltros').serialize() + '&pagina=' + pagina;
+            $('#auLista').html('<tr><td colspan="7" class="au-vazio"><i class="fa fa-spinner fa-spin"></i> Carregando…</td></tr>');
+            $.ajax({ url: '/inno/auditoria/dados/', data: dados, dataType: 'json' }).done(function (d) {
+                var sel = $('#auTabela').val();
+                $('#auTabela').html('<option value="">todas</option>' + d.tabelas.map(function (t) { return '<option value="' + esc(t.tabela) + '">' + esc(t.nome) + ' (' + esc(t.tabela) + ')</option>'; }).join(''));
+                if (sel && !$('#auTabela option[value="' + sel + '"]').length) { $('#auTabela').append('<option value="' + esc(sel) + '">' + esc(sel) + '</option>'); }
+                $('#auTabela').val(sel);
+                $('#auResumo').text(d.total + ' registro(s) de auditoria encontrados.');
+                $('#auLista').html(d.itens.length ? d.itens.map(function (x) {
+                    var mud = '';
+                    if (x.operacao === 'update') {
+                        mud = x.mudancas.length ? x.mudancas.slice(0, 4).map(function (m) {
+                            return '<div><b>' + esc(m.campo) + ':</b> <span class="au-de">' + esc(val(m.antes)) + '</span> → <span class="au-para">' + esc(val(m.depois)) + '</span></div>';
+                        }).join('') + (x.mudancas.length > 4 ? '<div>+' + (x.mudancas.length - 4) + ' campo(s)</div>' : '') : '<span class="au-tela">gravou sem mudar nada</span>';
+                    } else if (x.operacao === 'insert') { mud = '<span class="au-para">registro novo</span>'; } else { mud = '<span class="au-de">registro excluído</span>'; }
+                    if (x.total > 1) { mud += '<div class="au-tela">(o comando atingiu ' + x.total + ' registros)</div>'; }
+                    return '<tr data-id="' + x.id + '"><td style="white-space:nowrap">' + esc(br(x.quando)) + '</td><td>' + esc(x.usuario) + (x.ip ? '<div class="au-tela">' + esc(x.ip) + '</div>' : '') + '</td>' +
+                        '<td><span class="au-op ' + x.operacao + '">' + NOME_OP[x.operacao] + '</span></td><td>' + esc(x.tabela_nome) + '<div class="au-tela">' + esc(x.tabela) + '</div></td>' +
+                        '<td class="au-reg">' + esc(x.registro || '—') + (x.resumo ? '<small>' + esc(x.resumo) + '</small>' : '') + '</td>' +
+                        '<td class="au-mud">' + mud + '</td><td class="au-tela">' + esc(x.tela) + '</td></tr>';
+                }).join('') : '<tr><td colspan="7" class="au-vazio">Nada encontrado com esses filtros. (A auditoria começou na versão 2.7.31.)</td></tr>');
+                $('#auPag').html(d.paginas > 1 ? '<button class="btn btn-default btn-xs" data-p="' + (d.pagina - 1) + '"' + (d.pagina <= 1 ? ' disabled' : '') + '>‹ anterior</button>' +
+                    ' página ' + d.pagina + ' de ' + d.paginas + ' <button class="btn btn-default btn-xs" data-p="' + (d.pagina + 1) + '"' + (d.pagina >= d.paginas ? ' disabled' : '') + '>próxima ›</button>' : '');
+            }).fail(function () { $('#auLista').html('<tr><td colspan="7" class="au-vazio">Não foi possível carregar.</td></tr>'); });
+        }
+
+        function detalhe(id) {
+            $.ajax({ url: '/inno/auditoria/registro/' + id + '/', dataType: 'json' }).done(function (r) {
+                var a = r.antes || {}, d = r.depois || {};
+                var campos = Object.keys(Object.assign({}, a, d));
+                var alt = (r.alterados || '').split(',').filter(Boolean);
+                var linhas = campos.map(function (k) {
+                    var mudou = alt.indexOf(k) >= 0;
+                    var f = function (v) { return v === undefined ? '' : (v === null ? '∅' : (typeof v === 'object' ? JSON.stringify(v) : String(v))); };
+                    return '<tr class="' + (mudou ? 'au-mudou' : '') + '" data-mudou="' + (mudou ? 1 : 0) + '"><td>' + esc(k) + '</td><td>' + esc(r.antes ? f(a[k]) : '') + '</td><td>' + esc(r.depois ? f(d[k]) : '') + '</td></tr>';
+                }).join('');
+                var $j = $('<div class="au-fundo"><div class="au-janela">' +
+                    '<h3>' + NOME_OP[r.operacao] + ' em ' + esc(r.tabela_nome) + ' · registro ' + esc(r.registro || '—') + '</h3>' +
+                    '<div class="au-sub">' + esc(br(r.quando)) + ' · ' + esc(r.usuario || '(sem login)') + (r.ip ? ' · ' + esc(r.ip) : '') + ' · ' + esc(r.metodo + ' ' + r.rota) +
+                    (alt.length ? '<label class="au-so"><input type="checkbox" class="au-so-mudou"> mostrar só os ' + alt.length + ' campo(s) alterado(s)</label>' : '') + '</div>' +
+                    '<table><thead><tr><th>Campo</th><th>Antes</th><th>Depois</th></tr></thead><tbody>' + linhas + '</tbody></table>' +
+                    '<div class="au-acoes"><button class="btn btn-default btn-sm au-json"><i class="fa fa-download"></i> Baixar JSON</button>' +
+                    (r.registro ? '<button class="btn btn-default btn-sm au-hist"><i class="fa fa-history"></i> Histórico deste registro</button>' : '') +
+                    '<button class="btn btn-primary btn-sm au-fecha">Fechar</button></div></div></div>');
+                $('body').append($j);
+                $j.on('click', function (e) { if (e.target === this) { $j.remove(); } });
+                $j.find('.au-fecha').on('click', function () { $j.remove(); });
+                $j.find('.au-so-mudou').on('change', function () { $j.find('tbody tr[data-mudou="0"]').toggle(!this.checked); });
+                $j.find('.au-hist').on('click', function () {
+                    $j.remove();
+                    $('#auFiltros')[0].reset(); $('#auDe').val(''); $('#auAte').val(iso(new Date()));
+                    $('#auTabela').val(r.tabela); $('#auFiltros [name="registro"]').val(r.registro);
+                    pagina = 1; carrega();
+                });
+                $j.find('.au-json').on('click', function () {
+                    var blob = new Blob([JSON.stringify(r, null, 2)], { type: 'application/json' });
+                    var link = document.createElement('a'); link.href = URL.createObjectURL(blob);
+                    link.download = 'auditoria-' + r.id + '-' + r.tabela + '-' + (r.registro || '') + '.json';
+                    document.body.appendChild(link); link.click(); link.remove();
+                });
+                $(document).one('keydown', function (e) { if (e.key === 'Escape') { $j.remove(); } });
+            });
+        }
+
+        $('#auFiltros').on('submit', function (e) { e.preventDefault(); pagina = 1; carrega(); });
+        $('#auPag').on('click', 'button[data-p]', function () { pagina = parseInt($(this).data('p'), 10) || 1; carrega(); });
+        $('#auLista').on('click', 'tr[data-id]', function () { detalhe($(this).data('id')); });
+        carrega();
+    })();
+    </script>
+{% endblock %}

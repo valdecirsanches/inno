@@ -137,6 +137,11 @@ var InnoMenu = (function () {
         $(document).on('click', '.mm-troca-estilo', function (e) { e.preventDefault(); alterna(); });
         $('.mm-troca-estilo span').text(moderno() ? 'Visual clássico' : 'Visual moderno');
         if (moderno()) { monta(); marcaAtual(); }
+        // superusuário (o único que vê "Gerenciar logs"): atalho para a auditoria, nos dois visuais
+        var $logsAud = $('.profile-element .dropdown-menu a[href="/logs/painel/"]').closest('li');
+        if ($logsAud.length && !$('.mm-auditoria').length) {
+            $logsAud.after('<li class="mm-auditoria"><a href="/inno/auditoria/">Auditoria (antes e depois)</a></li>');
+        }
         // escolha antiga só deste navegador: passa a ser do usuário
         if (window.__innoPref && window.__innoPref.menuDoNavegador) { grava(window.__innoPref.menuDoNavegador); }
     });

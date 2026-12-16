@@ -46,6 +46,9 @@ app.use((req, res, next) => {
   next();
 });
 
+// auditoria: guarda o pedido para saber quem gravou cada dado (/inno/auditoria/)
+const auditoria = require('./util/auditoria');
+app.use(auditoria.middleware);
 app.use(sessao);
 app.use(usuario);
 app.use(csrf.middleware((req) => require('./rotas').isentoCsrf(req)));

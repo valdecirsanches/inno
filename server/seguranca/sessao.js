@@ -62,6 +62,7 @@ async function usuario(req, res, next) {
 
 function entra(req, u) {
   req.session = { uid: u.id, hash: hashDaSessao(u.password, config.segredo) };
+  req._auditoriaUsuario = u;   // a auditoria do login sabe quem entrou
 }
 
 function sai(req) { req.session = null; }

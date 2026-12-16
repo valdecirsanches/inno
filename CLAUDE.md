@@ -49,6 +49,8 @@ O dono do projeto fala português: responda em português.
   `media/` passa por ele. A pasta `MEDIA_ROOT` (a do AppClinic) só é lida: pela migração
   (`tools/nuvem/migra-media.js`) e quando um arquivo ainda não está na nuvem, que então é
   copiado para lá na hora. Não volte a gravar no disco (decisão do dono).
+- `server/util/auditoria.js`: toda gravação de um pedido de usuário vai para `inno_auditoria`
+  (antes/depois em JSON), pelo executor do knex. Gravação nova não precisa fazer nada para entrar.
 - `server/util/pdf.js`: equivalente do ReportLab (canvas e platypus) para os impressos.
 - `server/db.js`: acesso ao banco, com os tipos de `server/modelos.json`.
   O `modelos.json` tem também três tabelas acrescentadas à mão (o exportador não as gera):
@@ -74,6 +76,7 @@ O dono do projeto fala português: responda em português.
   `node tools/testes/uso-visual.js` (uso do visual moderno, entradas e saídas) e
   `node tools/testes/uso-appclinic.js ../appclinic ~/venv-dj/bin/python` (entradas e saídas pelo AppClinic) e
   `node tools/testes/pesquisa-paciente.js` (pesquisa com as palavras do nome em qualquer ordem) e
+  `node tools/testes/auditoria.js` (auditoria de tudo o que os usuários gravam, antes e depois) e
   `node tools/testes/evolution/roda.js ../appclinic ~/venv-dj/bin/python` (Evolution API e WAHA
   pelo `.env`, no AppClinic e no Inno) e `node tools/testes/evolution-reconecta.js`
   (reconexão da Evolution no "Connection Closed"),
