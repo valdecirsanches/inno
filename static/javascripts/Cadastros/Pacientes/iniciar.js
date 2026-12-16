@@ -261,7 +261,11 @@ var aberturaPaciente = 0;
 
 function NovoProntuario(depois, semConfirmar){
     if (!semConfirmar) {
-        Fichas.confirma('paciente', function () { NovoProntuario(depois, true); });
+        Fichas.confirma('paciente', function () { NovoProntuario(depois, true); }, function () {
+            // não descartou: a ficha na tela continua sendo a do paciente aberto (não é um cadastro novo)
+            var atual = $.trim($('.classPaciente #id_paciente').val() || '');
+            toastr.warning('Você continua na ficha de ' + (atual || 'paciente aberto') + '. Para cadastrar outro paciente, clique em Novo prontuário e escolha "Descartar alterações" (ou salve antes).', 'Não é um cadastro novo', { timeOut: 9000 });
+        });
         return;
     }
     aberturaPaciente++;
@@ -402,7 +406,7 @@ $('#salvaFicha').on('click', function(e){
 // criava o mesmo paciente duas vezes.
 var salvandoProntuario = false;
 
-function SalvaProntuario() {
+function SalvaProntuario(confirmaNome) {
 
     if (salvandoProntuario) {
         return;
@@ -421,13 +425,18 @@ function SalvaProntuario() {
         data: {
             form: serializaPaciente(),
             form_inicial: inicialPaciente,
-            paciente: $('.classPaciente #id_id').val()
+            paciente: $('.classPaciente #id_id').val(),
+            confirma_nome: confirmaNome === true ? '1' : ''
         },
         method: 'POST',
     })
     .done(function (data) {
 
-        if (data.erro && data.mensagem) {
+        if (data.troca_nome) {
+
+            setTimeout(function () { confirmaTrocaNome(data.troca_nome, function () { SalvaProntuario(true); }); }, 0);
+
+        } else if (data.erro && data.mensagem) {
 
             swal('Dados não salvos', data.mensagem, 'error');
 

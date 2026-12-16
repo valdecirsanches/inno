@@ -732,6 +732,17 @@ O Inno reproduz até os erros do AppClinic, porque as telas contam com eles. As 
   o recibo novo usa o paciente da ficha (antes lia o campo ID do próprio recibo); erro de
   validação na tela de pacientes volta a marcar os campos (a tela esperava `erro === true`).
   Teste: `node tools/testes/paciente-sobrepoe.js`.
+- Troca da pessoa de um prontuário (2.7.32): o nome de um paciente já cadastrado não vira o de
+  outra pessoa sem confirmação. Se o nome novo não tem nenhuma palavra em comum com o antigo
+  (sem acento, sem "da/de/dos", palavras de 3 letras ou mais), o `SalvaPaciente` não grava e
+  responde `{"erro": ["paciente"], "troca_nome": {id, codigo, de, para}, "mensagem": ...}`; as
+  telas (Iniciar, Agenda, Atendimento e correção da Memed) perguntam "Este prontuário é de outra
+  pessoa?", com "Não salvar" como padrão, e só "É a mesma pessoa: corrigir o nome" grava
+  (`confirma_nome=1`). Correções (palavra em comum, acento, sobrenome a mais) gravam direto.
+  Caso que levou a isso: a ficha de GIVANILDO DA SILVA aberta, "Novo prontuário" cancelado em
+  "Voltar para a ficha" e o nome de PAULO HENRIQUE DE OLIVEIRA ROCHA digitado e salvo nela: só o
+  nome mudou, e o Givanildo sumiu da pesquisa. Cancelar o "Novo prontuário" agora avisa que a
+  ficha continua sendo a do paciente aberto. Teste: `node tools/testes/paciente-sobrepoe.js`.
 - Proteção do cadastro de paciente (2.4.24), depois de uma varredura pelas perdas de cadastro:
   - a sessão de 14 dias conta do último uso, não do login (no Django contava do login e caía no
     meio do trabalho); no AppClinic, `SESSION_SAVE_EVERY_REQUEST = True` faz o mesmo;

@@ -833,14 +833,15 @@ function CadastroProntuario(idProntuario, depois){
 
 
 
-function SalvaProntuario(){
+function SalvaProntuario(confirmaNome){
     $.ajax({
         url: '/cadastros/paciente/SalvaPaciente/',
         
         data: {
             form: $('#formCadastrar').serialize(true),
             form_inicial: inicialCadastro,
-            paciente: $('#id_id').val()
+            paciente: $('#id_id').val(),
+            confirma_nome: confirmaNome === true ? '1' : ''
         },
         method: 'POST',
         success: Ret,
@@ -851,7 +852,9 @@ function SalvaProntuario(){
         }
     });
     function Ret(data){
-        if (data.erro && data.mensagem){
+        if (data.troca_nome){
+            confirmaTrocaNome(data.troca_nome, function () { SalvaProntuario(true); });
+        } else if (data.erro && data.mensagem){
             swal('Dados não salvos', data.mensagem, 'error');
         } else if (data.erro){
             mostraErrosFicha(data.erro, $('#modalCadastrar'));

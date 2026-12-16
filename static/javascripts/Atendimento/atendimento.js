@@ -187,7 +187,7 @@ function CadastroProntuario(idProntuario) {
 }
 
 
-function SalvaProntuario(){
+function SalvaProntuario(confirmaNome){
 
     $.ajax({
         url: '/cadastros/paciente/SalvaPaciente/',
@@ -195,7 +195,8 @@ function SalvaProntuario(){
         data: {'form':
                 $('#formCadastrar').serialize(true),
             'form_inicial': inicialCadastro,
-            'paciente': $('#id_id').val()
+            'paciente': $('#id_id').val(),
+            confirma_nome: confirmaNome === true ? '1' : ''
         },
         method: 'POST',
     }).fail(function (xhr) {
@@ -203,7 +204,9 @@ function SalvaProntuario(){
         swal('Dados NÃO salvos', 'Houve uma falha ao gravar (' + ((xhr && xhr.status) || 'sem conexão') +
              '). Os dados continuam na tela: clique em Salvar de novo. Se a falha continuar, avise o suporte.', 'error');
     }).success(function Ret(data){
-        if (data.erro && data.mensagem){
+        if (data.troca_nome){
+            confirmaTrocaNome(data.troca_nome, function () { SalvaProntuario(true); });
+        } else if (data.erro && data.mensagem){
             swal('Dados não salvos', data.mensagem, 'error');
         } else if (data.erro){
             mostraErrosFicha(data.erro, $('#modalCadastrar'));

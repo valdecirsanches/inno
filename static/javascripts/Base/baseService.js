@@ -291,6 +291,28 @@ function poeSelectize(sz, valor, rotulo) {
 // Erro de validação ao salvar uma ficha: marca os campos em vermelho, abre a aba onde está
 // o primeiro deles e diz QUAIS são (antes só dizia "verifique os campos em vermelho", e o
 // campo podia estar numa aba escondida: o usuário não via o problema).
+// O servidor não deixa o nome de um paciente cadastrado virar o de outra pessoa sem confirmação
+// (2.7.32): pergunta, com "Não salvar" como padrão. grava() salva de novo com confirma_nome=1.
+function confirmaTrocaNome(t, grava) {
+    var e = function (x) { return $('<div>').text(x || '').html(); };
+    swal({
+        title: 'Este prontuário é de outra pessoa?',
+        html: 'O prontuário <b>' + e(t.codigo) + '</b> é de <b>' + e(t.de) + '</b>.<br>' +
+              'Você digitou o nome <b>' + e(t.para) + '</b>.<br><br>' +
+              'Se <b>' + e(t.para) + '</b> é outro paciente, <b>não salve aqui</b>: clique em ' +
+              '<b>Novo prontuário</b> e cadastre como paciente novo. Salvar aqui troca a pessoa deste ' +
+              'prontuário, e <b>' + e(t.de) + '</b> some do cadastro.<br><br>Nada foi gravado ainda.',
+        type: 'warning',
+        showCancelButton: true,
+        focusCancel: true,
+        confirmButtonText: 'É a mesma pessoa: corrigir o nome',
+        cancelButtonText: 'Não salvar',
+        confirmButtonColor: '#ed5565'
+    }).then(function () { grava(); }, function () {
+        toastr.warning('Nada foi gravado. Para um paciente novo, use "Novo prontuário".', 'Ficha não salva');
+    });
+}
+
 function mostraErrosFicha(erros, $onde) {
     var $ctx = $onde && $onde.length ? $onde : $(document);
     $ctx.find('.form-group').removeClass('has-error');

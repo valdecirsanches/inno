@@ -9,7 +9,7 @@ const FERR = path.join(__dirname, '..', 'manutencao', 'pacientes-sobrescritos.js
   try {
     await t.entra();
     const salva = async (id, campos) => (await t.vai('/cadastros/paciente/SalvaPaciente/', {
-      method: 'POST', body: t.corpo({ form: t.corpo(campos), paciente: String(id) }) })).json();
+      method: 'POST', body: t.corpo({ form: t.corpo(campos), paciente: String(id), confirma_nome: '1' }) })).json();
     const comum = { sexo: 'F', data_nasc: '1990-01-02' };
     const A = (await salva(0, Object.assign({ id: 0, codigo: '1', paciente: 'MARIA ANTIGA SOUZA', celular: '11911111111' }, comum))).success;
     // gravação por cima (como antes da 2.4.23): os dados de outra pessoa no ID de A

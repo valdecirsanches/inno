@@ -238,10 +238,12 @@ const MemedAcesso = (function () {
         if (!ok) { return; }
         // passa os valores para a ficha do paciente e grava pelo mesmo caminho dela
         Object.keys(valores).forEach(function (c) { $f.find('[name="' + c + '"]').val(valores[c]); });
+        const envia = function (confirmaNome) {
         const $bt = $m.find('.memed-corrige-salva').prop('disabled', true).html('<i class="fa fa-spinner fa-spin"></i> Salvando...');
         $.ajax({
             url: '/cadastros/paciente/SalvaPaciente/',
-            data: {form: $f.serialize(true), form_inicial: (typeof inicialCadastro !== 'undefined' ? inicialCadastro : ''), paciente: $('#formCadastrar #id_id').val()},
+            data: {form: $f.serialize(true), form_inicial: (typeof inicialCadastro !== 'undefined' ? inicialCadastro : ''), paciente: $('#formCadastrar #id_id').val(),
+                   confirma_nome: confirmaNome === true ? '1' : ''},
             method: 'POST',
         }).fail(function (xhr) {
             $bt.prop('disabled', false).html('<i class="fa fa-check"></i> Salvar e conferir');
@@ -249,6 +251,7 @@ const MemedAcesso = (function () {
             swal('Dados NÃO salvos', 'Houve uma falha ao gravar (' + ((xhr && xhr.status) || 'sem conexão') + '). Tente de novo.', 'error');
         }).done(function (data) {
             $bt.prop('disabled', false).html('<i class="fa fa-check"></i> Salvar e conferir');
+            if (data && data.troca_nome) { confirmaTrocaNome(data.troca_nome, function () { envia(true); }); return; }
             if (data && data.erro) {
                 if (data.mensagem) { swal('Dados não salvos', data.mensagem, 'error'); return; }
                 const erros = Array.isArray(data.erro) ? data.erro : Object.keys(data.erro || {});
@@ -274,6 +277,8 @@ const MemedAcesso = (function () {
                 abrir();   // confere de novo: se não falta mais nada, a receita já abre
             }
         });
+        };
+        envia();
     }
 
     $(document).on('click', '.memed-falta-bt', function () { corrige([$(this).data('campo')]); });

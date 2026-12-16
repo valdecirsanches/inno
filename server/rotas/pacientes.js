@@ -242,6 +242,14 @@ module.exports = function (app) {
     throw erroPython("TbPacientes() got an unexpected keyword argument 'soment_eletro'");
   }));
 
+  // palavras que identificam a pessoa (sem acento, sem "da/de/dos", com 3 letras ou mais)
+  const palavrasNome = (n) => String(n || '').toUpperCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+    .split(/[^A-Z0-9]+/).filter((w) => w.length > 2 && !['DAS', 'DOS', 'DES'].includes(w));
+  const pessoaDiferente = (antigo, novo) => {
+    const a = palavrasNome(antigo), n = palavrasNome(novo);
+    if (!a.length || !n.length) return false;
+    return !n.some((w) => a.includes(w));
+  };
   app.all(`${BASE}/SalvaPaciente/`, a(async (req, res) => {
     const usuario = req.user;
     const formSerializado = exige(req.POST, 'form');
@@ -260,6 +268,18 @@ module.exports = function (app) {
     if (instancia && codForm && !mesmoCodigo(codForm, instancia.codigo)) {
       console.log(`[SalvaPaciente] recusado: ID ${pacienteId} (código ${instancia.codigo}) com a ficha do código ${codForm}`);
       return json(res, { erro: ['codigo'], mensagem: `A ficha na tela (prontuário ${codForm}) ia ser gravada por cima do prontuário ${pyStrValor(instancia.codigo)} - ${instancia.paciente || ''}. Nada foi gravado. Se é um paciente novo, clique em "Novo prontuário" e digite de novo; se é uma alteração, abra o paciente de novo pela pesquisa.` });
+    }
+    // Trava contra trocar a pessoa de um prontuário (2.7.32, só do Inno): o nome de um paciente já
+    // cadastrado não vira o de outra pessoa sem confirmação. Nome novo sem nenhuma palavra em
+    // comum com o antigo (GIVANILDO DA SILVA -> PAULO HENRIQUE ROCHA) é quase sempre um paciente
+    // novo digitado na ficha do anterior: não grava e a tela pergunta (confirma_nome=1 grava).
+    if (instancia && req.POST.get('confirma_nome') !== '1' && pessoaDiferente(instancia.paciente, form.valores.paciente)) {
+      console.log(`[SalvaPaciente] troca de nome pedindo confirmação: ID ${pacienteId} "${instancia.paciente}" -> "${form.valores.paciente}"`);
+      return json(res, {
+        erro: ['paciente'],
+        troca_nome: { id: instancia.id, codigo: pyStrValor(instancia.codigo), de: instancia.paciente || '', para: form.valores.paciente || '' },
+        mensagem: `O prontuário ${pyStrValor(instancia.codigo)} é de ${instancia.paciente || ''}. O nome digitado (${form.valores.paciente || ''}) é de outra pessoa? Nada foi gravado.`,
+      });
     }
     const p = Object.assign(instancia ? Object.assign({}, instancia) : {}, form.valores);
     // Grava só o que o usuário mudou na ficha: as telas mandam também como a ficha estava ao

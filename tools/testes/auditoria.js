@@ -9,7 +9,7 @@ const base = require('./base');
     const linhas = (where, ...p) => t.sq.prepare(`select * from inno_auditoria where ${where} order by id`).all(...p)
       .map((r) => Object.assign(r, { antes: r.antes ? JSON.parse(r.antes) : null, depois: r.depois ? JSON.parse(r.depois) : null }));
     const salva = async (id, campos) => (await t.vai('/cadastros/paciente/SalvaPaciente/', {
-      method: 'POST', body: t.corpo({ form: t.corpo(campos), paciente: String(id) }),
+      method: 'POST', body: t.corpo({ form: t.corpo(campos), paciente: String(id), confirma_nome: '1' }),
     })).json();
     const ficha = { sexo: 'F', data_nasc: '1990-01-02' };
 

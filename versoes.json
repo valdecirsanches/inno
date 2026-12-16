@@ -2,6 +2,21 @@
   "LEIA": "Histórico de versões do AppClinic e do Inno (o mesmo arquivo nos dois). A primeira é a atual. Para uma versão nova use: node tools/versao/nova.js",
   "versoes": [
     {
+      "versao": "2.7.32",
+      "data": "16/12/2026",
+      "titulo": "Ficha de paciente não troca de pessoa sem confirmação",
+      "itens": [
+        {
+          "tipo": "correcao",
+          "texto": "Ao salvar a ficha de um paciente com o nome de outra pessoa (ex.: o nome de um paciente novo digitado na ficha do anterior), o sistema não grava e pergunta \"Este prontuário é de outra pessoa?\"; o padrão é não salvar. Correções do nome gravam normalmente"
+        },
+        {
+          "tipo": "melhoria",
+          "texto": "Cancelar o \"Novo prontuário\" avisa que a ficha na tela continua sendo a do paciente aberto"
+        }
+      ]
+    },
+    {
       "versao": "2.7.31",
       "data": "16/12/2026",
       "titulo": "Auditoria com antes e depois",

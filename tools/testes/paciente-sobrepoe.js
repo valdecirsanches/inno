@@ -26,11 +26,11 @@ const base = require('./base');
       if (nome(A.id) !== 'PACIENTE A' || nome(B.id) !== 'PACIENTE B') throw new Error('mudou');
     });
     await t.confere('edição normal (código do próprio paciente) continua gravando', async () => {
-      const r = await salva(A.id, Object.assign({ id: A.id, codigo: String(A.codigo), paciente: 'A EDITADO' }, base));
-      if (!r.success || r.success.id !== A.id || nome(A.id) !== 'A EDITADO') throw new Error(JSON.stringify(r));
+      const r = await salva(A.id, Object.assign({ id: A.id, codigo: String(A.codigo), paciente: 'PACIENTE A EDITADO' }, base));
+      if (!r.success || r.success.id !== A.id || nome(A.id) !== 'PACIENTE A EDITADO') throw new Error(JSON.stringify(r));
     });
     await t.confere('duas pessoas no mesmo paciente: a ficha grava só o que mudou nela', async () => {
-      const aberta = Object.assign({ id: A.id, codigo: String(A.codigo), paciente: 'A EDITADO', celular: '11911110000', email: '' }, base);
+      const aberta = Object.assign({ id: A.id, codigo: String(A.codigo), paciente: 'PACIENTE A EDITADO', celular: '11911110000', email: '' }, base);
       // a recepção abriu a ficha; enquanto isso, outra tela troca o celular
       const r1 = await salva(A.id, Object.assign({}, aberta, { celular: '11922220000' }));
       if (!r1.success) throw new Error(JSON.stringify(r1));
@@ -43,8 +43,33 @@ const base = require('./base');
       if (l.celular !== '11922220000' || l.email !== 'a@b.com') throw new Error(JSON.stringify(l));
     });
     await t.confere('sem form_inicial (telas antigas) grava a ficha inteira, como antes', async () => {
-      const r = await salva(A.id, Object.assign({ id: A.id, codigo: String(A.codigo), paciente: 'A EDITADO', celular: '11933330000', email: 'a@b.com' }, base));
+      const r = await salva(A.id, Object.assign({ id: A.id, codigo: String(A.codigo), paciente: 'PACIENTE A EDITADO', celular: '11933330000', email: 'a@b.com' }, base));
       if (!r.success || t.sq.prepare('select celular from paciente where id=?').get(A.id).celular !== '11933330000') throw new Error(JSON.stringify(r));
+    });
+    // 2.7.32: o nome de um paciente cadastrado não vira o de outra pessoa sem confirmação
+    // (Givanildo aberto, "novo" cadastro digitado por cima: só o nome do Paulo ia para o Givanildo)
+    const G = (await salva(0, Object.assign({ id: 0, codigo: '1003', paciente: 'GIVANILDO DA SILVA', celular: '11955550000' }, base))).success;
+    const fichaG = Object.assign({ id: G.id, codigo: String(G.codigo), paciente: 'GIVANILDO DA SILVA', celular: '11955550000' }, base);
+    await t.confere('nome de outra pessoa na ficha de um paciente: não grava e pede confirmação', async () => {
+      const r = await (await t.vai('/cadastros/paciente/SalvaPaciente/', { method: 'POST', body: t.corpo({
+        form: t.corpo(Object.assign({}, fichaG, { paciente: 'PAULO HENRIQUE DE OLIVEIRA ROCHA' })), form_inicial: t.corpo(fichaG), paciente: String(G.id) }) })).json();
+      if (!r.troca_nome || r.success || r.troca_nome.de !== 'GIVANILDO DA SILVA' || r.troca_nome.para !== 'PAULO HENRIQUE DE OLIVEIRA ROCHA') throw new Error(JSON.stringify(r));
+      if (nome(G.id) !== 'GIVANILDO DA SILVA') throw new Error('gravou: ' + nome(G.id));
+    });
+    await t.confere('correção do nome (palavra em comum, acento, sobrenome a mais) grava direto', async () => {
+      for (const n of ['GIVANILDO DA SILVA SANTOS', 'Givanildo Silva', 'GIVANÍLDO DA SILVA']) {
+        const r = await salva(G.id, Object.assign({}, fichaG, { paciente: n }));
+        if (!r.success || nome(G.id) !== n) throw new Error(n + ': ' + JSON.stringify(r));
+      }
+    });
+    await t.confere('confirmado ("é a mesma pessoa"), grava o nome novo', async () => {
+      const r = await (await t.vai('/cadastros/paciente/SalvaPaciente/', { method: 'POST', body: t.corpo({
+        form: t.corpo(Object.assign({}, fichaG, { paciente: 'JOSE RAIMUNDO' })), paciente: String(G.id), confirma_nome: '1' }) })).json();
+      if (!r.success || nome(G.id) !== 'JOSE RAIMUNDO') throw new Error(JSON.stringify(r));
+    });
+    await t.confere('paciente novo (ID 0) não passa pela pergunta', async () => {
+      const r = await salva(0, Object.assign({ id: 0, codigo: '1004', paciente: 'PAULO HENRIQUE DE OLIVEIRA ROCHA' }, base));
+      if (!r.success || r.troca_nome) throw new Error(JSON.stringify(r));
     });
     await t.fim();
   } catch (e) { await t.fim(e); }
