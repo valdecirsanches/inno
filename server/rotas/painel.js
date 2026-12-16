@@ -34,28 +34,31 @@ module.exports = function (app) {
     const L = db.modelo('UserLog');
     const col = (at) => db.coluna('UserLog', at);
     // O AppClinic carrega o log inteiro numa página só: com o volume de hoje o navegador trava.
-    // O Inno (2.7.33) aplica os filtros que a tela já tinha (usuário e período, antes ignorados),
-    // abre nos últimos 7 dias e mostra no máximo LIMITE_LOGS registros, os mais recentes, com aviso.
-    const LIMITE_LOGS = 1000;
+    // O Inno (2.7.33/2.7.34) aplica os filtros que a tela já tinha (usuário e período, antes
+    // ignorados) e mostra o log em páginas de POR_PAGINA registros, do mais novo para o mais velho.
+    const POR_PAGINA = 100;
     const g = (k) => String(req.GET.get(k) || '').trim();
     const dataOk = (d) => (/^\d{4}-\d{2}-\d{2}$/.test(d) ? d : '');
     const usuarioSel = /^\d+$/.test(g('usuario')) ? g('usuario') : '';
-    let dataInicio = dataOk(g('data_inicio'));
+    const dataInicio = dataOk(g('data_inicio'));
     const dataFim = dataOk(g('data_fim'));
-    const filtrou = !!(usuarioSel || dataInicio || dataFim || req.GET.has('data_inicio'));
-    if (!filtrou) {
-      const d = new Date(`${db.hoje()}T12:00:00`); d.setDate(d.getDate() - 6);
-      dataInicio = d.toISOString().slice(0, 10);
-    }
+    const pagina = Math.max(1, parseInt(g('pagina'), 10) || 1);
     const q = db.tabela('UserLog');
     if (dataInicio) q.where(col('created_at'), '>=', `${dataInicio} 00:00:00`);
     if (dataFim) q.where(col('created_at'), '<=', `${dataFim} 23:59:59`);
     if (usuarioSel) q.where(col('user_id'), Number(usuarioSel));
-    // os mais recentes pela chave (id): o MySQL lê só o fim da tabela (created_at não tem índice);
-    // depois, na ordem do AppClinic (created_at, do mais novo para o mais velho)
-    const crus = await q.orderBy(col('id'), 'desc').limit(LIMITE_LOGS + 1);
-    const cortado = crus.length > LIMITE_LOGS;
-    if (cortado) crus.length = LIMITE_LOGS;
+    // pela chave (id): o MySQL lê só o pedaço da página (created_at não tem índice); um a mais
+    // diz se há próxima página (contar tudo a cada página leria a tabela inteira)
+    const crus = await q.orderBy(col('id'), 'desc').offset((pagina - 1) * POR_PAGINA).limit(POR_PAGINA + 1);
+    const temProxima = crus.length > POR_PAGINA;
+    if (temProxima) crus.length = POR_PAGINA;
+    // endereço de outra página, com os mesmos filtros
+    const filtros = new URLSearchParams();
+    if (usuarioSel) filtros.set('usuario', usuarioSel);
+    if (dataInicio) filtros.set('data_inicio', dataInicio);
+    if (dataFim) filtros.set('data_fim', dataFim);
+    const linkPagina = (n) => { const f = new URLSearchParams(filtros); if (n > 1) f.set('pagina', String(n)); const t = f.toString(); return `/logs/painel/${t ? `?${t}` : ''}`; };
+    // na página, na ordem do AppClinic (created_at, do mais novo para o mais velho)
     const quando = (c) => String(c[col('created_at')] || '');
     crus.sort((x, y) => (quando(x) < quando(y) ? 1 : quando(x) > quando(y) ? -1 : 0));
     // str(log.user) = login (USERNAME_FIELD); usuário que sumiu: o Django engole o DoesNotExist e imprime ''
@@ -72,7 +75,10 @@ module.exports = function (app) {
       .map((u) => ({ id: u.id, username: u.login, nome: u.nome }));
     await render(res, 'logs/logs_dashboard.html', {
       logs, usuarios, usuario_selecionado: usuarioSel, data_inicio: dataInicio, data_fim: dataFim,
-      limite_logs: LIMITE_LOGS, logs_cortados: cortado, logs_padrao: !filtrou,
+      paginacao: {
+        pagina, por_pagina: POR_PAGINA, de: crus.length ? (pagina - 1) * POR_PAGINA + 1 : 0, ate: crus.length ? (pagina - 1) * POR_PAGINA + crus.length : 0,
+        anterior: pagina > 1 ? linkPagina(pagina - 1) : '', proxima: temProxima ? linkPagina(pagina + 1) : '', primeira: pagina > 2 ? linkPagina(1) : '',
+      },
     });
   }));
 

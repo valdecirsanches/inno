@@ -47,13 +47,17 @@
             </div>
 
             <div class="ibox-content">
-                {% if logs_padrao or logs_cortados %}
-                <div class="alert alert-info" style="padding:8px 12px; margin-bottom:10px;">
-                    {% if logs_padrao %}Mostrando os últimos 7 dias. {% endif %}
-                    {% if logs_cortados %}<b>Há mais registros neste período:</b> mostrando os {{ limite_logs }} mais recentes. Escolha um período menor ou um usuário.{% endif %}
-                    Para pesquisar tudo o que foi gravado, com os dados antes e depois, use a <a href="/inno/auditoria/">Auditoria</a>.
+                {% macro navegacao(p) %}
+                <div class="logs-paginas">
+                    <span class="text-muted">{% if p.ate %}Registros {{ p.de }} a {{ p.ate }} (página {{ p.pagina }}){% else %}Nenhum registro nesta página{% endif %}</span>
+                    <span>
+                        {% if p.primeira %}<a class="btn btn-sm btn-primary" href="{{ p.primeira }}">« Primeira</a>{% endif %}
+                        {% if p.anterior %}<a class="btn btn-sm btn-primary" href="{{ p.anterior }}">‹ Anterior</a>{% else %}<span class="btn btn-sm btn-default disabled">‹ Anterior</span>{% endif %}
+                        {% if p.proxima %}<a class="btn btn-sm btn-primary" href="{{ p.proxima }}">Próxima ›</a>{% else %}<span class="btn btn-sm btn-default disabled">Próxima ›</span>{% endif %}
+                    </span>
                 </div>
-                {% endif %}
+                {% endmacro %}
+                {% if paginacao %}{{ navegacao(paginacao) }}{% endif %}
                 <table id="tabelaLogs" class="table table-striped table-bordered table-hover align-middle">
                     <thead class="thead-light">
                         <tr>
@@ -101,6 +105,8 @@
                         {# sem logs: a própria DataTable mostra "nenhum registro" (a linha com colspan quebrava a tabela) #}
                     </tbody>
                 </table>
+                {% if paginacao %}{{ navegacao(paginacao) }}
+                <div class="text-muted" style="font-size:12px;">Para pesquisar tudo o que foi gravado, com os dados antes e depois, use a <a href="/inno/auditoria/">Auditoria</a>.</div>{% endif %}
             </div>
 
         </div>
@@ -119,6 +125,7 @@ $(document).ready(function() {
 
     var table = $('#tabelaLogs').DataTable({
         pageLength: 25,
+        paging: {{ 'false' if paginacao else 'true' }},   // Inno: as páginas vêm do servidor (100 por página)
         responsive: true,
         order: [[5, 'desc']],
         language: {
@@ -161,6 +168,8 @@ $(document).ready(function() {
     font-size: 12px;
     border-radius: 4px;
 }
+.logs-paginas { display: flex; justify-content: space-between; align-items: center; margin: 8px 0; gap: 10px; flex-wrap: wrap; }
+.logs-paginas .btn { margin-left: 4px; }
 .form-inline .form-control {
     margin-right: 6px;
 }

@@ -77,7 +77,7 @@ O dono do projeto fala português: responda em português.
   `node tools/testes/uso-appclinic.js ../appclinic ~/venv-dj/bin/python` (entradas e saídas pelo AppClinic) e
   `node tools/testes/pesquisa-paciente.js` (pesquisa com as palavras do nome em qualquer ordem) e
   `node tools/testes/auditoria.js` (auditoria de tudo o que os usuários gravam, antes e depois) e
-  `node tools/testes/logs-painel.js` (Gerenciar logs com muito volume: período, limite e filtros) e
+  `node tools/testes/logs-painel.js` (Gerenciar logs com muito volume: páginas de 100 e filtros) e
   `node tools/testes/evolution/roda.js ../appclinic ~/venv-dj/bin/python` (Evolution API e WAHA
   pelo `.env`, no AppClinic e no Inno) e `node tools/testes/evolution-reconecta.js`
   (reconexão da Evolution no "Connection Closed"),
